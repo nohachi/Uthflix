@@ -16,7 +16,11 @@ switch($_SERVER['REQUEST_METHOD']) {
         post_handler($conn, $body);
         break;
     case 'GET':
-        get_handler($conn);
+        if(isset($_GET['username'])) {
+            get_handler($conn);
+        } else {
+            get_self_handler($conn, $headers);
+        }
         break;
     case 'PATCH':
         patch_handler($conn, $headers, $body);
@@ -91,4 +95,18 @@ function delete_handler($conn, $headers, $body) {
     $password = $body['password'];
 
     UserController::deleteUser($conn, $id, $password);
+}
+
+function get_self_handler($conn, $headers) {
+
+    $auth = new Auth($conn, $headers);
+
+    if(!$auth->isAuth()) {
+        http_response_code(401);
+        return;
+    }
+
+    $id = $auth->getTokenId();
+
+    UserController::getSelf($conn, $id);
 }

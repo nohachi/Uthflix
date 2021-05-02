@@ -6,15 +6,18 @@ use Psr\Http\Message\ResponseInterface;
 
 const HOST = 'http://localhost:8000';
 
-function new_session($data, $host = HOST): Requests_Response {
+function new_session($data, string $host = HOST): Requests_Response {
     return Requests::post($host.'/session.php', [], json_encode($data));
 }
 
-function setup_account($data, $host = HOST) {
-    Requests::post($host.'/user.php', [], json_encode($data));
+function setup_account($data, $host = HOST): Requests_Response {
+    return Requests::post($host.'/user.php', [], json_encode($data));
 }
 
-function delete_user($data, $host = HOST){
+/**
+ * @return Requests_Response|ResponseInterface
+ */
+function delete_user($data, string $host = HOST) {
     $request = new_session($data, $host);
 
     $client = new Client(['base_url' => $host]);
@@ -27,7 +30,7 @@ function delete_user($data, $host = HOST){
     return $request;
 }
 
-function generateRandomString($length = 10): string {
+function generateRandomString(int $length = 10): string {
     $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
     $charactersLength = strlen($characters);
     $randomString = '';

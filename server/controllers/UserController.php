@@ -68,7 +68,7 @@ class UserController {
         ]);
     }
 
-    public static function updateUser(DatabaseConnection $conn, $id, array $user): void {
+    public static function updateUser(DatabaseConnection $conn, int $id, array $user): void {
 
         $result = $conn->selectFirstQuery(
             'SELECT password FROM users WHERE id = :id;', ['id' => $id]);
@@ -95,7 +95,7 @@ class UserController {
         http_response_code(201);
     }
 
-    public static function deleteUser($conn, $id, $password) {
+    public static function deleteUser(DatabaseConnection $conn, int $id, string $password) {
 
         $result = $conn->selectFirstQuery(
             'SELECT password FROM users WHERE id = :id', [
@@ -118,5 +118,23 @@ class UserController {
         }
 
         http_response_code(201);
+    }
+
+    public static function getSelf(DatabaseConnection $conn, int $id) {
+        $result = $conn->selectFirstQuery('SELECT username, name, role FROM users WHERE id = :id;', [
+            'id' => $id,
+        ]);
+
+        if(!$result) {
+            /*
+             * Not 404 because the client must not know that the auth token was
+             * valid. Although this case is already handled in the authenticator,
+             * the user may get deleted after the authentication process and
+             * right before the above query.
+             */
+            http_response_code(401);
+        }
+
+        echo json_encode($result);
     }
 }
