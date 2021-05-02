@@ -2,7 +2,6 @@
     "require": {
         "firebase/php-jwt": "^5.2",
         "vlucas/phpdotenv": "^5.3",
-        "bramus/router": "^1.5",
         "ext-pdo": "^7.4"
     },
     "require-dev": {

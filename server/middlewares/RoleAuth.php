@@ -19,7 +19,7 @@ class RoleAuth extends Auth {
             return false;
         }
 
-        $id = parent::getTokenId();
+        $id = self::getTokenId();
 
         if(!isset($id)) {
             return false;
@@ -29,7 +29,7 @@ class RoleAuth extends Auth {
             'id' => $id,
         ]);
 
-        if(!count($result)) {
+        if(!$result) {
             return false;
         }
 

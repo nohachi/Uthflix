@@ -25,7 +25,7 @@ class GetUserTest extends TestClass {
 
         setup_account($data);
 
-        $request = Requests::get($this->host.'/user/'.$data['username']);
+        $request = Requests::get($this->host.'/user.php?username='.$data['username']);
 
         self::assertEquals(
             200,
@@ -57,7 +57,7 @@ class GetUserTest extends TestClass {
 
         setup_account($data);
 
-        $request = Requests::get($this->host.'/user/'.$data['username']);
+        $request = Requests::get($this->host.'/user.php?username='.$data['username']);
 
         self::assertEquals(
             200,
@@ -80,7 +80,7 @@ class GetUserTest extends TestClass {
 
         delete_user($data);
 
-        $request = Requests::get($this->host.'/user/this_username_does_not_exist');
+        $request = Requests::get($this->host.'/user.php?username=this_username_does_not_exist');
 
         self::assertEquals(
             404,

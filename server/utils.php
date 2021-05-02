@@ -14,14 +14,3 @@ function hasher(string $password): string {
 
     return password_hash($password, PASSWORD_BCRYPT, $options);
 }
-
-function get_token(array $headers): ?string {
-    if(
-        array_key_exists('Authorization', $headers) &&
-        !empty(trim(headers['Authorization']))
-    ) {
-        return explode(' ', trim($headers['Authorization']))[1];
-    }
-
-    return null;
-}

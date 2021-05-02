@@ -28,7 +28,7 @@ class GetCompaniesTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/companies',
+            $this->host.'/admin/company.php',
             ['Authorization' => 'Bearer '.$request->body]
         );
 
@@ -59,7 +59,7 @@ class GetCompaniesTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/companies',
+            $this->host.'/admin/company.php',
             ['Authorization' => 'Bearer '.$request->body.'asd']
         );
 

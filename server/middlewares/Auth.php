@@ -22,7 +22,7 @@ class Auth extends JwtHandler {
     }
 
     public function isAuth(): bool {
-        $this->token = get_token($this->headers);
+        $this->token = $this->getToken($this->headers);
 
         if(isset($this->token) && !empty(trim($this->token))) {
             $data = $this->jwtDecodeData($this->token);
@@ -61,7 +61,7 @@ class Auth extends JwtHandler {
     }
 
     public function getTokenId(): ?int {
-        $this->token = get_token($this->headers);
+        $this->token = $this->getToken($this->headers);
 
         if(isset($this->token) && !empty(trim($this->token))) {
             $data = $this->jwtDecodeData($this->token);
@@ -69,6 +69,17 @@ class Auth extends JwtHandler {
             if(isset($data['data']->id) && !empty($data['data']->id)) {
                 return $data['data']->id;
             }
+        }
+
+        return null;
+    }
+
+    private function getToken(array $headers): ?string {
+        if(
+            array_key_exists('Authorization', $headers) &&
+            !empty(trim(headers['Authorization']))
+        ) {
+            return explode(' ', trim($headers['Authorization']))[1];
         }
 
         return null;

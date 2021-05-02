@@ -34,7 +34,7 @@ class UpdateUserTest extends TestClass {
         setup_account($data);
         $request = new_session($data);
 
-        $request = Requests::patch($this->host.'/user', [
+        $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], json_encode($newData));
 
@@ -67,7 +67,7 @@ class UpdateUserTest extends TestClass {
         setup_account($data);
         $request = new_session($data);
 
-        $request = Requests::patch($this->host.'/user', [
+        $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer'.$request->body,
         ], json_encode($newData));
 
@@ -100,7 +100,7 @@ class UpdateUserTest extends TestClass {
         setup_account($data);
         $request = new_session($data);
 
-        $request = Requests::patch($this->host.'/user', [
+        $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], json_encode([
             'oldPassword' => $newData['oldPassword'].'asd',
@@ -137,7 +137,7 @@ class UpdateUserTest extends TestClass {
         setup_account($data);
         $request = new_session($data);
 
-        $request = Requests::patch($this->host.'/user', [
+        $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], json_encode($newData));
 
@@ -165,7 +165,7 @@ class UpdateUserTest extends TestClass {
         setup_account($data);
         $request = new_session($data);
 
-        $request = Requests::patch($this->host.'/user', [
+        $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], $newData);
 

@@ -1,0 +1,20 @@
+<?php
+
+use Controllers\SessionController;
+
+require_once __DIR__ . '/pre_process.php';
+require_once __DIR__.'/controllers/SessionController.php';
+
+[$conn, $headers, $body] = setup();
+
+switch($_SERVER['REQUEST_METHOD']) {
+    case 'POST':
+        post_handler($conn, $body);
+        break;
+    default:
+        http_response_code(404);
+}
+
+function post_handler($conn, $body) {
+    SessionController::newSession($conn, $body);
+}

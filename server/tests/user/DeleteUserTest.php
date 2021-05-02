@@ -52,7 +52,7 @@ class DeleteUserTest extends TestClass {
 
         $client = new Client(['base_url' => $this->host]);
         try {
-            $request = $client->request('DELETE', $this->host.'/user', [
+            $request = $client->request('DELETE', $this->host.'/user.php', [
                 'headers' => ['Authorization' => 'Bearer'.$request->body],
                 'body' => json_encode($data),
             ]);
@@ -86,7 +86,7 @@ class DeleteUserTest extends TestClass {
 
         $client = new Client(['base_url' => $this->host]);
         try {
-            $request = $client->request('DELETE', $this->host.'/user', [
+            $request = $client->request('DELETE', $this->host.'/user.php', [
                 'headers' => ['Authorization' => 'Bearer'.$request->body],
                 'body' => json_encode([
                     'username' => $data['username'],
@@ -125,7 +125,7 @@ class DeleteUserTest extends TestClass {
 
         $client = new Client(['base_url' => $this->host]);
         try {
-            $request = $client->request('DELETE', $this->host.'/user', [
+            $request = $client->request('DELETE', $this->host.'/user.php', [
                 'headers' => ['Authorization' => 'Bearer'.$request->body],
                 'body' => json_encode([
                     'username' => $data['username'],

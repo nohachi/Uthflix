@@ -26,7 +26,7 @@ class NewUserTest extends TestClass {
 
         delete_user($data);
 
-        $request = Requests::post($this->host.'/user', [], json_encode($data));
+        $request = Requests::post($this->host.'/user.php', [], json_encode($data));
 
         self::assertEquals(
             200,
@@ -49,7 +49,7 @@ class NewUserTest extends TestClass {
 
         delete_user($data);
 
-        $request = Requests::post($this->host.'/user', [], json_encode($data));;
+        $request = Requests::post($this->host.'/user.php', [], json_encode($data));;
 
         self::assertEquals(
             200,
@@ -64,7 +64,7 @@ class NewUserTest extends TestClass {
 
     /** @test */
     public function newUserMissingDataTest(): void {
-        $request = Requests::post($this->host.'/user', [], json_encode([
+        $request = Requests::post($this->host.'/user.php', [], json_encode([
             'username' => 'temp_user',
             'password' => 'asdasdasd',
         ]));
@@ -80,7 +80,7 @@ class NewUserTest extends TestClass {
 
     /** @test */
     public function newUserInvalidDataTest(): void {
-        $request = Requests::post($this->host.'/user', [], json_encode([
+        $request = Requests::post($this->host.'/user.php', [], json_encode([
             'username' => '0temp_user',
             'password' => 'asdasdasd',
             'name' => 'Anna',
@@ -97,7 +97,7 @@ class NewUserTest extends TestClass {
 
     /** @test */
     public function newUserConflictTest(): void {
-        $request = Requests::post($this->host.'/user', [], json_encode([
+        $request = Requests::post($this->host.'/user.php', [], json_encode([
             'username' => 'admin',
             'password' => 'asdasdasd',
             'name' => 'Anna',
