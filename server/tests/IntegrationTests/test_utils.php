@@ -46,11 +46,6 @@ function delete_request(string $path, array $headers, $body = ''): array {
 function delete_user(array $data, string $host = HOST): array {
     $session = new_session($data, $host);
 
-    if($data['username'] == 'temp_user_9912') {
-        debug_print($data);
-        debug_print('TOKEN::::'.$session->body);
-    }
-
     return delete_request($host.'/user.php',
         ['Authorization' => 'Bearer '.$session->body],
         json_encode(['password' => $data['password']],
@@ -63,6 +58,6 @@ function admin_delete_user(array $admin_creds, int $user_id, string $host = HOST
 
     return delete_request($host.'/admin/user.php?id='.$user_id,
         ['Authorization' => 'Bearer '.$session->body],
-        json_encode(['password' => $admin_creds['password']],
+        json_encode(['adminPassword' => $admin_creds['password']],
     ));
 }

@@ -36,6 +36,11 @@ switch($_SERVER['REQUEST_METHOD']) {
             update_user_handler($conn, $roleAuth->getTokenId(), $_GET['id'], $body);
             break;
         }
+    case 'DELETE':
+        if(isset($_GET['id'])) {
+            delete_user_handler($conn, $roleAuth->getTokenId(), $_GET['id'], $body);
+            break;
+        }
     default:
         http_response_code(404);
 }
@@ -60,4 +65,13 @@ function update_user_handler($conn, $admin_id, $user_id, $body) {
     }
 
     AdminUserController::updateUser($conn, $admin_id, $user_id, $body);
+}
+
+function delete_user_handler($conn, $admin_id, $user_id, $body) {
+    if(!$body) {
+        http_response_code(401);
+        return;
+    }
+
+    AdminUserController::deleteUser($conn, $admin_id, $user_id, $body);
 }

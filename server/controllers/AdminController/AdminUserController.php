@@ -57,4 +57,24 @@ class AdminUserController {
 
         http_response_code(200);
     }
+
+    public static function deleteUser(DatabaseConnection $conn, int $admin_id, int $user_id, array $body) {
+        $admin_password = $body['adminPassword'];
+
+        $result = UserRepository::getUserById($conn, $admin_id, ['password']);
+
+        if(!$result || !password_verify($admin_password, $result['password'])) {
+            http_response_code(404);
+            return;
+        }
+
+        $result = UserRepository::deleteUserById($conn, $user_id);
+
+        if(!$result) {
+            http_response_code(404);
+            return;
+        }
+
+        http_response_code(200);
+    }
 }
