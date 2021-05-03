@@ -1,13 +1,13 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\UserTests;
 
-use GuzzleHttp\Exception\GuzzleException;
-use PHPUnit\Exception;
 use Requests;
-use TestClass;
+use Tests\IntegrationTests\TestClass;
 
-include_once __DIR__ . '/../test_utils.php';
+include_once __DIR__.'/../../../utils.php';
+include_once __DIR__.'/../TestClass.php';
+include_once __DIR__.'/../test_utils.php';
 
 class UpdateUserTest extends TestClass {
     protected string $host;

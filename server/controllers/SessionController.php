@@ -2,15 +2,14 @@
 namespace Controllers;
 
 use JwtHandler;
+use Repository\UserRepository;
 
 require_once __DIR__.'/../classes/JwtHandler.php';
+require_once __DIR__.'/../repository/UserRepository.php';
 
 class SessionController {
     public static function newSession($conn, $body) {
-        $result = $conn->selectFirstQuery(
-            'SELECT id, username, password, role FROM users WHERE username = :username;',
-            ['username' => $body['username']],
-        );
+        $result = UserRepository::getUserByUsername($conn, $body['username'], ['id', 'username', 'password']);
 
         if(!$result || !password_verify($body['password'], $result['password'])) {
             http_response_code(401);

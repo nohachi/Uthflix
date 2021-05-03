@@ -1,24 +1,9 @@
 <?php
 
-use Controllers\AdminController\AdminUserController;
-use Controllers\SessionController;
 use Bramus\Router\Router;
-use Controllers\UserController;
-use Middlewares\Auth;
-use Middlewares\RoleAuth;
-use Middlewares\UserValidate;
 
 require_once __DIR__.'/vendor/autoload.php';
-
-require_once __DIR__.'/middlewares/Auth.php';
-require_once __DIR__.'/middlewares/RoleAuth.php';
-require_once __DIR__.'/middlewares/validators/UserValidate.php';
-
 require_once __DIR__.'/classes/DatabaseConnection.php';
-
-require_once __DIR__.'/controllers/SessionController.php';
-require_once __DIR__.'/controllers/UserController.php';
-require_once __DIR__ . '/controllers/AdminController/AdminUserController.php';
 
 function setup(): array {
     /* Environment variables */

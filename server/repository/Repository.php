@@ -1,0 +1,81 @@
+<?php
+
+
+namespace Repository;
+
+use JetBrains\PhpStorm\Pure;
+
+require_once __DIR__.'/../utils.php';
+
+class Repository {
+    #[Pure]
+    private function selectSerialiser($columns, $selectors): ?array {
+        $columns = serialise_table_columns($columns);
+        $selectors_string = serialise_selectors($selectors);
+
+        if(!$selectors || !$columns) {
+            return false;
+        }
+
+        return [$columns, $selectors_string];
+    }
+
+    protected static function selectFirstQuery($conn, $table, array $selectors, array $columns = ['*']) {
+        [$columns, $selectors_string] = self::selectSerialiser($columns, $selectors);
+
+        return $conn->selectFirstQuery(
+            'SELECT '.$columns.' FROM '.$table.' WHERE '.$selectors_string.';',
+            $selectors
+        );
+    }
+
+    protected static function selectQuery($conn, $table, array $selectors, array $columns = ['*']) {
+        [$columns, $selectors_string] = self::selectSerialiser($columns, $selectors);
+
+        return $conn->selectQuery(
+            'SELECT '.$columns.' FROM '.$table.' WHERE '.$selectors_string.';',
+            $selectors
+        );
+    }
+
+    protected static function updateQuery($conn, $table, array $selectors, array $values) {
+        $string_values = serialise_setters($values);
+        $string_selectors = serialise_selectors($selectors);
+
+        if(!$selectors || !$string_values) {
+            return false;
+        }
+
+        return $conn->updateQuery(
+            'UPDATE '.$table.' SET '.$string_values.' WHERE '.$string_selectors.';',
+            array_merge($values, $selectors),
+        );
+    }
+
+    protected static function deleteQuery($conn, $table, array $selectors) {
+        $string_selectors = serialise_selectors($selectors);
+
+        if(!$selectors) {
+            return false;
+        }
+
+        return $conn->updateQuery(
+            'DELETE FROM '.$table.' WHERE '.$string_selectors.';',
+            $selectors,
+        );
+    }
+
+    protected static function insertQuery($conn, $table, array $data) {
+        $columns = serialise_table_columns(array_keys($data));
+        $values = serialise_values(array_keys($data));
+
+        if(!$columns || !$values) {
+            return false;
+        }
+
+        return $conn->insertQuery(
+            'INSERT INTO '.$table.' ('.$columns.') VALUES ('.$values.');',
+            $data,
+        );
+    }
+}

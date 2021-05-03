@@ -1,12 +1,9 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\AdminTests;
 
-use GuzzleHttp\Client;
 use Requests;
-use TestClass;
-use Webmozart\Assert\Assert;
-use function PHPUnit\Framework\assertEquals;
+use Tests\IntegrationTests\TestClass;
 
 include_once __DIR__.'/../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
@@ -26,7 +23,7 @@ class AdminUpdateUserTest extends TestClass {
         ];
 
         $user_data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user99999222',
             'password' => 'asdasdasd',
             'name' => 'Temp Name',
         ];
@@ -63,7 +60,10 @@ class AdminUpdateUserTest extends TestClass {
             ])
         );
 
-        delete_user($user_data);
+        delete_user([
+            'username' => $user_data['username'],
+            'password' => $user_data['password'].'asdasd',
+        ]);
 
         self::assertEquals(
             200,
@@ -133,6 +133,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $user_data = [
             'username' => 'temp_user',
+            'password' => 'asdasdasd',
             'name' => 'Temp Name',
         ];
 

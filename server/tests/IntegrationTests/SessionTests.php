@@ -1,15 +1,11 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests;
 
-use GuzzleHttp\Client;
-use Requests;
-use TestClass;
+include_once __DIR__ . '/TestClass.php';
+include_once __DIR__ . '/test_utils.php';
 
-include_once __DIR__.'/TestClass.php';
-include_once __DIR__.'/test_utils.php';
-
-class SessionTest extends TestClass {
+class SessionTests extends TestClass {
     protected string $host;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

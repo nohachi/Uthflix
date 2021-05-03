@@ -1,12 +1,9 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\AdminTests;
 
-use GuzzleHttp\Client;
 use Requests;
-use TestClass;
-use Webmozart\Assert\Assert;
-use function PHPUnit\Framework\assertEquals;
+use Tests\IntegrationTests\TestClass;
 
 include_once __DIR__.'/../TestClass.php';
 include_once __DIR__.'/../test_utils.php';

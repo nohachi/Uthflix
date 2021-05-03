@@ -1,13 +1,12 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\UserTests;
 
-use GuzzleHttp\Exception\GuzzleException;
-use PHPUnit\Exception;
 use Requests;
-use TestClass;
+use Tests\IntegrationTests\TestClass;
 
-include_once __DIR__ . '/../test_utils.php';
+include_once __DIR__.'/../TestClass.php';
+include_once __DIR__.'/../test_utils.php';
 
 class NewUserTest extends TestClass {
     protected string $host;
@@ -51,6 +50,8 @@ class NewUserTest extends TestClass {
 
         $request = Requests::post($this->host.'/user.php', [], json_encode($data));;
 
+        delete_user($data);
+
         self::assertEquals(
             201,
             $request->status_code,
@@ -65,7 +66,7 @@ class NewUserTest extends TestClass {
     /** @test */
     public function newUserMissingDataTest(): void {
         $request = Requests::post($this->host.'/user.php', [], json_encode([
-            'username' => 'temp_user',
+            'username' => 'temp_user_252525',
             'password' => 'asdasdasd',
         ]));
 

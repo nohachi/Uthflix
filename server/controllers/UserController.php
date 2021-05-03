@@ -3,41 +3,26 @@
 namespace Controllers;
 
 use DatabaseConnection;
+use Repository\UserRepository;
 
+require_once __DIR__.'/SessionController.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
 
 class UserController {
     public static function newUser(DatabaseConnection $conn, array $body): void {
 
-        $result = $conn->selectFirstQuery(
-            'SELECT id FROM users WHERE username = :username;',
-            ['username' => $body['username']],
-        );
+        $result = UserRepository::insertUser($conn,  [
+            'username' => $body['username'],
+            'password' => hasher($body['password']),
+            'name' => $body['name'],
+        ]);
 
-        if($result) {
+        if(!$result) {
             http_response_code(409);
             return;
         }
 
-        $result = $conn->insertQuery(
-            'INSERT INTO users (username, password, name)'.
-            'VALUES (:username, :password, :name);',
-            [
-                'username' => $body['username'],
-                'password' => hasher($body['password']),
-                'name' => $body['name'],
-            ],
-        );
-
-        if(!$result) {
-            http_response_code(500);
-            return;
-        }
-
-        $result = $conn->selectFirstQuery(
-            'SELECT id FROM users WHERE username = :username;',
-            ['username' => $body['username']]
-        );
+        $result = UserRepository::getUserByUsername($conn, $body['username'], ['id']);
 
         if(!$result) {
             http_response_code(500);
@@ -45,15 +30,11 @@ class UserController {
         }
 
         SessionController::newSession($conn, $body);
-
-        http_response_code(201);
     }
 
     public static function getUser(DatabaseConnection $conn, string $username): void {
-        $result = $conn->selectFirstQuery(
-            'SELECT username, name, role FROM users WHERE username = :username;',
-            ['username' => $username],
-        );
+
+        $result = UserRepository::getUserByUsername($conn, $username, ['username', 'name', 'role']);
 
         if(!$result) {
             http_response_code(404);
@@ -72,22 +53,19 @@ class UserController {
 
     public static function updateUser(DatabaseConnection $conn, int $id, array $user): void {
 
-        $result = $conn->selectFirstQuery(
-            'SELECT password FROM users WHERE id = :id;', ['id' => $id]);
+        $result = UserRepository::getUserById($conn, $id, ['password']);
 
         if(!$result || !password_verify($user['oldPassword'], $result['password'])) {
             http_response_code(401);
             return;
         }
 
-        $result = $conn->updateQuery(
-            'UPDATE users SET username = :username, password = :password, name = :name WHERE id = :id;',
-            [
-                'username' => $user['username'],
-                'password' => hasher($user['password']),
-                'name' => $user['name'],
-                'id' => $id,
-            ]);
+        $result = UserRepository::updateUserById($conn, $id, [
+            'username' => $user['username'],
+            'password' => hasher($user['password']),
+            'name' => $user['name'],
+            'id' => $id,
+        ]);
 
         if(!$result) {
             http_response_code(404);
@@ -99,20 +77,14 @@ class UserController {
 
     public static function deleteUser(DatabaseConnection $conn, int $id, string $password) {
 
-        $result = $conn->selectFirstQuery(
-            'SELECT password FROM users WHERE id = :id', [
-                'id' => $id,
-            ]);
+        $result = UserRepository::getUserById($conn, $id, ['password']);
 
         if(!$result || !password_verify($password, $result['password'])) {
             http_response_code(401);
             return;
         }
 
-        $result = $conn->updateQuery(
-            'DELETE FROM users WHERE id = :id', [
-            'id' => $id,
-        ]);
+        $result = UserRepository::deleteUserById($conn, $id);
 
         if(!$result) {
             http_response_code(500);
@@ -123,9 +95,8 @@ class UserController {
     }
 
     public static function getSelf(DatabaseConnection $conn, int $id) {
-        $result = $conn->selectFirstQuery('SELECT username, name, role FROM users WHERE id = :id;', [
-            'id' => $id,
-        ]);
+
+        $result = UserRepository::getUserById($conn, $id, ['username', 'name', 'role']);
 
         if(!$result) {
             /*

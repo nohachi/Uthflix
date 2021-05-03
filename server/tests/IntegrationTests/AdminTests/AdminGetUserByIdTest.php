@@ -1,12 +1,9 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\AdminTests;
 
-use GuzzleHttp\Client;
 use Requests;
-use TestClass;
-use Webmozart\Assert\Assert;
-use function PHPUnit\Framework\assertEquals;
+use Tests\IntegrationTests\TestClass;
 
 include_once __DIR__.'/../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
@@ -40,9 +37,9 @@ class AdminGetUserByIdTest extends TestClass {
 
         $body = json_decode($request->body);
 
-        self::assertArrayHasKey('id', (array)$body, 'User object should have id prop.');
-        self::assertArrayHasKey('username', (array)$body, 'User object should have username prop.');
-        self::assertArrayHasKey('name', (array)$body, 'User object should have name prop.');
+        self::assertArrayHasKey('id', (array)$body, 'UserTests object should have id prop.');
+        self::assertArrayHasKey('username', (array)$body, 'UserTests object should have username prop.');
+        self::assertArrayHasKey('name', (array)$body, 'UserTests object should have name prop.');
     }
 
     /** @test */

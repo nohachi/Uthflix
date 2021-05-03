@@ -6,6 +6,7 @@ use Middlewares\UserValidate;
 
 require_once __DIR__ . '/../pre_process.php';
 require_once __DIR__.'/../middlewares/RoleAuth.php';
+require_once __DIR__.'/../middlewares/validators/UserValidate.php';
 require_once __DIR__ . '/../controllers/AdminController/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();

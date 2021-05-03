@@ -1,14 +1,13 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\UserTests;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use PHPUnit\Exception;
-use Requests;
-use TestClass;
+use Tests\IntegrationTests\TestClass;
 
-include_once __DIR__ . '/../test_utils.php';
+include_once __DIR__.'/../TestClass.php';
+include_once __DIR__.'/../test_utils.php';
 
 class DeleteUserTest extends TestClass {
     protected string $host;
@@ -41,7 +40,7 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserUnauthorisedTokenTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_000_000_000',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -75,7 +74,7 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserInvalidPasswordTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_000_000',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -112,7 +111,7 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserNotFoundTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_000',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];

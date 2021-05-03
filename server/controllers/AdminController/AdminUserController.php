@@ -3,21 +3,21 @@
 namespace Controllers\AdminController;
 
 use DatabaseConnection;
+use Repository\UserRepository;
+
+require_once __DIR__.'/../../repository/UserRepository.php';
 
 class AdminUserController {
     public static function getUsersByRole(DatabaseConnection $conn, int $role) {
-        $result = $conn
-            ->selectQuery('SELECT id, username, name FROM users WHERE role = :role', [
-                'role' => $role,
-            ]);
+
+        $result = UserRepository::getUsersByRole($conn, $role, ['id', 'username', 'name', 'banned']);
 
         echo json_encode($result);
     }
 
     public static function getUserById(DatabaseConnection $conn, int $id) {
-        $result = $conn->selectFirstQuery('SELECT id, username, name FROM users WHERE id = :id;', [
-            'id' => $id
-        ]);
+
+        $result = UserRepository::getUserById($conn, $id, ['id', 'username', 'name', 'role', 'banned']);
 
         if(!$result) {
             http_response_code(404);
@@ -31,21 +31,18 @@ class AdminUserController {
         $user = $body['data'];
         $admin_password = $body['adminPassword'];
 
-        $result = $conn->selectFirstQuery(
-            'SELECT password FROM users WHERE id = :id;', ['id' => $admin_id]);
+        $result = UserRepository::getUserById($conn, $admin_id, ['password']);
 
         if(!$result || !password_verify($admin_password, $result['password'])) {
             http_response_code(404);
             return;
         }
 
-        $result = $conn->updateQuery(
-            'UPDATE users SET username = :username, password = :password, name = :name WHERE id = :id;', [
-                'username' => $user['username'],
-                'password' => hasher($user['password']),
-                'name' => $user['name'],
-                'id' => $user_id,
-            ]);
+        $result = UserRepository::updateUserById($conn, $user_id, [
+            'username' => $user['username'],
+            'password' => hasher($user['password']),
+            'name' => $user['name']
+        ]);
 
         if(!$result) {
             http_response_code(404);

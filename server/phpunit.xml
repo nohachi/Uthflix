@@ -3,20 +3,21 @@
          colors="true"
          stopOnFailure="false">
     <testsuites>
-        <testsuite name="Session">
-            <directory>tests</directory>
+        <testsuite name="SessionTests">
+            <file>tests/IntegrationTests/SessionTests.php</file>
         </testsuite>
-        <testsuite name="NewUser">
-            <directory>tests/user</directory>
+        <testsuite name="UserTests">
+            <directory>tests/IntegrationTests/UserTests</directory>
         </testsuite>
-        <testsuite name="GetUser">
-            <directory>tests/user</directory>
+        <testsuite name="AdminTests">
+            <directory>tests/IntegrationTests/AdminTests</directory>
         </testsuite>
-        <testsuite name="admin">
-            <directory>tests</directory>
-        </testsuite>
-        <testsuite name="Auth">
-            <directory>tests</directory>
+
+        <testsuite name="UserRepTests">
+            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/SelectUserTests.php</directory>
+            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/InsertUserTests.php</directory>
+            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/UpdateUserTests.php</directory>
+            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/DeleteUserTests.php</directory>
         </testsuite>
     </testsuites>
 </phpunit>

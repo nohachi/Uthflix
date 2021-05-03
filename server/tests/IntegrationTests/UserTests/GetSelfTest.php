@@ -1,12 +1,12 @@
 <?php
 
-namespace Tests;
+namespace Tests\IntegrationTests\UserTests;
 
 use Requests;
-use TestClass;
+use Tests\IntegrationTests\TestClass;
 
 include_once __DIR__.'/../TestClass.php';
-include_once __DIR__ . '/../test_utils.php';
+include_once __DIR__.'/../test_utils.php';
 
 class GetSelfTest extends TestClass {
     protected string $host;
@@ -79,7 +79,7 @@ class GetSelfTest extends TestClass {
     /** @test */
     public function getSelfUserNotFound(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_9991',
             'password' => 'asdasdasd',
         ];
 
@@ -103,7 +103,7 @@ class GetSelfTest extends TestClass {
     /** @test */
     public function getSelfUnauthorised(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_9_9_9',
             'password' => 'asdasdasd',
         ];
 

@@ -1,6 +1,11 @@
 <?php
 
+namespace Tests\IntegrationTests;
+
 use PHPUnit\Framework\TestCase;
+use Dotenv\Dotenv;
+
+require_once __DIR__.'/../../vendor/autoload.php';
 
 class TestClass extends TestCase {
     protected string $host;
@@ -9,7 +14,7 @@ class TestClass extends TestCase {
         parent::__construct($name, $data, $dataName);
 
         /* Environment variables */
-        $dotenv = Dotenv\Dotenv::createImmutable(__DIR__, '/../.env');
+        $dotenv = Dotenv::createImmutable(__DIR__, '/../../.env');
         $dotenv->load();
 
         $this->host = 'http://'.$_ENV['DB_HOST'].':8000';
