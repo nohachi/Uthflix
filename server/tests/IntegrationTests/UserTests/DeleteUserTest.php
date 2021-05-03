@@ -2,7 +2,6 @@
 
 namespace Tests\IntegrationTests\UserTests;
 
-use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use Tests\IntegrationTests\TestClass;
 
@@ -19,7 +18,7 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserTest(): void {
         $data = [
-            'username' => 'temp_user_9912',
+            'username' => 'temp_user_9ss912',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -30,45 +29,11 @@ class DeleteUserTest extends TestClass {
 
         self::assertEquals(
             200,
-            $request->getStatusCode(),
+            $request['code'],
             'Status code should be 200'
         );
 
-        self::assertEquals('', $request->getBody(), 'Should return empty body.');
-    }
-
-    /** @test */
-    public function deleteUserUnauthorisedTokenTest(): void {
-        $data = [
-            'username' => 'temp_user_000_000_000',
-            'password' => 'asdasdasd',
-            'name' => 'Anna',
-        ];
-
-        setup_account($data);
-
-        $request = new_session($data, $this->host);
-
-        $client = new Client(['base_url' => $this->host]);
-        try {
-            $request = $client->request('DELETE', $this->host.'/user.php', [
-                'headers' => ['Authorization' => 'Bearer'.$request->body],
-                'body' => json_encode($data),
-            ]);
-
-            $statusCode = $request->getStatusCode();
-
-        } catch (GuzzleException $e) {
-            $statusCode = $e->getCode();
-        }
-
-        delete_user($data);
-
-        self::assertEquals(
-            401,
-            $statusCode,
-            'Status code should be 401'
-        );
+        self::assertEquals('', $request['body'], 'Should return empty body.');
     }
 
     /** @test */
@@ -79,71 +44,39 @@ class DeleteUserTest extends TestClass {
             'name' => 'Anna',
         ];
 
-        setup_account($data);
+        $request = setup_account($data);
 
-        $request = new_session($data, $this->host);
-
-        $client = new Client(['base_url' => $this->host]);
-        try {
-            $request = $client->request('DELETE', $this->host.'/user.php', [
-                'headers' => ['Authorization' => 'Bearer'.$request->body],
-                'body' => json_encode([
-                    'username' => $data['username'],
-                    'password' => $data['password'].'asd',
-                ]),
-            ]);
-
-            $statusCode = $request->getStatusCode();
-
-        } catch (GuzzleException $e) {
-            $statusCode = $e->getCode();
-        }
+        $request = delete_request($this->host.'/user.php',
+            ['Authorization', 'Bearer '.$request->body],
+            ['password' => 'asdasdasdasd']
+        );
 
         delete_user($data);
 
         self::assertEquals(
             401,
-            $statusCode,
+            $request['code'],
             'Status code should be 401'
         );
+
+        self::assertEmpty($request['body'], 'Should return empty body.');
     }
 
     /** @test */
-    public function deleteUserNotFoundTest(): void {
-        $data = [
-            'username' => 'temp_user_000',
-            'password' => 'asdasdasd',
-            'name' => 'Anna',
-        ];
+    public function deleteUserUnauthorisedTokenTest(): void {
+        $token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsb2NhbGhvc3QiLCJhdWQiOiJsb2NhbGhvc3QiLCJpYXQiOjE2MjAwNjc1ODIsImV4cCI6MTYyMDA3MTE4MiwiZGF0YSI6eyJpZCI6IjMyNDEifX0.cnPT7b7BmUf3lQW18DDTxae1Gd9-4fkzDkG5jnLZAk8';
 
-        setup_account($data);
-
-        $request = new_session($data, $this->host);
-
-        delete_user($data);
-
-        $client = new Client(['base_url' => $this->host]);
-        try {
-            $request = $client->request('DELETE', $this->host.'/user.php', [
-                'headers' => ['Authorization' => 'Bearer'.$request->body],
-                'body' => json_encode([
-                    'username' => $data['username'],
-                    'password' => $data['password'].'asd',
-                ]),
-            ]);
-
-            $statusCode = $request->getStatusCode();
-
-        } catch (GuzzleException $e) {
-            $statusCode = $e->getCode();
-        }
-
-        delete_user($data);
+        $request = delete_request($this->host.'/user.php',
+            ['Authorization', 'Bearer '.$token],
+            ['password' => 'asdasdasdasd']
+        );
 
         self::assertEquals(
             401,
-            $statusCode,
+            $request['code'],
             'Status code should be 401'
         );
+
+        self::assertEmpty($request['body']);
     }
 }

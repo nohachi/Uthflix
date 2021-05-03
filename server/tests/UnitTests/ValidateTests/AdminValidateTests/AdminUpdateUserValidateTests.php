@@ -130,11 +130,11 @@ class AdminValidateTests extends RepositoryTestsClass {
     /** @test */
     public function adminUpdateUserDataValidatorOnlyUsernameTest(): void {
         $data = [
-            'username' => 'temp_user_user12312312213213143',
+            'username' => 'temp_u13213143',
         ];
 
         $user_data = [
-            'username' => 'temp_user_user12312312213213143',
+            'username' => 'temp_13143',
             'password' => 'asdkasjdfklfjsd',
             'name' => 'afikjsdfsdf',
             'role' => 0,
@@ -152,13 +152,13 @@ class AdminValidateTests extends RepositoryTestsClass {
     /** @test */
     public function adminUpdateUserDataValidatorNoRoleTest(): void {
         $data = [
-            'username' => 'temp_user_user12312312213213143',
+            'username' => 'temp_us3213143',
             'password' => 'asdkasjdfklfjsd',
             'name' => 'afikjsdfsdf',
         ];
 
         $user_data = [
-            'username' => 'temp_user_user123123123',
+            'username' => 'temp_3123123',
             'password' => 'asdkasjdfklfjsd',
             'name' => 'afikjsdfsdf',
             'role' => 0,
@@ -178,7 +178,7 @@ class AdminValidateTests extends RepositoryTestsClass {
         $data = [];
 
         $user_data = [
-            'username' => 'temp_user_user123123123',
+            'username' => 'temp123123',
             'password' => 'asdkasjdfklfjsd',
             'name' => 'afikjsdfsdf',
             'role' => 0,

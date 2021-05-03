@@ -55,7 +55,7 @@ class AdminUpdateUserTest extends TestClass {
                 'adminPassword' => $admin_data['password'],
                 'data' => [
                     'username' => $user_data['username'],
-                    'password' => $user_data['password'].'asdasd',
+                    'password' => $user_data['password'].'52222',
                     'name' => $user_data['name'].' 2',
                     'role' => $user_data['role'],
                 ]
@@ -64,7 +64,7 @@ class AdminUpdateUserTest extends TestClass {
 
         delete_user([
             'username' => $user_data['username'],
-            'password' => $user_data['password'].'asdasd',
+            'password' => $user_data['password'].'52222',
         ]);
 
         self::assertEquals(

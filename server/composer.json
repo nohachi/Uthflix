@@ -7,7 +7,8 @@
     "require-dev": {
         "guzzlehttp/guzzle": "^7.0",
         "phpunit/phpunit": "^9.5",
-        "rmccue/requests": "^1.8"
+        "rmccue/requests": "^1.8",
+        "ext-curl": "*"
     },
     "autoload": {
         "psr-4": {

@@ -45,7 +45,7 @@ class AdminUserController {
         ];
 
         if(array_key_exists('password', $user)) {
-            $data['password'] = $user['password'];
+            $data['password'] = hasher($user['password']);
         }
 
         $result = UserRepository::updateUserById($conn, $user_id, $data);
