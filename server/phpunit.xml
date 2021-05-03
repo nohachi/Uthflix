@@ -19,5 +19,9 @@
             <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/UpdateUserTests.php</directory>
             <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/DeleteUserTests.php</directory>
         </testsuite>
+
+        <testsuite name="AdminValTests">
+            <directory>tests/UnitTests/ValidateTests/AdminValidateTests/AdminUpdateUserValidateTests.php</directory>
+        </testsuite>
     </testsuites>
 </phpunit>

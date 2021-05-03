@@ -58,7 +58,7 @@ class Repository {
         if(!$selectors) {
             return false;
         }
-
+        
         return $conn->updateQuery(
             'DELETE FROM '.$table.' WHERE '.$string_selectors.';',
             $selectors,

@@ -7,7 +7,7 @@ use Dotenv\Dotenv;
 
 require_once __DIR__.'/../../vendor/autoload.php';
 
-class TestClass extends TestCase {
+abstract class TestClass extends TestCase {
     protected string $host;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

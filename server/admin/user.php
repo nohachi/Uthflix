@@ -1,12 +1,12 @@
 <?php
 
 use Controllers\AdminController\AdminUserController;
+use Middlewares\AdminValidate;
 use Middlewares\RoleAuth;
-use Middlewares\UserValidate;
 
 require_once __DIR__ . '/../pre_process.php';
 require_once __DIR__.'/../middlewares/RoleAuth.php';
-require_once __DIR__.'/../middlewares/validators/UserValidate.php';
+require_once __DIR__.'/../middlewares/validators/AdminValidate.php';
 require_once __DIR__ . '/../controllers/AdminController/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();
@@ -54,7 +54,7 @@ function update_user_handler($conn, $admin_id, $user_id, $body) {
         return;
     }
 
-    if(!UserValidate::updateUserBody($body['data'])) {
+    if(!AdminValidate::updateUserData($body['data'])) {
         http_response_code(422);
         return;
     }

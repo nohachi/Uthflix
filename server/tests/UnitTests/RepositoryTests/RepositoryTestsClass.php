@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 require_once __DIR__.'/../../../vendor/autoload.php';
 require_once __DIR__.'/../../../classes/DatabaseConnection.php';
 
-class RepositoryTestsClass extends TestCase {
+abstract class RepositoryTestsClass extends TestCase {
     protected DatabaseConnection $conn;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

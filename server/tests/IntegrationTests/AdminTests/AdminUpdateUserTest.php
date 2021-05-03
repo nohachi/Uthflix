@@ -26,6 +26,7 @@ class AdminUpdateUserTest extends TestClass {
             'username' => 'temp_user99999222',
             'password' => 'asdasdasd',
             'name' => 'Temp Name',
+            'role' => 0,
         ];
 
         $request = new_session($admin_data);
@@ -56,6 +57,7 @@ class AdminUpdateUserTest extends TestClass {
                     'username' => $user_data['username'],
                     'password' => $user_data['password'].'asdasd',
                     'name' => $user_data['name'].' 2',
+                    'role' => $user_data['role'],
                 ]
             ])
         );
@@ -135,6 +137,7 @@ class AdminUpdateUserTest extends TestClass {
             'username' => 'temp_user',
             'password' => 'asdasdasd',
             'name' => 'Temp Name',
+            'role' => 0,
         ];
 
         $request = new_session($admin_data);
@@ -190,6 +193,7 @@ class AdminUpdateUserTest extends TestClass {
             'username' => 'temp_user',
             'password' => 'asdasdasd',
             'name' => 'Temp Name',
+            'role' => 0,
         ];
 
         $request = new_session($admin_data);

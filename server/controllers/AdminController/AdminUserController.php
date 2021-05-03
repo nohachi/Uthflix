@@ -38,11 +38,17 @@ class AdminUserController {
             return;
         }
 
-        $result = UserRepository::updateUserById($conn, $user_id, [
+        $data = [
             'username' => $user['username'],
-            'password' => hasher($user['password']),
-            'name' => $user['name']
-        ]);
+            'name' => $user['name'],
+            'role' => $user['role'],
+        ];
+
+        if(array_key_exists('password', $user)) {
+            $data['password'] = $user['password'];
+        }
+
+        $result = UserRepository::updateUserById($conn, $user_id, $data);
 
         if(!$result) {
             http_response_code(404);

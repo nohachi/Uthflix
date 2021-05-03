@@ -4,6 +4,12 @@ run:
 test:
 	./vendor/bin/phpunit
 
+test-int:
+	./vendor/bin/phpunit --filter $(FUNC) ./tests/IntegrationTests/$(D)
+
+test-unit:
+	./vendor/bin/phpunit --filter $(FUNC) ./tests/UnitTests/$(D)
+
 test-func:
 	./vendor/bin/phpunit --filter $(FUNC) ./tests/$(D)
 
