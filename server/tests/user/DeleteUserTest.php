@@ -20,7 +20,7 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_9912',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -30,9 +30,9 @@ class DeleteUserTest extends TestClass {
         $request = delete_user($data);
 
         self::assertEquals(
-            201,
+            200,
             $request->getStatusCode(),
-            'Status code should be 201'
+            'Status code should be 200'
         );
 
         self::assertEquals('', $request->getBody(), 'Should return empty body.');

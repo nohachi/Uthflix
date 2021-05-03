@@ -19,7 +19,7 @@ class UpdateUserTest extends TestClass {
     /** @test */
     public function updateUserTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_23',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -41,9 +41,9 @@ class UpdateUserTest extends TestClass {
         delete_user($newData);
 
         self::assertEquals(
-            201,
+            200,
             $request->status_code,
-            'Status code should be 201'
+            'Status code should be 200'
         );
 
         self::assertEmpty($request->body, 'Should return empty body.');
@@ -123,7 +123,7 @@ class UpdateUserTest extends TestClass {
     /** @test */
     public function updateUserMissingDataTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_test',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];

@@ -19,7 +19,7 @@ class NewUserTest extends TestClass {
     /** @test */
     public function newUserTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_9999',
             'password' => 'asdasdasd',
             'name' => 'Anna',
         ];
@@ -29,9 +29,9 @@ class NewUserTest extends TestClass {
         $request = Requests::post($this->host.'/user.php', [], json_encode($data));
 
         self::assertEquals(
-            200,
+            201,
             $request->status_code,
-            'Status code should be 200'
+            'Status code should be 201'
         );
 
         self::assertNotEmpty($request->body, 'Should return auth token.');
@@ -42,7 +42,7 @@ class NewUserTest extends TestClass {
     /** @test */
     public function newUserEmptyNameTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'temp_user_22222',
             'password' => 'asdasdasd',
             'name' => '',
         ];
@@ -52,9 +52,9 @@ class NewUserTest extends TestClass {
         $request = Requests::post($this->host.'/user.php', [], json_encode($data));;
 
         self::assertEquals(
-            200,
+            201,
             $request->status_code,
-            'Status code should be 200'
+            'Status code should be 201'
         );
 
         self::assertNotEmpty($request->body, 'Should return auth token.');

@@ -11,7 +11,7 @@ use function PHPUnit\Framework\assertEquals;
 include_once __DIR__.'/../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
 
-class GetCompaniesTest extends TestClass {
+class AdminGetUserByIdTest extends TestClass {
     protected string $host;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
@@ -19,7 +19,7 @@ class GetCompaniesTest extends TestClass {
     }
 
     /** @test */
-    public function getCompaniesTest(): void {
+    public function getUserByIdTest(): void {
         $data = [
             'username' => 'admin',
             'password' => 'asdasdasd',
@@ -28,7 +28,7 @@ class GetCompaniesTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/company.php',
+            $this->host.'/admin/user.php?id=19',
             ['Authorization' => 'Bearer '.$request->body]
         );
 
@@ -40,26 +40,22 @@ class GetCompaniesTest extends TestClass {
 
         $body = json_decode($request->body);
 
-        self::assertIsArray($body, 'Should return a list.');
-        self::assertArrayHasKey('id', (array)$body[0], 'Company object should have id prop.');
-        self::assertArrayHasKey('username', (array)$body[0], 'Company object should have username prop.');
-        self::assertArrayHasKey('name', (array)$body[0], 'Company object should have name prop.');
+        self::assertArrayHasKey('id', (array)$body, 'User object should have id prop.');
+        self::assertArrayHasKey('username', (array)$body, 'User object should have username prop.');
+        self::assertArrayHasKey('name', (array)$body, 'User object should have name prop.');
     }
 
     /** @test */
-    public function getCompaniesInvalidTokenTest(): void {
+    public function getUserByIdInvalidTokenTest(): void {
         $data = [
             'username' => 'admin',
             'password' => 'asdasdasd',
-            'name' => 'Admin',
         ];
-
-        setup_account($data);
 
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/company.php',
+            $this->host.'/admin/user.php?id=19',
             ['Authorization' => 'Bearer '.$request->body.'asd']
         );
 
@@ -71,6 +67,31 @@ class GetCompaniesTest extends TestClass {
 
         $body = json_decode($request->body);
 
-        self::assertEmpty($body, 'Should return empty body.');
+        self::assertEmpty($body, 'Body should be empty.');
+    }
+
+    /** @test */
+    public function getUserByIdNotFoundTest(): void {
+        $data = [
+            'username' => 'admin',
+            'password' => 'asdasdasd',
+        ];
+
+        $request = new_session($data);
+
+        $request = Requests::get(
+            $this->host.'/admin/user.php?id=9999999',
+            ['Authorization' => 'Bearer '.$request->body]
+        );
+
+        self::assertEquals(
+            404,
+            $request->status_code,
+            'Status code should be 404.'
+        );
+
+        $body = json_decode($request->body);
+
+        self::assertEmpty($body, 'Body should be empty.');
     }
 }

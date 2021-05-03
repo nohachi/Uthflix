@@ -1,6 +1,6 @@
 <?php
 
-use Controllers\AdminController\CompanyController;
+use Controllers\AdminController\AdminUserController;
 use Controllers\SessionController;
 use Bramus\Router\Router;
 use Controllers\UserController;
@@ -18,7 +18,7 @@ require_once __DIR__.'/classes/DatabaseConnection.php';
 
 require_once __DIR__.'/controllers/SessionController.php';
 require_once __DIR__.'/controllers/UserController.php';
-require_once __DIR__.'/controllers/AdminController/CompanyController.php';
+require_once __DIR__ . '/controllers/AdminController/AdminUserController.php';
 
 function setup(): array {
     /* Environment variables */

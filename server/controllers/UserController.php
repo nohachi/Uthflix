@@ -45,6 +45,8 @@ class UserController {
         }
 
         SessionController::newSession($conn, $body);
+
+        http_response_code(201);
     }
 
     public static function getUser(DatabaseConnection $conn, string $username): void {
@@ -92,7 +94,7 @@ class UserController {
             return;
         }
 
-        http_response_code(201);
+        http_response_code(200);
     }
 
     public static function deleteUser(DatabaseConnection $conn, int $id, string $password) {
@@ -117,7 +119,7 @@ class UserController {
             return;
         }
 
-        http_response_code(201);
+        http_response_code(200);
     }
 
     public static function getSelf(DatabaseConnection $conn, int $id) {

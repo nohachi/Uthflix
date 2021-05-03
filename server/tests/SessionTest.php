@@ -29,9 +29,9 @@ class SessionTest extends TestClass {
         $request = new_session($data);
 
         self::assertEquals(
-            200,
+            201,
             $request->status_code,
-            'Status code should be 200.'
+            'Status code should be 201.'
         );
 
         self::assertNotEmpty($request->body, 'Should get an auth key.');
