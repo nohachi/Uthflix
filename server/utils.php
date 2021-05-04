@@ -43,6 +43,16 @@ function serialise_selectors($selectors): ?string {
     return substr($string, 0, -5);
 }
 
+function serialise_selectors_same_column($selectors, $selector_id): ?string {
+    $serialised = '';
+    foreach($selectors as $value) {
+        foreach($value as $v) {
+            $serialised .= $selector_id.' = '.$v.' OR ';
+        }
+    }
+    return substr($serialised, 0, -4);
+}
+
 function serialise_setters($setters): ?string {
     if(!count($setters)) {
         return null;
@@ -52,7 +62,6 @@ function serialise_setters($setters): ?string {
     foreach($setters as $key => $value) {
         $string = $string.$key.' = :'.$key.', ';
     }
-
     return substr($string, 0, -2);
 }
 
@@ -68,6 +77,21 @@ function serialise_values($values): ?string {
     return substr($string, 0, -2);
 }
 
+/* https://stackoverflow.com/a/9546302 */
+function array_flat($array) {
+    $result = array();
+
+    foreach ($array as $key => $value)  {
+        if(is_array($value)) {
+            $result = array_merge($result, array_flat($value));
+        } else {
+            $result[$key] = $value;
+        }
+    }
+
+    return $result;
+}
+
 function debug_print($output): void {
-    fwrite(STDERR, print_r($output, TRUE));
+    fwrite(STDERR, print_r($output.PHP_EOL, TRUE));
 }

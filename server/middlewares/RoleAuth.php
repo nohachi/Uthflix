@@ -33,7 +33,7 @@ class RoleAuth extends Auth {
             return false;
         }
 
-        if($result['role'] < $authRole) {
+        if($result['role'] != $authRole) {
             return false;
         }
 

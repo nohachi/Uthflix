@@ -62,7 +62,7 @@ class AdminUpdateUserTest extends TestClass {
             ])
         );
 
-        delete_user([
+        $request2 = delete_user([
             'username' => $user_data['username'],
             'password' => $user_data['password'].'52222',
         ]);
@@ -74,6 +74,72 @@ class AdminUpdateUserTest extends TestClass {
         );
 
         self::assertEmpty($request->body, 'Should return empty body.');
+
+        /* It means the password has been updated because the user logged in and deleted themselves. */
+        self::assertEquals(200, $request2['code'], 'Must be 200.');
+    }
+
+    /** @test */
+    public function updateUserNoPasswordTest(): void {
+        $admin_data = [
+            'username' => 'admin',
+            'password' => 'asdasdasd',
+        ];
+
+        $user_data = [
+            'username' => 'temp_user99999222',
+            'password' => 'asdasdasd',
+            'name' => 'Temp Name',
+            'role' => 0,
+        ];
+
+        $request = new_session($admin_data);
+
+        $token = $request->body;
+
+        setup_account($user_data);
+
+        $request = Requests::get($this->host.'/admin/user.php?role=0',
+            ['Authorization' => 'Bearer '.$token]
+        );
+
+        $body = json_decode($request->body);
+
+        $user_get = null;
+        foreach($body as $user) {
+            if($user->username == $user_data['username']) {
+                $user_get = $user;
+                break;
+            }
+        }
+
+        $request = Requests::patch(
+            $this->host.'/admin/user.php?id='.$user_get->id,
+            ['Authorization' => 'Bearer '.$token], json_encode([
+                'adminPassword' => $admin_data['password'],
+                'data' => [
+                    'username' => $user_data['username'],
+                    'name' => $user_data['name'].' 2',
+                    'role' => $user_data['role'],
+                ]
+            ])
+        );
+
+        $request2 = delete_user([
+            'username' => $user_data['username'],
+            'password' => $user_data['password'],
+        ]);
+
+        self::assertEquals(
+            200,
+            $request->status_code,
+            'Status code should be 200.'
+        );
+
+        self::assertEmpty($request->body, 'Should return empty body.');
+
+        /* It means the password hasn't been updated because the user logged in and deleted themselves. */
+        self::assertEquals(200, $request2['code'], 'Must be 200.');
     }
 
     /** @test */

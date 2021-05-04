@@ -3,7 +3,6 @@
 
 namespace Middlewares;
 
-
 class AdminValidate {
     public static function updateUserData($body): bool {
         if(

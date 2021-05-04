@@ -20,8 +20,29 @@
             <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/DeleteUserTests.php</directory>
         </testsuite>
 
+        <testsuite name="CatRepTests">
+            <directory>tests/UnitTests/RepositoryTests/CategoryRepositoryTests.php</directory>
+        </testsuite>
+
+        <testsuite name="EntRepTests">
+            <directory>tests/UnitTests/RepositoryTests/EntryRepositoryTests.php</directory>
+        </testsuite>
+
         <testsuite name="AdminValTests">
             <directory>tests/UnitTests/ValidateTests/AdminValidateTests/AdminUpdateUserValidateTests.php</directory>
+        </testsuite>
+        <testsuite name="CompValTests">
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyNewEntryValidateTests.php</directory>
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
+        </testsuite>
+        <testsuite name="CompEpsSeasTests">
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
+        </testsuite>
+
+        <testsuite name="UtilsTests">
+            <directory>tests/UnitTests/UtilsTests/ArrayFlatTests.php</directory>
+            <directory>tests/UnitTests/UtilsTests/SerialiseSelectorsSameColumnTests.php</directory>
+
         </testsuite>
     </testsuites>
 </phpunit>

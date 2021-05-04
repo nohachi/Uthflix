@@ -38,6 +38,26 @@ class Repository {
         );
     }
 
+    /*
+     * Selectors must have the following format:
+     * [
+     *      [id => 1],
+     *      [id => 3],
+     *      etc
+     * ]
+    */
+    protected static function selectQueryMultipleIds($conn, $table, array $selectors, array $columns = ['*']) {
+        $selectors_string = serialise_selectors_same_column($selectors, 'id');
+        $columns = serialise_table_columns($columns);
+
+        if(!$selectors) {
+            return false;
+        }
+
+        return $conn->selectQuery(
+            'SELECT '.$columns.' FROM '.$table.' WHERE '.$selectors_string.';');
+    }
+
     protected static function updateQuery($conn, $table, array $selectors, array $values) {
         $string_values = serialise_setters($values);
         $string_selectors = serialise_selectors($selectors);
