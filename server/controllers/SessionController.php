@@ -9,10 +9,15 @@ require_once __DIR__.'/../repository/UserRepository.php';
 
 class SessionController {
     public static function newSession($conn, $body) {
-        $result = UserRepository::getUserByUsername($conn, $body['username'], ['id', 'username', 'password']);
+        $result = UserRepository::getUserByUsername($conn, $body['username'], ['id', 'username', 'password', 'banned']);
 
         if(!$result || !password_verify($body['password'], $result['password'])) {
             http_response_code(401);
+            return;
+        }
+
+        if($result['banned'] == 1) {
+            http_response_code(403);
             return;
         }
 

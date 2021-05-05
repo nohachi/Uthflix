@@ -1,5 +1,7 @@
 <?php
 
+namespace Tests\UnitTests\UtilsTests;
+
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__.'/../../../utils.php';

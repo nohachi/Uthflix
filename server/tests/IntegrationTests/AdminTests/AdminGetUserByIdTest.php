@@ -3,12 +3,12 @@
 namespace Tests\IntegrationTests\AdminTests;
 
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
 
-class AdminGetUserByIdTest extends TestClass {
+class factory_jazzyAdminGetUserByIdTest extends TestClass {
     protected string $host;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
@@ -25,7 +25,7 @@ class AdminGetUserByIdTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/user.php?id=19',
+            $this->host.'/admin/user.php?id=3',
             ['Authorization' => 'Bearer '.$request->body]
         );
 
@@ -35,11 +35,11 @@ class AdminGetUserByIdTest extends TestClass {
             'Status code should be 200.'
         );
 
-        $body = json_decode($request->body);
+        $body = (array)json_decode($request->body);
 
-        self::assertArrayHasKey('id', (array)$body, 'UserTests object should have id prop.');
-        self::assertArrayHasKey('username', (array)$body, 'UserTests object should have username prop.');
-        self::assertArrayHasKey('name', (array)$body, 'UserTests object should have name prop.');
+        self::assertArrayHasKey('id', $body, 'Body should have id prop.');
+        self::assertArrayHasKey('username', $body, 'Body should have username prop.');
+        self::assertArrayHasKey('name', $body, 'Body should have name prop.');
     }
 
     /** @test */
@@ -52,7 +52,7 @@ class AdminGetUserByIdTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/user.php?id=19',
+            $this->host.'/admin/user.php?id=3',
             ['Authorization' => 'Bearer '.$request->body.'asd']
         );
 
@@ -77,7 +77,7 @@ class AdminGetUserByIdTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/user.php?id=9999999',
+            $this->host.'/admin/user.php?id=0',
             ['Authorization' => 'Bearer '.$request->body]
         );
 

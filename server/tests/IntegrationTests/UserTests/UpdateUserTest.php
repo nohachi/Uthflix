@@ -2,12 +2,14 @@
 
 namespace Tests\IntegrationTests\UserTests;
 
+use Repository\UserRepository;
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
 include_once __DIR__.'/../../../utils.php';
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class UpdateUserTest extends TestClass {
     protected string $host;
@@ -19,119 +21,101 @@ class UpdateUserTest extends TestClass {
     /** @test */
     public function updateUserTest(): void {
         $data = [
-            'username' => 'temp_user_23',
+            'username' => 'lerche_2',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
         $newData = [
-            'oldPassword' => 'asdasdasd',
-            'username' => 'temp_user_new',
+            'oldPassword' => $data['password'],
+            'username' => 'new_username',
             'password' => 'asdasdasdasd',
-            'name' => 'Anna Anna',
+            'name' => 'Anna',
         ];
 
-        setup_account($data);
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], json_encode($newData));
 
-        delete_user($newData);
+        $result = UserRepository::getUser($this->conn, ['username' => $newData['username']]);
 
         self::assertEquals(
             200,
             $request->status_code,
             'Status code should be 200'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
+        self::assertNotEmpty($result, 'User must exist in database.');
     }
 
     /** @test */
     public function updateUserUnauthorisedTokenTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'lateen',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
         $newData = [
             'oldPassword' => 'asdasdasd',
-            'username' => 'temp_user_new',
+            'username' => 'new_lateen',
             'password' => 'asdasdasdasd',
-            'name' => 'Anna Anna',
+            'name' => 'Anna',
         ];
 
-        setup_account($data);
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer'.$request->body,
+            'Authorization' => 'Bearer'.$request->body.'asdasdasd',
         ], json_encode($newData));
-
-        delete_user($data);
 
         self::assertEquals(
             401,
             $request->status_code,
             'Status code should be 401'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
     public function updateUserUnauthorisedPasswordTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'healcodger',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
         $newData = [
-            'oldPassword' => 'asdasdasd',
+            'oldPassword' => 'asdasdasdasdasd',
             'username' => 'temp_user_new',
             'password' => 'asdasdasdasd',
-            'name' => 'Anna Anna',
+            'name' => 'Anna',
         ];
 
-        setup_account($data);
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
-        ], json_encode([
-            'oldPassword' => $newData['oldPassword'].'asd',
-            'username' => $newData['username'],
-            'password' => $newData['password'],
-            'name' => $newData['name'],
-        ]));
-
-        delete_user($data);
+        ], json_encode($newData));
 
         self::assertEquals(
             401,
             $request->status_code,
             'Status code should be 401'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
     public function updateUserMissingDataTest(): void {
         $data = [
-            'username' => 'temp_user_test',
+            'username' => 'kyoto_animation',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
         $newData = [
             'oldPassword' => 'asdasdasd',
-            'username' => 'temp_user_new',
-            'name' => 'Anna Anna',
+            'username' => 'kyotoanimation',
+            'name' => 'Kyoto Animation',
         ];
 
         setup_account($data);
@@ -146,37 +130,29 @@ class UpdateUserTest extends TestClass {
             $request->status_code,
             'Status code should be 422'
         );
-
-        delete_user($data);
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
     public function updateUserBadRequestTest(): void {
         $data = [
-            'username' => 'temp_user',
+            'username' => 'kyoto_animation',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
-        $newData = '{"oldPassword":"asdasdasd","username":"temp_user_new","password":"asdasdasdasd","name":"Anna Anna"';
+        $newData = '{"oldPassword":"asdasdasd","username":"kyotoanimation","password":"asdasdasdasd","name":"Anna"';
 
-        setup_account($data);
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
         ], $newData);
 
-        delete_user($data);
-
         self::assertEquals(
             400,
             $request->status_code,
             'Status code should be 400'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

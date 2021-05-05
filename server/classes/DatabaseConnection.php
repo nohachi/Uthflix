@@ -12,7 +12,7 @@ class DatabaseConnection {
 
     public function __construct() {
         $this->dbHost = $_ENV['DB_HOST'];
-        $this->dbName = $_ENV['DB_NAME'];
+        $this->dbName = $_ENV['ENV'] == 'prod' ? $_ENV['DB_NAME'] : $_ENV['DB_DEV'];
         $this->dbUsername = $_ENV['DB_USERNAME'];
         $this->dbPassword = $_ENV['DB_PASSWORD'];
 
@@ -23,7 +23,8 @@ class DatabaseConnection {
                 $this->dbPassword,
                 [PDO::MYSQL_ATTR_FOUND_ROWS => true],
             );
-        } catch(PDOException $error) {
+
+        } catch(PDOException $e) {
             http_response_code(500);
         }
     }

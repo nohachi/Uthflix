@@ -5,9 +5,11 @@ namespace Middlewares;
 use DatabaseConnection;
 use JwtHandler;
 use PDOException;
+use Repository\UserRepository;
 
 require_once __DIR__.'/../vendor/autoload.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
+require_once __DIR__.'/../repository/UserRepository.php';
 require_once __DIR__.'/../utils.php';
 
 class Auth extends JwtHandler {
@@ -49,14 +51,11 @@ class Auth extends JwtHandler {
 
     protected function userExists(int $id): bool {
         try {
-            $result = $this->conn->selectQuery(
-                'SELECT username FROM users WHERE id = :id AND banned = 0;', [
-                    'id' => $id
-                ]);
-
-            return (bool)count($result);
+            return (bool)UserRepository::getUser($this->conn, [
+                'id' => $id,
+                'banned' => 0,
+            ]);
         } catch(PDOException $e) { }
-
         return false;
     }
 
@@ -83,5 +82,22 @@ class Auth extends JwtHandler {
         }
 
         return null;
+    }
+
+    public function isBanned(): bool {
+
+        if(!$this->getTokenId()) {
+            return false;
+        }
+
+        try {
+            /* Temp hazaplast. */
+            $user = UserRepository::getUserById($this->conn, $this->getTokenId());
+
+            if($user['banned'] == 1) {
+                return true;
+            }
+        } catch(PDOException $e) { }
+        return false;
     }
 }

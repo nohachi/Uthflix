@@ -1,15 +1,16 @@
 <?php
 
 
-namespace UnitTests\RepositoryTests\UserRepositoryTests;
+namespace Tests\UnitTests\RepositoryTests;
 
 use Repository\UserRepository;
+use Tests\TestClass;
 use UnitTests\RepositoryTests\RepositoryTestsClass;
 
-require_once __DIR__.'/../RepositoryTestsClass.php';
-require_once __DIR__.'/../../../../repository/UserRepository.php';
+require_once __DIR__.'/../../TestClass.php';
+require_once __DIR__ . '/../../../repository/UserRepository.php';
 
-class SelectUserTests extends RepositoryTestsClass {
+class SelectUserTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
         parent::__construct($name, $data, $dataName);
     }
@@ -18,10 +19,9 @@ class SelectUserTests extends RepositoryTestsClass {
     public function getUserByIdTest(): void {
         $select = ['username', 'name', 'role'];
 
-        $result = UserRepository::getUserById($this->conn, 18, $select);
+        $result = UserRepository::getUserById($this->conn, 1, $select);
 
         self::assertNotEmpty($result, 'Should return something.');
-
         self::assertEquals('admin', $result['username'], 'Username should be admin.');
         self::assertArrayHasKey('role', $result, 'Role should be returned.');
         self::assertArrayNotHasKey('id', $result, 'ID should not be returned.');
@@ -31,7 +31,7 @@ class SelectUserTests extends RepositoryTestsClass {
 
     /** @test */
     public function getUserByIdAllTest(): void {
-        $result = UserRepository::getUserById($this->conn, 18);
+        $result = UserRepository::getUserById($this->conn, 1);
 
         self::assertNotEmpty($result, 'Should return something.');
 
@@ -53,7 +53,6 @@ class SelectUserTests extends RepositoryTestsClass {
         $result = UserRepository::getUser($this->conn, $selectors, $select);
 
         self::assertNotEmpty($result, 'Should return something.');
-
         self::assertEquals('admin', $result['username'], 'Username should be admin.');
         self::assertArrayHasKey('role', $result, 'Role should be returned.');
         self::assertArrayHasKey('id', $result, 'ID should be returned.');
@@ -75,7 +74,7 @@ class SelectUserTests extends RepositoryTestsClass {
         self::assertEquals('admin', $result['username'], 'Username should be admin.');
         self::assertArrayHasKey('role', $result, 'Role should be returned.');
         self::assertArrayHasKey('id', $result, 'ID should be returned.');
-        self::assertArrayHasKey('password', $result, 'Password should not be returned.');
-        self::assertArrayHasKey('banned', $result, 'Banned should not be returned.');
+        self::assertArrayHasKey('password', $result, 'Password should be returned.');
+        self::assertArrayHasKey('banned', $result, 'Banned should be returned.');
     }
 }

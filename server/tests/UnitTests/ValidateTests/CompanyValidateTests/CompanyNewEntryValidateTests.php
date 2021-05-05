@@ -1,15 +1,15 @@
 <?php
 
 
-namespace UnitTests\ValidateTests\CompanyValidateTests;
+namespace Tests\UnitTests\ValidateTests\CompanyValidateTests;
 
 use Middlewares\CompanyValidate;
-use UnitTests\RepositoryTests\RepositoryTestsClass;
+use Tests\TestClass;
 
-require_once __DIR__.'/../../RepositoryTests/RepositoryTestsClass.php';
+require_once __DIR__.'/../../../TestClass.php';
 require_once __DIR__.'/../../../../middlewares/validators/CompanyValidate.php';
 
-class CompanyNewEntryValidateTests extends RepositoryTestsClass {
+class CompanyNewEntryValidateTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
         parent::__construct($name, $data, $dataName);
     }

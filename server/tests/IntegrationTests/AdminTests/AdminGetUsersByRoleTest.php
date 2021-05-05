@@ -3,9 +3,9 @@
 namespace Tests\IntegrationTests\AdminTests;
 
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
 
 class AdminGetUsersByRoleTest extends TestClass {
@@ -48,10 +48,7 @@ class AdminGetUsersByRoleTest extends TestClass {
         $data = [
             'username' => 'admin',
             'password' => 'asdasdasd',
-            'name' => 'Admin',
         ];
-
-        setup_account($data);
 
         $request = new_session($data);
 

@@ -12,12 +12,14 @@
         <testsuite name="AdminTests">
             <directory>tests/IntegrationTests/AdminTests</directory>
         </testsuite>
+        <testsuite name="IntTests">
+            <file>tests/IntegrationTests/SessionTests.php</file>
+            <file>tests/IntegrationTests/AuthTests.php</file>
+        </testsuite>
 
         <testsuite name="UserRepTests">
-            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/SelectUserTests.php</directory>
-            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/InsertUserTests.php</directory>
-            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/UpdateUserTests.php</directory>
-            <directory>tests/UnitTests/RepositoryTests/UserRepositoryTests/DeleteUserTests.php</directory>
+            <file>tests/UnitTests/RepositoryTests/UserRepositoryTests.php</file>
+            <file>tests/UnitTests/RepositoryTests/SelectUserTests.php</file>
         </testsuite>
 
         <testsuite name="CatRepTests">

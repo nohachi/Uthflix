@@ -10,7 +10,6 @@ require_once __DIR__.'/../classes/JwtHandler.php';
 
 class UserController {
     public static function newUser(DatabaseConnection $conn, array $body): void {
-
         $result = UserRepository::insertUser($conn,  [
             'username' => $body['username'],
             'password' => hasher($body['password']),

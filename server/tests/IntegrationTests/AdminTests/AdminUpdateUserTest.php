@@ -2,11 +2,13 @@
 
 namespace Tests\IntegrationTests\AdminTests;
 
+use Repository\UserRepository;
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class AdminUpdateUserTest extends TestClass {
     protected string $host;
@@ -23,7 +25,7 @@ class AdminUpdateUserTest extends TestClass {
         ];
 
         $user_data = [
-            'username' => 'temp_user99999222',
+            'username' => 'dummy',
             'password' => 'asdasdasd',
             'name' => 'Temp Name',
             'role' => 0,
@@ -31,41 +33,17 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = new_session($admin_data);
 
-        $token = $request->body;
-
-        setup_account($user_data);
-
-        $request = Requests::get($this->host.'/admin/user.php?role=0',
-            ['Authorization' => 'Bearer '.$token]
-        );
-
-        $body = json_decode($request->body);
-
-        $user_get = null;
-        foreach($body as $user) {
-            if($user->username == $user_data['username']) {
-                $user_get = $user;
-                break;
-            }
-        }
+        $result = UserRepository::getUser($this->conn, ['username' => 'coffeehouse'], ['id']);
 
         $request = Requests::patch(
-            $this->host.'/admin/user.php?id='.$user_get->id,
-            ['Authorization' => 'Bearer '.$token], json_encode([
+            $this->host.'/admin/user.php?id='.$result['id'],
+            ['Authorization' => 'Bearer '.$request->body], json_encode([
                 'adminPassword' => $admin_data['password'],
-                'data' => [
-                    'username' => $user_data['username'],
-                    'password' => $user_data['password'].'52222',
-                    'name' => $user_data['name'].' 2',
-                    'role' => $user_data['role'],
-                ]
+                'data' => $user_data,
             ])
         );
 
-        $request2 = delete_user([
-            'username' => $user_data['username'],
-            'password' => $user_data['password'].'52222',
-        ]);
+        $result = UserRepository::getUserById($this->conn, $result['id'], ['username']);
 
         self::assertEquals(
             200,
@@ -74,9 +52,7 @@ class AdminUpdateUserTest extends TestClass {
         );
 
         self::assertEmpty($request->body, 'Should return empty body.');
-
-        /* It means the password has been updated because the user logged in and deleted themselves. */
-        self::assertEquals(200, $request2['code'], 'Must be 200.');
+        self::assertEquals($user_data['username'], $result['username'], 'Username must be '.$user_data['username'].'.');
     }
 
     /** @test */
@@ -87,48 +63,24 @@ class AdminUpdateUserTest extends TestClass {
         ];
 
         $user_data = [
-            'username' => 'temp_user99999222',
-            'password' => 'asdasdasd',
-            'name' => 'Temp Name',
+            'username' => 'dummy_new_username',
+            'name' => 'Dummy Name',
             'role' => 0,
         ];
 
         $request = new_session($admin_data);
 
-        $token = $request->body;
-
-        setup_account($user_data);
-
-        $request = Requests::get($this->host.'/admin/user.php?role=0',
-            ['Authorization' => 'Bearer '.$token]
-        );
-
-        $body = json_decode($request->body);
-
-        $user_get = null;
-        foreach($body as $user) {
-            if($user->username == $user_data['username']) {
-                $user_get = $user;
-                break;
-            }
-        }
+        $result = UserRepository::getUser($this->conn, ['username' => 'healcodger'], ['id']);
 
         $request = Requests::patch(
-            $this->host.'/admin/user.php?id='.$user_get->id,
-            ['Authorization' => 'Bearer '.$token], json_encode([
+            $this->host.'/admin/user.php?id='.$result['id'],
+            ['Authorization' => 'Bearer '.$request->body], json_encode([
                 'adminPassword' => $admin_data['password'],
-                'data' => [
-                    'username' => $user_data['username'],
-                    'name' => $user_data['name'].' 2',
-                    'role' => $user_data['role'],
-                ]
+                'data' => $user_data,
             ])
         );
 
-        $request2 = delete_user([
-            'username' => $user_data['username'],
-            'password' => $user_data['password'],
-        ]);
+        $result = UserRepository::getUserById($this->conn, $result['id'], ['username']);
 
         self::assertEquals(
             200,
@@ -137,9 +89,7 @@ class AdminUpdateUserTest extends TestClass {
         );
 
         self::assertEmpty($request->body, 'Should return empty body.');
-
-        /* It means the password hasn't been updated because the user logged in and deleted themselves. */
-        self::assertEquals(200, $request2['code'], 'Must be 200.');
+        self::assertEquals($user_data['username'], $result['username'], 'Username must be '.$user_data['username'].'.');
     }
 
     /** @test */
@@ -152,7 +102,7 @@ class AdminUpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/user.php?id=19',
+            $this->host.'/admin/user.php?id=4',
             ['Authorization' => 'Bearer '.$request->body.'asd']
         );
 
@@ -161,10 +111,7 @@ class AdminUpdateUserTest extends TestClass {
             $request->status_code,
             'Status code should be 404.'
         );
-
-        $body = json_decode($request->body);
-
-        self::assertEmpty($body, 'Body should be empty.');
+        self::assertEmpty($request->body, 'Body should be empty.');
     }
 
     /** @test */
@@ -177,7 +124,7 @@ class AdminUpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get(
-            $this->host.'/admin/user.php?id=9999999',
+            $this->host.'/admin/user.php?id=0',
             ['Authorization' => 'Bearer '.$request->body]
         );
 
@@ -186,10 +133,7 @@ class AdminUpdateUserTest extends TestClass {
             $request->status_code,
             'Status code should be 404.'
         );
-
-        $body = json_decode($request->body);
-
-        self::assertEmpty($body, 'Body should be empty.');
+        self::assertEmpty($request->body, 'Body should be empty.');
     }
 
     /** @test */
@@ -201,50 +145,28 @@ class AdminUpdateUserTest extends TestClass {
 
         $user_data = [
             'username' => 'temp_user',
-            'password' => 'asdasdasd',
             'name' => 'Temp Name',
-            'role' => 0,
         ];
 
         $request = new_session($admin_data);
 
+        $result = UserRepository::getUser($this->conn, ['username' => '_zabra'], ['id']);
+
         $token = $request->body;
 
-        setup_account($user_data);
-
-        $request = Requests::get($this->host.'/admin/user.php?role=0',
-            ['Authorization' => 'Bearer '.$token]
-        );
-
-        $body = json_decode($request->body);
-
-        $user_get = null;
-        foreach($body as $user) {
-            if($user->username == $user_data['username']) {
-                $user_get = $user;
-                break;
-            }
-        }
-
         $request = Requests::patch(
-            $this->host.'/admin/user.php?id='.$user_get->id,
+            $this->host.'/admin/user.php?id='.$result['id'],
             ['Authorization' => 'Bearer '.$token], json_encode([
                 'adminPassword' => $admin_data['password'],
-                'data' => [
-                    'username' => $user_data['username'],
-                    'name' => $user_data['name'].' 2',
-                ]
+                'data' => $user_data,
             ])
         );
-
-        delete_user($user_data);
 
         self::assertEquals(
             422,
             $request->status_code,
             'Status code should be 422.'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 
@@ -255,45 +177,19 @@ class AdminUpdateUserTest extends TestClass {
             'password' => 'asdasdasd',
         ];
 
-        $user_data = [
-            'username' => 'temp_user',
-            'password' => 'asdasdasd',
-            'name' => 'Temp Name',
-            'role' => 0,
-        ];
+        $result = UserRepository::getUser($this->conn, ['username' => 'factory_jazzy_2'], ['id']);
 
         $request = new_session($admin_data);
 
-        $token = $request->body;
-
-        setup_account($user_data);
-
-        $request = Requests::get($this->host.'/admin/user.php?role=0',
-            ['Authorization' => 'Bearer '.$token]
-        );
-
-        $body = json_decode($request->body);
-
-        $user_get = null;
-        foreach($body as $user) {
-            if($user->username == $user_data['username']) {
-                $user_get = $user;
-                break;
-            }
-        }
-
         $request = Requests::patch(
-            $this->host.'/admin/user.php?id='.$user_get->id,
-            ['Authorization' => 'Bearer '.$token], 'asd{');
-
-        delete_user($user_data);
+            $this->host.'/admin/user.php?id='.$result['id'],
+            ['Authorization' => 'Bearer '.$request->body], 'asd{');
 
         self::assertEquals(
             401,
             $request->status_code,
             'Status code should be 401.'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

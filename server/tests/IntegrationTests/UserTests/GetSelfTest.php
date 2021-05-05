@@ -2,10 +2,11 @@
 
 namespace Tests\IntegrationTests\UserTests;
 
+use Repository\UserRepository;
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
 
 class GetSelfTest extends TestClass {
@@ -18,12 +19,10 @@ class GetSelfTest extends TestClass {
     /** @test */
     public function getSelfTest(): void {
         $data = [
-            'username' => 'yuu',
+            'username' => 'jc_staff',
             'password' => 'asdasdasd',
-            'name' => '',
         ];
 
-        setup_account($data);
         $request = new_session($data);
 
         $request = Requests::get($this->host.'/user.php', [
@@ -38,7 +37,7 @@ class GetSelfTest extends TestClass {
 
         $body = (array)json_decode($request->body);
 
-        self::assertEquals('yuu', $body['username'], 'Should be yuu.');
+        self::assertEquals($data['username'], $body['username'], 'Should be '.$data['username'].'.');
         self::assertArrayHasKey('name', $body, 'Name must exist.');
         self::assertArrayHasKey('role', $body, 'Role must exist.');
 
@@ -53,8 +52,10 @@ class GetSelfTest extends TestClass {
     /** @test */
     public function getSelfAsCompany(): void {
         $data = [
-            'username' => 'yui',
+            'username' => 'kyoto_animation',
             'password' => 'asdasdasd',
+            'name' => 'Kyoto Animation',
+            'role' => 1,
         ];
 
         $request = new_session($data);
@@ -71,21 +72,21 @@ class GetSelfTest extends TestClass {
 
         $body = (array)json_decode($request->body);
 
-        self::assertEquals('yui', $body['username'], 'Username must be yui.');
-        self::assertEquals('Kyoto Animation', $body['name'], 'Name must be Kyoto Animation');
-        self::assertEquals('1', $body['role'], 'Role must be company.');
+        self::assertEquals($data['username'], $body['username'], 'Username must be '.$data['username'].'.');
+        self::assertEquals($data['name'], $body['name'], 'Name must be '.$data['name'].'.');
+        self::assertEquals($data['role'], $body['role'], 'Role must be '.$data['role'].'.');
     }
 
     /** @test */
     public function getSelfUserNotFound(): void {
         $data = [
-            'username' => 'temp_user_9991',
+            'username' => 'factory_jazzy',
             'password' => 'asdasdasd',
         ];
 
-        $request = setup_account($data);
+        $request = new_session($data);
 
-        delete_user($data);
+        UserRepository::deleteUser($this->conn, ['username' => $data['username']]);
 
         $request = Requests::get($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body,
@@ -96,18 +97,17 @@ class GetSelfTest extends TestClass {
             $request->status_code,
             'Status code should be 401'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
     public function getSelfUnauthorised(): void {
         $data = [
-            'username' => 'temp_user_9_9_9',
+            'username' => 'usa_network',
             'password' => 'asdasdasd',
         ];
 
-        $request = setup_account($data);
+        $request = new_session($data);
 
         $request = Requests::get($this->host.'/user.php', [
             'Authorization' => 'Bearer '.$request->body.'asd',
@@ -120,7 +120,6 @@ class GetSelfTest extends TestClass {
             $request->status_code,
             'Status code should be 401'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

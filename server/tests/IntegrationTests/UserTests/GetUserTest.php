@@ -3,10 +3,11 @@
 namespace Tests\IntegrationTests\UserTests;
 
 use Requests;
-use Tests\IntegrationTests\TestClass;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class GetUserTest extends TestClass {
     protected string $host;
@@ -17,15 +18,9 @@ class GetUserTest extends TestClass {
 
     /** @test */
     public function getUserTest(): void {
-        $data = [
-            'username' => 'yuu',
-            'password' => 'asdasdasd',
-            'name' => '',
-        ];
+        $username = 'coffeehouse';
 
-        setup_account($data);
-
-        $request = Requests::get($this->host.'/user.php?username='.$data['username']);
+        $request = Requests::get($this->host.'/user.php?username='.$username);
 
         self::assertEquals(
             200,
@@ -35,12 +30,12 @@ class GetUserTest extends TestClass {
 
         $body = (array)json_decode($request->body);
 
-        self::assertEquals('yuu', $body['username'], 'Should be yuu.');
+        self::assertEquals($username, $body['username'], 'Should be '.$username.'.');
         self::assertArrayHasKey('role', $body, 'Role must exist.');
 
-        self::assertArrayNotHasKey('name', $body, 'Name must exist.');
         self::assertArrayNotHasKey('id', $body, 'ID must exist.');
         self::assertArrayNotHasKey('password', $body, 'Password must not exist.');
+        self::assertArrayNotHasKey('name', $body, 'Name not must exist.');
         self::assertArrayNotHasKey('0', $body, '0 index must not exist.');
         self::assertArrayNotHasKey('1', $body, '1 index must not exist.');
         self::assertArrayNotHasKey('2', $body, '2 index must not exist.');
@@ -49,15 +44,9 @@ class GetUserTest extends TestClass {
 
     /** @test */
     public function getUserAsCompanyTest(): void {
-        $data = [
-            'username' => 'yui',
-            'password' => 'asdasdas',
-            'name' => '',
-        ];
+        $username = 'kyoto_animation';
 
-        setup_account($data);
-
-        $request = Requests::get($this->host.'/user.php?username='.$data['username']);
+        $request = Requests::get($this->host.'/user.php?username='.$username);
 
         self::assertEquals(
             200,
@@ -73,21 +62,15 @@ class GetUserTest extends TestClass {
 
     /** @test */
     public function getUserNotFoundTest(): void {
-        $data = [
-            'username' => 'this_username_does_not_exist',
-            'password' => 'asdasdasd',
-        ];
+        $username = 'this_username_does_not_exist';
 
-        delete_user($data);
-
-        $request = Requests::get($this->host.'/user.php?username=this_username_does_not_exist');
+        $request = Requests::get($this->host.'/user.php?username='.$username);
 
         self::assertEquals(
             404,
             $request->status_code,
             'Status code should be 404'
         );
-
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

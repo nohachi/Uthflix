@@ -1,17 +1,18 @@
 <?php
 
 
-namespace UnitTests\ValidateTests\AdminValidateTests;
+namespace Tests\UnitTests\ValidateTests\AdminValidateTests;
 
 use Middlewares\AdminValidate;
 use Repository\UserRepository;
+use Tests\TestClass;
 use UnitTests\RepositoryTests\RepositoryTestsClass;
 
-require_once __DIR__.'/../../RepositoryTests/RepositoryTestsClass.php';
+require_once __DIR__.'/../../../TestClass.php';
 require_once __DIR__.'/../../../../middlewares/validators/AdminValidate.php';
 require_once __DIR__.'/../../../../repository/UserRepository.php';
 
-class AdminValidateTests extends RepositoryTestsClass {
+class AdminValidateTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
         parent::__construct($name, $data, $dataName);
     }

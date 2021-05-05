@@ -66,6 +66,16 @@ class Repository {
             return false;
         }
 
+        /* Handle duplicates */
+        foreach($selectors as $k => $v) {
+            if(array_key_exists($k, $values)) {
+                $new_key = $k.'2';
+                $string_selectors = str_replace(':'.$k, ':'.$new_key, $string_selectors);
+                $selectors[$new_key] = $v;
+                unset($selectors[$k]);
+            }
+        }
+
         return $conn->updateQuery(
             'UPDATE '.$table.' SET '.$string_values.' WHERE '.$string_selectors.';',
             array_merge($values, $selectors),

@@ -3,10 +3,12 @@
 namespace Tests\IntegrationTests\UserTests;
 
 use GuzzleHttp\Exception\GuzzleException;
-use Tests\IntegrationTests\TestClass;
+use Repository\UserRepository;
+use Tests\TestClass;
 
-include_once __DIR__.'/../TestClass.php';
+include_once __DIR__ . '/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class DeleteUserTest extends TestClass {
     protected string $host;
@@ -18,47 +20,41 @@ class DeleteUserTest extends TestClass {
     /** @test */
     public function deleteUserTest(): void {
         $data = [
-            'username' => 'temp_user_9ss912',
+            'username' => 'white_fox',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
-        setup_account($data);
-
         $request = delete_user($data);
+        $result = UserRepository::getUser($this->conn, ['username' => $data['username']]);
 
         self::assertEquals(
             200,
             $request['code'],
             'Status code should be 200'
         );
-
-        self::assertEquals('', $request['body'], 'Should return empty body.');
+        self::assertEmpty($request['body'], 'Should return empty body.');
+        self::assertNull($result, 'User '.$data['username'].' must not exist.');
     }
 
     /** @test */
     public function deleteUserInvalidPasswordTest(): void {
         $data = [
-            'username' => 'temp_user_000_000',
+            'username' => 'triangle_stuff',
             'password' => 'asdasdasd',
-            'name' => 'Anna',
         ];
 
-        $request = setup_account($data);
+        $request = new_session($data);
 
         $request = delete_request($this->host.'/user.php',
             ['Authorization', 'Bearer '.$request->body],
-            ['password' => 'asdasdasdasd']
+            ['password' => $data['password'].'asdasdasd'],
         );
-
-        delete_user($data);
 
         self::assertEquals(
             401,
             $request['code'],
             'Status code should be 401'
         );
-
         self::assertEmpty($request['body'], 'Should return empty body.');
     }
 
@@ -76,7 +72,6 @@ class DeleteUserTest extends TestClass {
             $request['code'],
             'Status code should be 401'
         );
-
         self::assertEmpty($request['body']);
     }
 }

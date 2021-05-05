@@ -2,7 +2,9 @@
 
 namespace Tests\IntegrationTests;
 
-include_once __DIR__ . '/TestClass.php';
+use Tests\TestClass;
+
+include_once __DIR__ . '/../TestClass.php';
 include_once __DIR__ . '/test_utils.php';
 
 class SessionTests extends TestClass {
@@ -15,12 +17,9 @@ class SessionTests extends TestClass {
     /** @test */
     public function newSessionTest(): void {
         $data = [
-            'username' => 'yuu',
+            'username' => 'admin',
             'password' => 'asdasdasd',
-            'name' => '',
         ];
-
-        setup_account($data);
 
         $request = new_session($data);
 
@@ -29,19 +28,15 @@ class SessionTests extends TestClass {
             $request->status_code,
             'Status code should be 201.'
         );
-
         self::assertNotEmpty($request->body, 'Should get an auth key.');
     }
 
     /** @test */
     public function newSessionUnauthorisedTest(): void {
         $data = [
-            'username' => 'yuu',
+            'username' => 'admin',
             'password' => 'asdasdasdasd',
-            'name' => '',
         ];
-
-        setup_account($data);
 
         $request = new_session($data);
 
@@ -50,7 +45,23 @@ class SessionTests extends TestClass {
             $request->status_code,
             'Status code should be 401.'
         );
+        self::assertEmpty($request->body, 'Should return empty body.');
+    }
 
+    /** @test */
+    public function newSessionBannedTest(): void {
+        $data = $data = [
+            'username' => 'zealyzealyzealy',
+            'password' => 'asdasdasd',
+        ];
+
+        $request = new_session($data);
+
+        self::assertEquals(
+            403,
+            $request->status_code,
+            'Status code should be 403.'
+        );
         self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

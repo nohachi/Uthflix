@@ -3,11 +3,13 @@
 use Controllers\UserController;
 use Middlewares\Auth;
 use Middlewares\UserValidate;
+use Repository\UserRepository;
 
 require_once __DIR__ . '/pre_process.php';
 require_once __DIR__.'/middlewares/Auth.php';
 require_once __DIR__.'/middlewares/validators/UserValidate.php';
 require_once __DIR__.'/controllers/UserController.php';
+require_once __DIR__.'/repository/UserRepository.php';
 
 [$conn, $headers, $body] = setup();
 
@@ -62,8 +64,7 @@ function patch_handler($conn, $headers, $body) {
     $auth = new Auth($conn, $headers);
 
     if(!$auth->isAuth()) {
-        http_response_code(401);
-        return;
+        http_response_code($auth->isBanned() ? 403 : 401);
     }
 
     $id = $auth->getTokenId();
@@ -81,7 +82,7 @@ function delete_handler($conn, $headers, $body) {
     $auth = new Auth($conn, $headers);
 
     if(!$auth->isAuth()) {
-        http_response_code(401);
+        http_response_code($auth->isBanned() ? 403 : 401);
         return;
     }
 
@@ -102,7 +103,7 @@ function get_self_handler($conn, $headers) {
     $auth = new Auth($conn, $headers);
 
     if(!$auth->isAuth()) {
-        http_response_code(401);
+        http_response_code($auth->isBanned() ? 403 : 401);
         return;
     }
 
