@@ -8,16 +8,18 @@ use Repository\UserRepository;
 require_once __DIR__.'/../../repository/UserRepository.php';
 
 class AdminUserController {
-    public static function getUsersByRole(DatabaseConnection $conn, int $role) {
-
-        $result = UserRepository::getUsersByRole($conn, $role, ['id', 'username', 'name', 'banned']);
+    public static function getUsersByRole(DatabaseConnection $conn, int $role): void {
+        $result = UserRepository::getUsersByRole(
+            $conn, $role, ['id', 'username', 'name', 'banned']
+        );
 
         echo json_encode($result);
     }
 
-    public static function getUserById(DatabaseConnection $conn, int $id) {
-
-        $result = UserRepository::getUserById($conn, $id, ['id', 'username', 'name', 'role', 'banned']);
+    public static function getUserById(DatabaseConnection $conn, int $id): void {
+        $result = UserRepository::getUserById(
+            $conn, $id, ['id', 'username', 'name', 'role', 'banned']
+        );
 
         if(!$result) {
             http_response_code(404);
@@ -27,7 +29,9 @@ class AdminUserController {
         echo json_encode($result);
     }
 
-    public static function updateUser(DatabaseConnection $conn, int $admin_id, int $user_id, array $body) {
+    public static function updateUser(
+        DatabaseConnection $conn, int $admin_id, int $user_id, array $body
+    ): void {
         $user = $body['data'];
         $admin_password = $body['adminPassword'];
 
@@ -58,7 +62,10 @@ class AdminUserController {
         http_response_code(200);
     }
 
-    public static function deleteUser(DatabaseConnection $conn, int $admin_id, int $user_id, array $body) {
+    public static function deleteUser(
+        DatabaseConnection $conn, int $admin_id, int $user_id, array $body
+    ): void {
+
         $admin_password = $body['adminPassword'];
 
         $result = UserRepository::getUserById($conn, $admin_id, ['password']);

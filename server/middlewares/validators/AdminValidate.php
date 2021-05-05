@@ -4,7 +4,7 @@
 namespace Middlewares;
 
 class AdminValidate {
-    public static function updateUserData($body): bool {
+    public static function updateUserData(array $body): bool {
         if(
             !isset($body['username']) ||
             !isset($body['role']) ||

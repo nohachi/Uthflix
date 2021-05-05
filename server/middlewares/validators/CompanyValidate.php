@@ -21,7 +21,7 @@ class CompanyValidate {
     }
 
     #[Pure]
-    public static function newEntry($body): bool {
+    public static function newEntry(array $body): bool {
         /* Id is being taken from auth token */
         if(
             !isset($body['name']) ||

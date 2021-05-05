@@ -50,7 +50,6 @@ class JwtHandler {
         return $this->jwt;
     }
 
-    #[ArrayShape(["auth" => "int", "message" => ""])]
     protected function errorMsg($msg): array {
         return [
             "auth" => 0,
@@ -58,7 +57,6 @@ class JwtHandler {
         ];
     }
 
-    #[ArrayShape(["auth" => "int", "exp" => "mixed", "data" => "mixed"])]
     public function jwtDecodeData(string $jwt_token): ?array {
         try{
             $data = JWT::decode($jwt_token, $this->jwtSecret, array('HS256'));
@@ -75,7 +73,7 @@ class JwtHandler {
             UnexpectedValueException |
             BeforeValidException |
             InvalidArgumentException $e
-        ){ }
+        ) { }
 
         return null;
     }

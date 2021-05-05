@@ -5,7 +5,7 @@ namespace Middlewares;
 require_once __DIR__.'/../../utils.php';
 
 class UserValidate {
-    public static function newUserBody($body): bool {
+    public static function newUserBody(array $body): bool {
         if(
             empty($body['username']) ||
             empty($body['password']) ||
@@ -21,7 +21,7 @@ class UserValidate {
         return true;
     }
 
-    public static function updateUserBody($body): bool {
+    public static function updateUserBody(array $body): bool {
         return self::newUserBody($body);
     }
 }

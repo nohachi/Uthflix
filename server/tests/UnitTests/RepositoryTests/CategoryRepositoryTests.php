@@ -33,26 +33,23 @@ class CategoryRepositoryTests extends TestClass {
         self::assertNull($result2, 'Category must not exist in database.');
     }
 
-//    /** @test */
-//    public function categoryRepositoryGetByMultipleIdsTests(): void {
-//        $data = [
-//            ['name' => 'Drama'],
-//            ['name' => 'Romance'],
-//            ['name' => 'Adventure'],
-//        ];
-//
-//        $data_ids = [];
-//
-//        foreach($data as $category) {
-//            CategoryRepository::insertCategory($this->conn, ['name' => $category['name']]);
-//            $result = CategoryRepository::getCategory($this->conn, ['name' => $category['name']], ['id']);
-//            array_push($data_ids, ['category_id' => $result['id']]);
-//        }
-//
-//        $result = CategoryRepository::getCategoriesByMultipleIds($this->conn, $data_ids);
-//
-//        $this->conn->updateQuery('DELETE FROM categories WHERE id > 100');
-//
-//        self::assertIsArray($result, 'Must be successful.');
-//    }
+    /** @test */
+    public function categoryRepositoryGetByMultipleIdsTests(): void {
+        $data = [
+            ['name' => 'Drama'],
+            ['name' => 'Romance'],
+            ['name' => 'Adventure'],
+        ];
+
+        $data_ids = [];
+
+        foreach($data as $category) {
+            CategoryRepository::insertCategory($this->conn, ['name' => $category['name']]);
+            $result = CategoryRepository::getCategory($this->conn, ['name' => $category['name']], ['id']);
+            array_push($data_ids, ['category_id' => $result['id']]);
+        }
+
+        $result = CategoryRepository::getCategoriesByMultipleIds($this->conn, $data_ids);
+        self::assertIsArray($result, 'Must be successful.');
+    }
 }

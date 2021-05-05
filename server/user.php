@@ -3,9 +3,9 @@
 use Controllers\UserController;
 use Middlewares\Auth;
 use Middlewares\UserValidate;
-use Repository\UserRepository;
 
-require_once __DIR__ . '/pre_process.php';
+require_once __DIR__.'/pre_process.php';
+require_once __DIR__.'/classes/DatabaseConnection.php';
 require_once __DIR__.'/middlewares/Auth.php';
 require_once __DIR__.'/middlewares/validators/UserValidate.php';
 require_once __DIR__.'/controllers/UserController.php';
@@ -35,7 +35,7 @@ switch($_SERVER['REQUEST_METHOD']) {
 }
 
 /* Handlers */
-function post_handler($conn, $body) {
+function post_handler(DatabaseConnection $conn, ?array $body): void {
     if(empty($body)) {
         http_response_code(400);
         return;
@@ -54,7 +54,7 @@ function get_handler($conn) {
     UserController::getUser($conn, $username);
 }
 
-function patch_handler($conn, $headers, $body) {
+function patch_handler(DatabaseConnection $conn, array $headers, ?array $body): void {
 
     if(!$body) {
         http_response_code(400);
@@ -77,7 +77,7 @@ function patch_handler($conn, $headers, $body) {
     UserController::updateUser($conn, $id, $body);
 }
 
-function delete_handler($conn, $headers, $body) {
+function delete_handler(DatabaseConnection $conn, array $headers, ?array $body): void {
 
     $auth = new Auth($conn, $headers);
 
@@ -98,7 +98,7 @@ function delete_handler($conn, $headers, $body) {
     UserController::deleteUser($conn, $id, $password);
 }
 
-function get_self_handler($conn, $headers) {
+function get_self_handler(DatabaseConnection $conn, array $headers): void {
 
     $auth = new Auth($conn, $headers);
 

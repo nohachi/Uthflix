@@ -2,7 +2,8 @@
 
 use Controllers\SessionController;
 
-require_once __DIR__ . '/pre_process.php';
+require_once __DIR__.'/pre_process.php';
+require_once __DIR__.'/classes/DatabaseConnection.php';
 require_once __DIR__.'/controllers/SessionController.php';
 
 [$conn, $headers, $body] = setup();
@@ -15,6 +16,6 @@ switch($_SERVER['REQUEST_METHOD']) {
         http_response_code(404);
 }
 
-function post_handler($conn, $body) {
+function post_handler(DatabaseConnection $conn, ?array $body): void {
     SessionController::newSession($conn, $body);
 }

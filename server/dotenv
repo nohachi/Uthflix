@@ -1,6 +1,8 @@
 # Rename to .env and remove this comment.
 DB_HOST=databas_uri
 DB_NAME=database_name
+DB_DEV=dev_database_name
 DB_USERNAME=username
 DB_PASSWORD=password
 JWT_SECRET=secret_key
+ENV=dev|prod # Select one.

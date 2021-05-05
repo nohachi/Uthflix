@@ -3,12 +3,12 @@
 
 namespace Repository;
 
-use JetBrains\PhpStorm\Pure;
+use DatabaseConnection;
 
+require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../utils.php';
 
 class Repository {
-    #[Pure]
     private function selectSerialiser($columns, $selectors): ?array {
         $columns = serialise_table_columns($columns);
         $selectors_string = serialise_selectors($selectors);
@@ -20,7 +20,10 @@ class Repository {
         return [$columns, $selectors_string];
     }
 
-    protected static function selectFirstQuery($conn, $table, array $selectors, array $columns = ['*']) {
+    protected static function selectFirstQuery(
+        DatabaseConnection $conn, string $table, array $selectors, array $columns = ['*']
+    ): ?array {
+
         [$columns, $selectors_string] = self::selectSerialiser($columns, $selectors);
 
         return $conn->selectFirstQuery(
@@ -29,7 +32,10 @@ class Repository {
         );
     }
 
-    protected static function selectQuery($conn, $table, array $selectors, array $columns = ['*']) {
+    protected static function selectQuery(
+        DatabaseConnection $conn, string $table, array $selectors, array $columns = ['*']
+    ): ?array {
+
         [$columns, $selectors_string] = self::selectSerialiser($columns, $selectors);
 
         return $conn->selectQuery(
@@ -46,7 +52,9 @@ class Repository {
      *      etc
      * ]
     */
-    protected static function selectQueryMultipleIds($conn, $table, array $selectors, array $columns = ['*']) {
+    protected static function selectQueryMultipleIds(
+        DatabaseConnection $conn, string $table, array $selectors, array $columns = ['*']
+    ): ?array {
         $selectors_string = serialise_selectors_same_column($selectors, 'id');
         $columns = serialise_table_columns($columns);
 
@@ -58,7 +66,10 @@ class Repository {
             'SELECT '.$columns.' FROM '.$table.' WHERE '.$selectors_string.';');
     }
 
-    protected static function updateQuery($conn, $table, array $selectors, array $values) {
+    protected static function updateQuery(
+        DatabaseConnection $conn, string $table, array $selectors, array $values
+    ): ?bool {
+
         $string_values = serialise_setters($values);
         $string_selectors = serialise_selectors($selectors);
 
@@ -70,7 +81,11 @@ class Repository {
         foreach($selectors as $k => $v) {
             if(array_key_exists($k, $values)) {
                 $new_key = $k.'2';
-                $string_selectors = str_replace(':'.$k, ':'.$new_key, $string_selectors);
+                $string_selectors = str_replace(
+                    ':'.$k,
+                    ':'.$new_key,
+                    $string_selectors
+                );
                 $selectors[$new_key] = $v;
                 unset($selectors[$k]);
             }
@@ -82,7 +97,10 @@ class Repository {
         );
     }
 
-    protected static function deleteQuery($conn, $table, array $selectors) {
+    protected static function deleteQuery(
+        DatabaseConnection $conn, string $table, array $selectors
+    ): bool {
+
         $string_selectors = serialise_selectors($selectors);
 
         if(!$selectors) {
@@ -95,7 +113,9 @@ class Repository {
         );
     }
 
-    protected static function insertQuery($conn, $table, array $data) {
+    protected static function insertQuery(
+        DatabaseConnection $conn, string $table, array $data
+    ): bool {
         $columns = serialise_table_columns(array_keys($data));
         $values = serialise_values(array_keys($data));
 
@@ -109,7 +129,9 @@ class Repository {
         );
     }
 
-    public static function insertMultiple($conn, $table, array $data): bool {
+    public static function insertMultiple(
+        DatabaseConnection $conn, string $table, array $data
+    ): bool {
         /* Serialise column. */
         $columns_string = '(';
         $columns = $data[0];
@@ -131,6 +153,8 @@ class Repository {
         }
         $values_string = substr($values_string, 0, -2);
 
-        return $conn->insertQuery('INSERT INTO '.$table.' '.$columns_string.' VALUES '.$values_string.';');
+        return $conn->insertQuery(
+            'INSERT INTO '.$table.' '.$columns_string.' VALUES '.$values_string.';'
+        );
     }
 }

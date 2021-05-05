@@ -11,39 +11,66 @@ require_once __DIR__.'/../utils.php';
 class ContributorRepository extends Repository {
     private const table = 'contributors';
 
-    public static function getContributor(DatabaseConnection $conn, array $selectors, array $columns = ['*']): ?array {
+    public static function getContributor(
+        DatabaseConnection $conn, array $selectors, array $columns = ['*']
+    ): ?array {
+
         return self::selectFirstQuery($conn, self::table, $selectors, $columns);
     }
 
-    public static function getContributorById(DatabaseConnection $conn, int $id, array $select = ['*']): ?array {
+    public static function getContributorById(
+        DatabaseConnection $conn, int $id, array $select = ['*']
+    ): ?array {
+
         return self::getEntry($conn, ['id' => $id], $select);
     }
 
-    public static function getContributors(DatabaseConnection $conn, array $selectors, array $columns = ['*']): ?array {
+    public static function getContributors(
+        DatabaseConnection $conn, array $selectors, array $columns = ['*']
+    ): ?array {
+
         return self::selectQuery($conn, self::table, $selectors, $columns);
     }
 
-    public static function getContributorsMultipleIds(DatabaseConnection $conn, array $selectors, array $columns = ['*']): ?array {
+    public static function getContributorsMultipleIds(
+        DatabaseConnection $conn, array $selectors, array $columns = ['*']
+    ): ?array {
+
         return self::selectQueryMultipleIds($conn, self::table, $selectors, $columns);
     }
 
-    public static function updateContributor(DatabaseConnection $conn, array $selectors, array $values): bool {
+    public static function updateContributor(
+        DatabaseConnection $conn, array $selectors, array $values
+    ): bool {
+
         return self::updateQuery($conn, self::table, $selectors, $values);
     }
 
-    public static function updateContributorById(DatabaseConnection $conn, $id, array $values): bool {
+    public static function updateContributorById(
+        DatabaseConnection $conn, int $id, array $values
+    ): bool {
+
         return self::updateQuery($conn, self::table, ['id' => $id], $values);
     }
 
-    public static function deleteContributor(DatabaseConnection $conn, array $selectors): bool {
+    public static function deleteContributor(
+        DatabaseConnection $conn, array $selectors
+    ): bool {
+
         return self::deleteQuery($conn, self::table, $selectors);
     }
 
-    public static function deleteContributorById(DatabaseConnection $conn, $id): bool {
+    public static function deleteContributorById(
+        DatabaseConnection $conn, int $id
+    ): bool {
+
         return self::deleteQuery($conn, self::table, ['id' => $id]);
     }
 
-    public static function insertContributor(DatabaseConnection $conn, array $data): bool {
+    public static function insertContributor(
+        DatabaseConnection $conn, array $data
+    ): bool {
+
         return self::insertQuery($conn, self::table, $data);
     }
 }

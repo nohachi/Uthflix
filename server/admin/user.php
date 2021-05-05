@@ -4,10 +4,11 @@ use Controllers\AdminController\AdminUserController;
 use Middlewares\AdminValidate;
 use Middlewares\RoleAuth;
 
-require_once __DIR__ . '/../pre_process.php';
+require_once __DIR__.'/../pre_process.php';
+require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../middlewares/RoleAuth.php';
 require_once __DIR__.'/../middlewares/validators/AdminValidate.php';
-require_once __DIR__ . '/../controllers/AdminController/AdminUserController.php';
+require_once __DIR__.'/../controllers/AdminController/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();
 
@@ -45,15 +46,18 @@ switch($_SERVER['REQUEST_METHOD']) {
         http_response_code(404);
 }
 
-function get_all_handler($conn, $role) {
+function get_all_handler(DatabaseConnection $conn, int $role): void {
     AdminUserController::getUsersByRole($conn, $role);
 }
 
-function get_by_id_handler($conn, $id) {
+function get_by_id_handler(DatabaseConnection $conn, int $id): void {
    AdminUserController::getUserById($conn, $id);
 }
 
-function update_user_handler($conn, $admin_id, $user_id, $body) {
+function update_user_handler(
+    DatabaseConnection $conn, int $admin_id, int $user_id, ?array $body
+): void {
+
     if(!$body) {
         http_response_code(401);
         return;
@@ -67,7 +71,10 @@ function update_user_handler($conn, $admin_id, $user_id, $body) {
     AdminUserController::updateUser($conn, $admin_id, $user_id, $body);
 }
 
-function delete_user_handler($conn, $admin_id, $user_id, $body) {
+function delete_user_handler(
+    DatabaseConnection $conn, int $admin_id, int $user_id, ?array $body
+) {
+
     if(!$body) {
         http_response_code(401);
         return;

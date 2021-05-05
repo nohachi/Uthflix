@@ -8,11 +8,11 @@ require_once __DIR__.'/../../utils.php';
 
 const HOST = 'http://localhost:8000';
 
-function new_session($data, string $host = HOST): Requests_Response {
+function new_session(array $data, string $host = HOST): Requests_Response {
     return Requests::post($host.'/session.php', [], json_encode($data));
 }
 
-function setup_account($data, $host = HOST): Requests_Response {
+function setup_account(array $data, $host = HOST): Requests_Response {
     return Requests::post($host.'/user.php', [], json_encode($data));
 }
 

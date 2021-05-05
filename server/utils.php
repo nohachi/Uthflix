@@ -15,7 +15,7 @@ function hasher(string $password): string {
     return password_hash($password, PASSWORD_BCRYPT, $options);
 }
 
-function serialise_table_columns($columns): ?string {
+function serialise_table_columns(array $columns): ?string {
     if(!count($columns)) {
         return null;
     }
@@ -31,7 +31,7 @@ function serialise_table_columns($columns): ?string {
     return '*';
 }
 
-function serialise_selectors($selectors): ?string {
+function serialise_selectors(array $selectors): ?string {
     if(!count($selectors)) {
         return null;
     }
@@ -43,7 +43,7 @@ function serialise_selectors($selectors): ?string {
     return substr($string, 0, -5);
 }
 
-function serialise_selectors_same_column($selectors, $selector_id): ?string {
+function serialise_selectors_same_column(array $selectors, string $selector_id): ?string {
     $serialised = '';
     foreach($selectors as $value) {
         foreach($value as $v) {
@@ -65,7 +65,7 @@ function serialise_setters($setters): ?string {
     return substr($string, 0, -2);
 }
 
-function serialise_values($values): ?string {
+function serialise_values(array $values): ?string {
     if(!count($values)) {
         return null;
     }
@@ -78,7 +78,7 @@ function serialise_values($values): ?string {
 }
 
 /* https://stackoverflow.com/a/9546302 */
-function array_flat($array) {
+function array_flat(array $array): array {
     $result = array();
 
     foreach ($array as $key => $value)  {
@@ -92,6 +92,6 @@ function array_flat($array) {
     return $result;
 }
 
-function debug_print($output): void {
+function debug_print(mixed $output): void {
     fwrite(STDERR, print_r($output.PHP_EOL, TRUE));
 }

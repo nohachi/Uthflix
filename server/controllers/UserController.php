@@ -33,7 +33,9 @@ class UserController {
 
     public static function getUser(DatabaseConnection $conn, string $username): void {
 
-        $result = UserRepository::getUserByUsername($conn, $username, ['username', 'name', 'role']);
+        $result = UserRepository::getUserByUsername(
+            $conn, $username, ['username', 'name', 'role']
+        );
 
         if(!$result) {
             http_response_code(404);
@@ -51,7 +53,6 @@ class UserController {
     }
 
     public static function updateUser(DatabaseConnection $conn, int $id, array $user): void {
-
         $result = UserRepository::getUserById($conn, $id, ['password']);
 
         if(!$result || !password_verify($user['oldPassword'], $result['password'])) {
@@ -75,7 +76,6 @@ class UserController {
     }
 
     public static function deleteUser(DatabaseConnection $conn, int $id, string $password) {
-
         $result = UserRepository::getUserById($conn, $id, ['password']);
 
         if(!$result || !password_verify($password, $result['password'])) {
@@ -94,7 +94,6 @@ class UserController {
     }
 
     public static function getSelf(DatabaseConnection $conn, int $id) {
-
         $result = UserRepository::getUserById($conn, $id, ['username', 'name', 'role']);
 
         if(!$result) {

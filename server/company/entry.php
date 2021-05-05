@@ -2,10 +2,11 @@
 
 use Middlewares\RoleAuth;
 
-require_once __DIR__ . '/../pre_process.php';
+require_once __DIR__.'/../pre_process.php';
+require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../middlewares/RoleAuth.php';
 require_once __DIR__.'/../middlewares/validators/AdminValidate.php';
-require_once __DIR__ . '/../controllers/AdminController/AdminUserController.php';
+require_once __DIR__.'/../controllers/AdminController/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();
 
@@ -32,7 +33,10 @@ switch($_SERVER['REQUEST_METHOD']) {
         http_response_code(404);
 }
 
-function post_handler($conn, $body, $roleAuth) {
+function post_handler(
+    DatabaseConnection $conn, ?array $body, RoleAuth $roleAuth
+): void {
+
     if($roleAuth->isAuthRole(1)) {
 
     }
