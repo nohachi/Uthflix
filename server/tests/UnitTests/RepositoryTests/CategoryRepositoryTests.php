@@ -25,7 +25,8 @@ class CategoryRepositoryTests extends TestClass {
 
     /** @test */
     public function categoryRepositoryDeleteTests(): void {
-        $data = ['name' => 'Drama'];
+        $data = ['name' => 'Yuri'];
+        CategoryRepository::insertCategory($this->conn, $data);
         $result = CategoryRepository::deleteCategory($this->conn, ['name' => $data['name']]);
         $result2 = CategoryRepository::getCategory($this->conn, $data);
         self::assertEquals(true, $result, 'Must be successful.');

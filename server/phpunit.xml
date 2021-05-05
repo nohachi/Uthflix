@@ -7,10 +7,17 @@
             <file>tests/IntegrationTests/SessionTests.php</file>
         </testsuite>
         <testsuite name="UserTests">
-            <directory>tests/IntegrationTests/UserTests</directory>
+            <file>tests/IntegrationTests/UserTests/DeleteUserTest.php</file>
+            <file>tests/IntegrationTests/UserTests/GetSelfTest.php</file>
+            <file>tests/IntegrationTests/UserTests/GetUserTest.php</file>
+            <file>tests/IntegrationTests/UserTests/NewUserTest.php</file>
+            <file>tests/IntegrationTests/UserTests/UpdateUserTest.php</file>
         </testsuite>
         <testsuite name="AdminTests">
-            <directory>tests/IntegrationTests/AdminTests</directory>
+            <file>tests/IntegrationTests/AdminTests/AdminDeleteUserTest.php</file>
+            <file>tests/IntegrationTests/AdminTests/AdminGetUserByIdTest.php</file>
+            <file>tests/IntegrationTests/AdminTests/AdminGetUsersByRoleTest.php</file>
+            <file>tests/IntegrationTests/AdminTests/AdminUpdateUserTest.php</file>
         </testsuite>
         <testsuite name="IntTests">
             <file>tests/IntegrationTests/SessionTests.php</file>

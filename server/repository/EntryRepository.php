@@ -12,8 +12,8 @@ require_once __DIR__.'/ContributorRepository.php';
 
 class EntryRepository extends Repository {
     private const table = 'entries';
-    private const cat_reltable = 'categories_entries';
-    private const contr_reltable = 'contributors_entries';
+    private const cat_reltable = 'entries_categories';
+    private const contr_reltable = 'entries_contributors';
 
     public static function getEntry(DatabaseConnection $conn, array $selectors, array $columns = ['*']): ?array {
         return self::selectFirstQuery($conn, self::table, $selectors, $columns);
@@ -31,11 +31,19 @@ class EntryRepository extends Repository {
      * Categories.
     */
     public static function getEntriesByCategory(DatabaseConnection $conn, int $category, array $select = ['*']): ?array {
-        return self::selectQuery($conn, self::cat_reltable, ['category' => $category], $select);
+        /* TODO */
     }
 
-    public static function getEntrysCategories(DatabaseConnection $conn, int $id) {
+    public static function getEntrysCategories(DatabaseConnection $conn, array $selector) {
+
+        $result = self::selectFirstQuery($conn, self::table, $selector, ['id']);
+        if(!$result) {
+            return null;
+        }
+
+        $id = $result['id'];
         $categories = self::selectQuery($conn, self::cat_reltable, ['entry_id' => $id], ['category_id']);
+
         return CategoryRepository::selectQueryMultipleIds($conn, 'categories', $categories, ['*']);
     }
 
@@ -43,12 +51,21 @@ class EntryRepository extends Repository {
      * Contributors.
     */
     public static function getEntriesByContributor(DatabaseConnection $conn, int $contributor, array $select = ['*']): ?array {
-        return self::selectQuery($conn, self::contr_reltable, ['contributor' => $contributor], $select);
+        /* TODO */
     }
 
-    public static function getEntrysContributors(DatabaseConnection $conn, int $id) {
+    public static function getEntrysContributors(DatabaseConnection $conn, array $selector): ?array {
+
+        $result = self::selectFirstQuery($conn, self::table, $selector, ['id']);
+
+        if(!$result) {
+            return null;
+        }
+
+        $id = $result['id'];
         $contributors = self::selectQuery($conn, self::contr_reltable, ['entry_id' => $id], ['contributor_id']);
-        return ContributorRepository::selectQueryMultipleIds($conn, 'categories', $contributors, ['*']);
+
+        return CategoryRepository::selectQueryMultipleIds($conn, 'contributors', $contributors, ['*']);
     }
 
     public static function updateEntry(DatabaseConnection $conn, array $selectors, array $values): bool {
@@ -77,16 +94,38 @@ class EntryRepository extends Repository {
 
         $entry = array_filter($data, function($v, $k) {
             return $k != 'categories' && $k != 'contributors';
-        });
+        }, ARRAY_FILTER_USE_BOTH);
 
+        if(!self::insertEntry($conn, $entry)) {
+            return false;
+        }
+
+        $entry_id = self::selectFirstQuery($conn, self::table, ['name' => $entry['name']], ['id'])['id'];
+
+        $categories_entries = [];
         foreach($categories as $category) {
-            /* TODO: Category Entry Repository. */
+            $arr = [
+                'entry_id' => $entry_id,
+                'category_id' => $category,
+            ];
+            array_push($categories_entries, $arr);
+        }
+        if(!self::insertMultiple($conn, self::cat_reltable, $categories_entries)) {
+            return false;
         }
 
+        $contributors_entries = [];
         foreach($contributors as $contributor) {
-            /* TODO: Contributor Entry Repository. */
+            $arr = [
+                'entry_id' => $entry_id,
+                'contributor_id' => $contributor,
+            ];
+            array_push($contributors_entries, $arr);
+        }
+        if(!self::insertMultiple($conn, self::contr_reltable, $contributors_entries)) {
+            return false;
         }
 
-        return self::insertQuery($conn, self::table, $entry);
+        return true;
     }
 }

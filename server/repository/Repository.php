@@ -51,7 +51,7 @@ class Repository {
         $columns = serialise_table_columns($columns);
 
         if(!$selectors) {
-            return false;
+            return null;
         }
 
         return $conn->selectQuery(
@@ -107,5 +107,30 @@ class Repository {
             'INSERT INTO '.$table.' ('.$columns.') VALUES ('.$values.');',
             $data,
         );
+    }
+
+    public static function insertMultiple($conn, $table, array $data): bool {
+        /* Serialise column. */
+        $columns_string = '(';
+        $columns = $data[0];
+        foreach($columns as $k => $v) {
+            $columns_string .= $k.', ';
+        }
+        $columns_string = substr($columns_string, 0, -2);
+        $columns_string .= ')';
+
+        /* Serialise values. */
+        $values_string = '';
+        foreach($data as $row) {
+            $next_values = '';
+            foreach($row as $v) {
+                $next_values .= '\''.$v.'\', ';
+            }
+            $next_values = substr($next_values, 0, -2);
+            $values_string .= '('.$next_values.'), ';
+        }
+        $values_string = substr($values_string, 0, -2);
+
+        return $conn->insertQuery('INSERT INTO '.$table.' '.$columns_string.' VALUES '.$values_string.';');
     }
 }
