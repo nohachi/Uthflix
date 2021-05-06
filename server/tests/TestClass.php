@@ -12,7 +12,6 @@ require_once __DIR__.'/../classes/DatabaseConnection.php';
 
 abstract class TestClass extends TestCase {
     protected string $host;
-    protected PDO $db;
     protected DatabaseConnection $conn;
 
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
@@ -26,7 +25,7 @@ abstract class TestClass extends TestCase {
 
         /* Initialise test database. */
         try {
-            $this->db = new PDO(
+            $db = new PDO(
                 'mysql:host='.$_ENV['DB_HOST'],
                 $_ENV['DB_USERNAME'],
                 $_ENV['DB_PASSWORD'],
@@ -35,7 +34,7 @@ abstract class TestClass extends TestCase {
 
             $dbName = $_ENV['DB_DEV'];
 
-            $this->db->exec(
+            $db->exec(
                 "
                 DROP DATABASE `$dbName`;
                 CREATE DATABASE `$dbName`;

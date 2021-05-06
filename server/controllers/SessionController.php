@@ -10,7 +10,7 @@ require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/UserRepository.php';
 
 class SessionController {
-    public static function newSession(DatabaseConnection $conn, array $body) {
+    public static function newSession(DatabaseConnection $conn, array $body): void {
         $result = UserRepository::getUserByUsername(
             $conn, $body['username'], ['id', 'username', 'password', 'banned']
         );

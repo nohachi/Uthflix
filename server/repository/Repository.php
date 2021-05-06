@@ -132,7 +132,7 @@ class Repository {
     public static function insertMultiple(
         DatabaseConnection $conn, string $table, array $data
     ): bool {
-        /* Serialise column. */
+        /* Serialise columns. */
         $columns_string = '(';
         $columns = $data[0];
         foreach($columns as $k => $v) {

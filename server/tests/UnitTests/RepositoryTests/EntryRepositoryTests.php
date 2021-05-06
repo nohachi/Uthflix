@@ -9,8 +9,8 @@ use Tests\TestClass;
 use UnitTests\RepositoryTests\RepositoryTestsClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__.'/../../../repository/EntryRepository.php';
-require_once __DIR__.'/../../../repository/Repository.php';
+require_once __DIR__ . '/../../../repository/EntryRepository.php';
+require_once __DIR__ . '/../../../repository/Repository.php';
 
 class EntryRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

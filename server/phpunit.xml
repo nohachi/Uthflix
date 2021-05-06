@@ -19,6 +19,9 @@
             <file>tests/IntegrationTests/AdminTests/AdminGetUsersByRoleTest.php</file>
             <file>tests/IntegrationTests/AdminTests/AdminUpdateUserTest.php</file>
         </testsuite>
+        <testsuite name="CompTests">
+            <file>tests/IntegrationTests/CompanyTests/CompanyNewEntryTests.php</file>
+        </testsuite>
         <testsuite name="IntTests">
             <file>tests/IntegrationTests/SessionTests.php</file>
             <file>tests/IntegrationTests/AuthTests.php</file>

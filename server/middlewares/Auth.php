@@ -9,7 +9,7 @@ use Repository\UserRepository;
 
 require_once __DIR__.'/../vendor/autoload.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
-require_once __DIR__.'/../repository/UserRepository.php';
+require_once __DIR__ . '/../repository/UserRepository.php';
 require_once __DIR__.'/../utils.php';
 
 class Auth extends JwtHandler {

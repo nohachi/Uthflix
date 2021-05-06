@@ -9,7 +9,7 @@ require_once __DIR__.'/classes/DatabaseConnection.php';
 require_once __DIR__.'/middlewares/Auth.php';
 require_once __DIR__.'/middlewares/validators/UserValidate.php';
 require_once __DIR__.'/controllers/UserController.php';
-require_once __DIR__.'/repository/UserRepository.php';
+require_once __DIR__ . '/repository/UserRepository.php';
 
 [$conn, $headers, $body] = setup();
 

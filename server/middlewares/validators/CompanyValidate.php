@@ -3,8 +3,6 @@
 
 namespace Middlewares;
 
-use JetBrains\PhpStorm\Pure;
-
 require_once __DIR__.'/../../utils.php';
 
 class CompanyValidate {
@@ -20,7 +18,6 @@ class CompanyValidate {
         return true;
     }
 
-    #[Pure]
     public static function newEntry(array $body): bool {
         /* Id is being taken from auth token */
         if(
