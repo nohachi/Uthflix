@@ -92,6 +92,6 @@ function array_flat(array $array): array {
     return $result;
 }
 
-function debug_print(mixed $output): void {
+function debug_print($output): void {
     fwrite(STDERR, print_r($output.PHP_EOL, TRUE));
 }

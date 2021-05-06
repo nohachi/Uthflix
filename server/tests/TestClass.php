@@ -21,8 +21,10 @@ abstract class TestClass extends TestCase {
         $dotenv = Dotenv::createImmutable(__DIR__, '/../.env');
         $dotenv->load();
 
-        $this->conn = new DatabaseConnection();
+        $this->host = 'http://'.$_ENV['DB_HOST'].':8000';
+    }
 
+    protected function setUp(): void {
         /* Initialise test database. */
         try {
             $db = new PDO(
@@ -36,17 +38,37 @@ abstract class TestClass extends TestCase {
 
             $db->exec(
                 "
-                DROP DATABASE `$dbName`;
+                DROP DATABASE IF EXISTS `$dbName`;
                 CREATE DATABASE `$dbName`;
                 "
             );
+
+            $this->conn = new DatabaseConnection();
 
             $this->initialiseTables();
         } catch(PDOException $e) {
             debug_print($e);
         }
+    }
 
-        $this->host = 'http://'.$_ENV['DB_HOST'].':8000';
+    protected function tearDown(): void {
+        /* Remove test database. */
+        try {
+            $db = new PDO(
+                'mysql:host='.$_ENV['DB_HOST'],
+                $_ENV['DB_USERNAME'],
+                $_ENV['DB_PASSWORD'],
+                [PDO::MYSQL_ATTR_FOUND_ROWS => true],
+            );
+
+            $dbName = $_ENV['DB_DEV'];
+
+            $db->exec("DROP DATABASE IF EXISTS `$dbName`;");
+
+            $this->initialiseTables();
+        } catch(PDOException $e) {
+            debug_print($e);
+        }
     }
 
     private function initialiseTables() {
