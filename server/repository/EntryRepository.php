@@ -115,6 +115,47 @@ class EntryRepository extends Repository {
         return self::updateQuery($conn, self::table, $selectors, $values);
     }
 
+    public static function updateEntryFull(
+        DatabaseConnection $conn, int $entry_id, array $values
+    ): bool {
+
+        [$entry, $categories, $contributors] = self::separateRelationalData($values);
+
+        if(!self::updateEntryById($conn, $entry_id, $entry)) {
+            debug_print('asklsdljfhsdklf');
+            return false;
+        }
+
+        if(
+            !self::deleteQuery($conn, self::cat_reltable, ['entry_id' => $entry_id]) ||
+            !self::deleteQuery($conn, self::contr_reltable, ['entry_id' => $entry_id])
+        ) {
+            return false;
+        }
+
+        $rel_data = [];
+        foreach($categories as $value) {
+            array_push($rel_data, [
+                'entry_id' => $entry_id,
+                'category_id' => $value,
+            ]);
+        }
+
+        if(!self::insertMultiple($conn, self::cat_reltable, $rel_data)) {
+            return false;
+        }
+
+        $rel_data = [];
+        foreach($contributors as $value) {
+            array_push($rel_data, [
+                'entry_id' => $entry_id,
+                'contributor_id' => $value,
+            ]);
+        }
+
+        return self::insertMultiple($conn, self::contr_reltable, $rel_data);
+    }
+
     public static function updateEntryById(
         DatabaseConnection $conn, int $id, array $values
     ): bool {
@@ -143,16 +184,22 @@ class EntryRepository extends Repository {
         return self::insertQuery($conn, self::table, $data);
     }
 
-    public static function insertEntryFull(
-        DatabaseConnection $conn, array $data
-    ): bool {
-
+    private static function separateRelationalData($data): array {
         $categories = $data['categories'];
         $contributors = $data['contributors'];
 
         $entry = array_filter($data, function($v, $k) {
             return $k != 'categories' && $k != 'contributors';
         }, ARRAY_FILTER_USE_BOTH);
+
+        return [$entry, $categories, $contributors];
+    }
+
+    public static function insertEntryFull(
+        DatabaseConnection $conn, array $data
+    ): bool {
+
+        [$entry, $categories, $contributors] = self::separateRelationalData($data);
 
         if(!self::insertEntry($conn, $entry)) {
             return false;

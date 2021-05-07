@@ -15,3 +15,6 @@ test-func:
 
 test-suite:
 	./vendor/bin/phpunit --testsuite $(SUITE)
+
+test-group:
+	./vendor/bin/phpunit --group $(G)

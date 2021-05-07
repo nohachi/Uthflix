@@ -63,7 +63,7 @@ abstract class TestClass extends TestCase {
 
             $dbName = $_ENV['DB_DEV'];
 
-            $db->exec("DROP DATABASE IF EXISTS `$dbName`;");
+//            $db->exec("DROP DATABASE IF EXISTS `$dbName`;");
 
             $this->initialiseTables();
         } catch(PDOException $e) {

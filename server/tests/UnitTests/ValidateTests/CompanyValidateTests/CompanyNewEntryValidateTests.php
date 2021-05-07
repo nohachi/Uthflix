@@ -31,6 +31,22 @@ class CompanyNewEntryValidateTests extends TestClass {
     }
 
     /** @test */
+    public function companyNewEntryNullEpisodesSeasonsValidateTest(): void {
+        $entry = [
+            'name' => 'Kimi ni Todoke',
+            'episodes' => null,
+            'seasons' => null,
+            'duration' => 23,
+            'description' => 'Description sample.',
+            'release_year' => 2011,
+            'categories' => [1, 2, 7, 9],
+            'contributors' => [3, 7, 8, 2, 5],
+        ];
+
+        self::assertTrue(CompanyValidate::newEntry($entry), 'Must be valid');
+    }
+
+    /** @test */
     public function companyNewEntryValidateNotEpisodesMissingSeasonsTest(): void {
         $entry = [
             'name' => 'Kimi ni Todoke',

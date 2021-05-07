@@ -27,7 +27,6 @@ class CompanyNewEntryTests extends TestClass {
 
         $entry = [
             'name' => 'Kimi ni Todoke 4',
-            'company_id' => 2,
             'episodes' => 37,
             'seasons' => 2,
             'duration' => 23,
@@ -95,7 +94,6 @@ class CompanyNewEntryTests extends TestClass {
 
         $entry = [
             'name' => 'Nodame Cantabile',
-            'company_id' => 2,
             'episodes' => 37,
             'seasons' => 2,
             'duration' => 23,
@@ -130,7 +128,6 @@ class CompanyNewEntryTests extends TestClass {
 
         $entry = [
             'name' => 'Mr. Robot',
-            'company_id' => 2,
             'episodes' => 37,
             'seasons' => 2,
             'duration' => 23,

@@ -29,7 +29,7 @@ switch($_SERVER['REQUEST_METHOD']) {
         break;
     case 'PATCH':
         if(isset($_GET['id'])) {
-            /* TODO */
+            update_handler($conn, $roleAuth, $_GET['id'], $body);
         }
         break;
     case 'DELETE':
@@ -58,4 +58,24 @@ function post_handler(
     $body['company_id'] = $roleAuth->getTokenId();
 
     CompanyController::newEntry($conn, $body);
+}
+
+function update_handler(
+    DatabaseConnection $conn, RoleAuth $roleAuth, int $entry_id, ?array $body
+): void {
+
+    if(!$body) {
+        http_response_code(400);
+        return;
+    }
+
+    if(!CompanyValidate::newEntry($body)) {
+        http_response_code(422);
+        return;
+    }
+
+    $body['company_id'] = $roleAuth->getTokenId();
+    $company_id = $roleAuth->getTokenId();
+
+    CompanyController::updateEntry($conn, $company_id, $entry_id, $body);
 }

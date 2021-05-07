@@ -9,7 +9,7 @@ function match_regex(string $var, string $regex_name): bool {
 
 function hasher(string $password): string {
     $options = [
-        'cost' => 12,
+        'cost' => $_ENV['HASH_ROUNDS'],
     ];
 
     return password_hash($password, PASSWORD_BCRYPT, $options);
