@@ -36,7 +36,7 @@ class ContributorRepository extends Repository {
         DatabaseConnection $conn, array $selectors, array $columns = ['*']
     ): ?array {
 
-        return self::selectQueryMultipleIds($conn, self::table, $selectors, $columns);
+        return self::selectQueryByMultipleIds($conn, self::table, $selectors, $columns);
     }
 
     public static function updateContributor(

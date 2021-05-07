@@ -12,10 +12,10 @@ require_once __DIR__.'/../middlewares/validators/CompanyValidate.php';
 
 [$conn, $headers, $body] = setup();
 
-/* Admin middleware. */
+/* Validate company role middleware. */
 $roleAuth = new RoleAuth($conn, $headers);
 
-if($roleAuth->isAuthRole(0)) {
+if(!$roleAuth->isAuthRole(1)) {
     http_response_code(401);
     return;
 }
@@ -25,7 +25,7 @@ switch($_SERVER['REQUEST_METHOD']) {
         post_handler($conn, $roleAuth, $body);
         break;
     case 'GET':
-        /* TODO */
+        get_entries($conn, $roleAuth);
         break;
     case 'PATCH':
         if(isset($_GET['id'])) {
@@ -74,8 +74,16 @@ function update_handler(
         return;
     }
 
-    $body['company_id'] = $roleAuth->getTokenId();
     $company_id = $roleAuth->getTokenId();
 
     CompanyController::updateEntry($conn, $company_id, $entry_id, $body);
+}
+
+function get_entries(
+    DatabaseConnection $conn, RoleAuth $roleAuth
+): void {
+
+    $company_id = $roleAuth->getTokenId();
+
+    CompanyController::getEntries($conn, $company_id);
 }

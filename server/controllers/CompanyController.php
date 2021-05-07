@@ -4,6 +4,7 @@ namespace Controllers;
 
 use DatabaseConnection;
 use Repository\EntryRepository;
+use Repository\UserRepository;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
@@ -60,5 +61,19 @@ class CompanyController {
         }
 
         http_response_code(200);
+    }
+
+    public static function getEntries(
+        DatabaseConnection $conn, int $company_id
+    ): void {
+
+        $result = EntryRepository::getEntriesByCompany($conn, $company_id);
+
+        if(is_null($result)) {
+            http_response_code(500);
+            return;
+        }
+
+        echo json_encode($result);
     }
 }

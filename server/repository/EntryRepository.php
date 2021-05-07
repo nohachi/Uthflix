@@ -30,6 +30,35 @@ class EntryRepository extends Repository {
         return self::getEntry($conn, ['id' => $id], $select);
     }
 
+    public static function getEntryFull(
+        DatabaseConnection $conn, int $selector
+    ): ?array {
+
+        $entry = self::getEntry($conn, $selector);
+
+        if(!$entry) {
+            return null;
+        }
+
+        $entry['categories'] = self::getEntrysCategories($conn, $entry['id']);
+        $entry['contributors'] = self::getEntrysContributors($conn, $entry['id']);
+
+        return $entry;
+    }
+
+    public static function getEntriesByCompany(
+        DatabaseConnection $conn, int $company_id
+    ): ?array {
+
+        $entries = self::getEntries($conn, ['company_id' => $company_id]);
+
+        foreach($entries as $k => $entry) {
+            $entries[$k]['categories'] = self::getEntrysCategories($conn, $entry['id']);
+            $entries[$k]['contributors'] = self::getEntrysContributors($conn, $entry['id']);
+        }
+        return $entries;
+    }
+
     public static function getEntries(
         DatabaseConnection $conn, array $selectors, array $columns = ['*']
     ): ?array {
@@ -48,59 +77,51 @@ class EntryRepository extends Repository {
     }
 
     public static function getEntrysCategories(
-        DatabaseConnection $conn, array $selector
+        DatabaseConnection $conn, $entry_id
     ): ?array {
 
-        $result = self::selectFirstQuery($conn, self::table, $selector, ['id']);
-        if(!$result) {
-            return null;
-        }
-
-        $id = $result['id'];
-        $categories = self::selectQuery(
+        $categories_ids = self::selectQuery(
             $conn,
             self::cat_reltable,
-            ['entry_id' => $id],
+            ['entry_id' => $entry_id],
             ['category_id']
         );
-
-        return CategoryRepository::selectQueryMultipleIds(
+        return CategoryRepository::getCategoriesByMultipleIds(
             $conn,
-            'categories',
-            $categories,
-            ['*']
+            $categories_ids
         );
     }
 
     /*
      * Contributors.
     */
-    public static function getEntriesByContributor(
-        DatabaseConnection $conn, int $contributor, array $select = ['*']
+    public static function getEntriesByContributors(
+        DatabaseConnection $conn, int $entry_id
     ): ?array {
 
-        /* TODO */
+        $contributors_ids = self::selectQuery(
+            $conn,
+            self::cat_reltable,
+            ['entry_id' => $entry_id],
+            ['contributor_id']
+        );
+        return ContributorRepository::getContributorsMultipleIds(
+            $conn,
+            $contributors_ids
+        );
     }
 
     public static function getEntrysContributors(
-        DatabaseConnection $conn, array $selector
+        DatabaseConnection $conn, string $entry_id
     ): ?array {
 
-        $result = self::selectFirstQuery($conn, self::table, $selector, ['id']);
-
-        if(!$result) {
-            return null;
-        }
-
-        $id = $result['id'];
         $contributors = self::selectQuery(
             $conn,
             self::contr_reltable,
-            ['entry_id' => $id],
+            ['entry_id' => $entry_id],
             ['contributor_id']
         );
-
-        return CategoryRepository::selectQueryMultipleIds(
+        return CategoryRepository::selectQueryByMultipleIds(
             $conn,
             'contributors',
             $contributors,
@@ -122,7 +143,6 @@ class EntryRepository extends Repository {
         [$entry, $categories, $contributors] = self::separateRelationalData($values);
 
         if(!self::updateEntryById($conn, $entry_id, $entry)) {
-            debug_print('asklsdljfhsdklf');
             return false;
         }
 

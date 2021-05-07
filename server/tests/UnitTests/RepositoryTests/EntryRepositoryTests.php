@@ -39,20 +39,9 @@ class EntryRepositoryTests extends TestClass {
 
     /** @test */
     public function entryRepositoryGetEntrysCategoriesTests(): void {
-        $entry = [
-            'name' => 'Kimi ni Todoke 2',
-            'company_id' => 2,
-            'episodes' => 37,
-            'seasons' => 2,
-            'duration' => 23,
-            'description' => 'Description sample.',
-            'release_year' => 2011,
-            'categories' => [1, 2, 7, 9],
-            'contributors' => [3, 7, 8, 2, 5],
-        ];
+        $entry_id = 1;
 
-        EntryRepository::insertEntryFull($this->conn, $entry);
-        $result = EntryRepository::getEntrysCategories($this->conn, ['name' => $entry['name']]);
+        $result = EntryRepository::getEntrysCategories($this->conn, $entry_id);
 
         self::assertNotNull($result, 'Must be successful.');
         self::assertArrayHasKey('id', $result[0], 'Result must have category id.');
@@ -61,20 +50,10 @@ class EntryRepositoryTests extends TestClass {
 
     /** @test */
     public function entryRepositoryGetEntrysContributorsTests(): void {
-        $entry = [
-            'name' => 'Kimi ni Todoke 3',
-            'company_id' => 2,
-            'episodes' => 37,
-            'seasons' => 2,
-            'duration' => 23,
-            'description' => 'Description sample.',
-            'release_year' => 2011,
-            'categories' => [1, 2, 7, 9],
-            'contributors' => [3, 7, 8, 2, 5],
-        ];
 
-        EntryRepository::insertEntryFull($this->conn, $entry);
-        $result = EntryRepository::getEntrysContributors($this->conn, ['name' => $entry['name']]);
+        $entry_id = 1;
+
+        $result = EntryRepository::getEntrysContributors($this->conn, $entry_id);
 
         self::assertNotNull($result, 'Must be successful.');
         self::assertArrayHasKey('id', $result[0], 'Result must have category id.');
@@ -101,12 +80,12 @@ class EntryRepositoryTests extends TestClass {
 
         self::assertNotNull($result, 'Must be successful.');
 
-        $result = EntryRepository::getEntrysContributors($this->conn, ['id' => $entry_id]);
+        $result = EntryRepository::getEntrysContributors($this->conn, $entry_id);
 
         self::assertArrayHasKey('id', $result[0], 'Result must have contributor id.');
         self::assertArrayHasKey('name', $result[0], 'Result must have contributor name.');
 
-        $result = EntryRepository::getEntrysCategories($this->conn, ['id' => $entry_id]);
+        $result = EntryRepository::getEntrysCategories($this->conn, $entry_id);
         self::assertArrayHasKey('id', $result[0], 'Result must have contributor id.');
         self::assertArrayHasKey('name', $result[0], 'Result must have contributor name.');
     }
@@ -134,5 +113,16 @@ class EntryRepositoryTests extends TestClass {
         self::assertNotEmpty($result, 'Entry must exist in the database.');
         self::assertEquals($entry['episodes'], $result['episodes'], 'Episodes must\'ve been updated.');
         self::assertEquals($entry['seasons'], $result['seasons'], 'Seasons must\'ve been updated.');
+    }
+
+    /** @test */
+    public function entryRepositoryGetByCompanyTest(): void {
+        $company_id = 2;
+
+        $result = EntryRepository::getEntriesByCompany($this->conn, $company_id);
+        self::assertNotEmpty($result, 'Must be successful.');
+        self::assertEquals('K-On!', $result[0]['name'], 'Must be K-On!.');
+        self::assertEquals('Music', $result[0]['categories'][0]['name'], 'Must be Music.');
+        self::assertEquals('Paul A. Auten', $result[0]['contributors'][0]['name'], 'Must be Paul A. Auten.');
     }
 }

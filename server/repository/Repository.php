@@ -52,7 +52,7 @@ class Repository {
      *      etc
      * ]
     */
-    protected static function selectQueryMultipleIds(
+    protected static function selectQueryByMultipleIds(
         DatabaseConnection $conn, string $table, array $selectors, array $columns = ['*']
     ): ?array {
         $selectors_string = serialise_selectors_same_column($selectors, 'id');
