@@ -43,6 +43,10 @@
             <directory>tests/UnitTests/RepositoryTests/EntryRepositoryTests.php</directory>
         </testsuite>
 
+        <testsuite name="FavRepTests">
+            <directory>tests/UnitTests/RepositoryTests/FavouritesRepositoryTests.php</directory>
+        </testsuite>
+
         <testsuite name="AdminValTests">
             <directory>tests/UnitTests/ValidateTests/AdminValidateTests/AdminUpdateUserValidateTests.php</directory>
         </testsuite>

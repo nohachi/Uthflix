@@ -1,0 +1,69 @@
+<?php
+
+
+namespace Repository;
+
+use DatabaseConnection;
+
+require_once __DIR__.'/Repository.php';
+require_once __DIR__.'/../utils.php';
+
+class FavouritesRepository extends Repository {
+    private const table = 'favourites';
+    private const entr_table = 'entries';
+
+    public static function getFavourites(
+        DatabaseConnection $conn, int $user_id
+    ): ?array {
+
+        $favourites = self::selectQuery($conn, self::table, ['user_id' => $user_id], ['entry_id']);
+
+        return self::selectQueryByMultipleIds($conn, self::entr_table, $favourites);
+    }
+
+    public static function getFavouriteMovies(
+        DatabaseConnection $conn, int $user_id
+    ): ?array {
+
+        $favourites = self::getFavourites($conn, $user_id);
+
+        $result =  array_filter($favourites, function($v) {
+            return $v['episodes'] == null && $v['seasons'] == null;
+        });
+
+        return array_values($result);
+    }
+
+    public static function getFavouriteSeries(
+        DatabaseConnection $conn, int $user_id
+    ): ?array {
+
+        $favourites = self::getFavourites($conn, $user_id);
+
+        $result = array_filter($favourites, function($v) {
+            return $v['episodes'] != null && $v['seasons'] != null;
+        });
+
+        return array_values($result);
+    }
+
+    public static function addFavourite(
+        DatabaseConnection $conn, int $user_id, int $entry_id
+    ): bool {
+
+        return self::insertQuery($conn, self::table, [
+            'user_id' => $user_id,
+            'entry_id' => $entry_id,
+        ]);
+    }
+
+    public static function removeFavourite(
+        DatabaseConnection $conn, int $user_id, int $entry_id
+    ): bool {
+
+        return self::deleteQuery($conn, self::table, [
+            'user_id' => $user_id,
+            'entry_id' => $entry_id,
+        ]);
+    }
+}
