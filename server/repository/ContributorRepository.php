@@ -22,7 +22,7 @@ class ContributorRepository extends Repository {
         DatabaseConnection $conn, int $id, array $select = ['*']
     ): ?array {
 
-        return self::getEntry($conn, ['id' => $id], $select);
+        return self::getContributor($conn, ['id' => $id], $select);
     }
 
     public static function getContributors(
@@ -72,5 +72,15 @@ class ContributorRepository extends Repository {
     ): bool {
 
         return self::insertQuery($conn, self::table, $data);
+    }
+
+    public static function cleanUpUnreferenced(
+        DatabaseConnection $conn
+    ): void {
+
+        /* Delete all contributors that are not referenced in the relational table. */
+        $conn->updateQuery('DELETE FROM contributors WHERE id NOT IN (
+            SELECT contributor_id FROM entries_contributors 
+        );');
     }
 }

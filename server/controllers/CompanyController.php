@@ -12,6 +12,22 @@ require_once __DIR__.'/../repository/EntryRepository.php';
 require_once __DIR__.'/../repository/ContributorRepository.php';
 
 class CompanyController {
+    private static function getNewContributorsIds(DatabaseConnection $conn, $new_contributors): array {
+
+        $contributor_ids = [];
+        foreach($new_contributors as $contributor) {
+            $result = ContributorRepository::getContributor(
+                $conn, [
+                'name' => $contributor['name'],
+                'type' => $contributor['type'],
+            ],
+                ['id']
+            );
+            array_push($contributor_ids, $result['id']);
+        }
+        return $contributor_ids;
+    }
+
     public static function newEntry(DatabaseConnection $conn, array $body): void {
         $result = EntryRepository::getEntry($conn, ['name' => $body['name']]);
 
@@ -28,19 +44,10 @@ class CompanyController {
         /* Get the ids of the new added contributors. */
         $new_contributors = $body['new_contributors'];
         unset($body['new_contributors']);
-        $contributor_ids = [];
-        foreach($new_contributors as $contributor) {
-            $result = ContributorRepository::getContributor(
-                $conn, [
-                    'name' => $contributor['name'],
-                    'type' => $contributor['type'],
-                ],
-                ['id']
-            );
-            array_push($contributor_ids, $result['id']);
-        }
 
+        $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
         $body['contributors'] = array_merge($body['contributors'], $contributor_ids);
+
         $result = EntryRepository::insertEntryFull($conn, $body);
 
         if(!$result) {
@@ -69,10 +76,22 @@ class CompanyController {
 
         $result = EntryRepository::getEntry($conn, ['name' => $body['name']], ['id']);
 
-        if($result) {
+        if($result && $result['id'] != $id) {
             http_response_code(409);
             return;
         }
+
+        if(isset($body['new_contributors']) && !ContributorRepository::insertMultiple($conn, 'contributors', $body['new_contributors'])) {
+            http_response_code(500);
+            return;
+        }
+
+        /* Get the ids of the new added contributors. */
+        $new_contributors = $body['new_contributors'];
+        unset($body['new_contributors']);
+
+        $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
+        $body['contributors'] = array_merge($body['contributors'], $contributor_ids);
 
         $result = EntryRepository::updateEntryFull($conn, $id, $body);
 
@@ -80,6 +99,8 @@ class CompanyController {
             http_response_code(500);
             return;
         }
+
+        ContributorRepository::cleanUpUnreferenced($conn);
 
         http_response_code(200);
     }
@@ -111,6 +132,8 @@ class CompanyController {
             http_response_code(404);
             return;
         }
+
+        ContributorRepository::cleanUpUnreferenced($conn);
 
         http_response_code(200);
     }

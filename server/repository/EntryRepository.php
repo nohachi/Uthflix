@@ -153,27 +153,32 @@ class EntryRepository extends Repository {
             return false;
         }
 
-        $rel_data = [];
-        foreach($categories as $value) {
-            array_push($rel_data, [
-                'entry_id' => $entry_id,
-                'category_id' => $value,
-            ]);
+        if(count($categories)) {
+            $rel_data = [];
+            foreach($categories as $value) {
+                array_push($rel_data, [
+                    'entry_id' => $entry_id,
+                    'category_id' => $value,
+                ]);
+            }
+
+            if(!self::insertMultiple($conn, self::cat_reltable, $rel_data)) {
+                return false;
+            }
         }
 
-        if(!self::insertMultiple($conn, self::cat_reltable, $rel_data)) {
-            return false;
-        }
+        if(count($contributors)) {
+            $rel_data = [];
+            foreach($contributors as $value) {
+                array_push($rel_data, [
+                    'entry_id' => $entry_id,
+                    'contributor_id' => $value,
+                ]);
+            }
 
-        $rel_data = [];
-        foreach($contributors as $value) {
-            array_push($rel_data, [
-                'entry_id' => $entry_id,
-                'contributor_id' => $value,
-            ]);
+            return self::insertMultiple($conn, self::contr_reltable, $rel_data);
         }
-
-        return self::insertMultiple($conn, self::contr_reltable, $rel_data);
+        return true;
     }
 
     public static function updateEntryById(
