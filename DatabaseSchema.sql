@@ -74,7 +74,14 @@ create table if not exists notifications(
     foreign key (entry_id) references entries(id) on delete cascade on update cascade
 );
     
-    
+create table if not exists favourites(
+    id int auto_increment,
+    user_id int not null,
+    entry_id int not null,
+    primary key (id),
+    foreign key (user_id) references users(id) on delete cascade on update cascade,
+    foreign key (entry_id) references entries(id) on delete cascade on update cascade
+);
     
     
     

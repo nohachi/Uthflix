@@ -25,7 +25,10 @@
             <file>tests/IntegrationTests/CompanyTests/CompanyGetEntriesTests.php</file>
             <file>tests/IntegrationTests/CompanyTests/CompanyDeleteEntryTests.php</file>
         </testsuite>
-        <testsuite name="IntTests">
+        <testsuite name="FavTests">
+            <file>tests/IntegrationTests/FavouritesTests/FavouritesTests.php</file>
+        </testsuite>
+        <testsuite name="MiscIntTests">
             <file>tests/IntegrationTests/SessionTests.php</file>
             <file>tests/IntegrationTests/AuthTests.php</file>
         </testsuite>

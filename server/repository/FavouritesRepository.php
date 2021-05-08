@@ -14,16 +14,16 @@ class FavouritesRepository extends Repository {
 
     public static function getFavourites(
         DatabaseConnection $conn, int $user_id
-    ): ?array {
+    ): array {
 
         $favourites = self::selectQuery($conn, self::table, ['user_id' => $user_id], ['entry_id']);
 
-        return self::selectQueryByMultipleIds($conn, self::entr_table, $favourites);
+        return (array)self::selectQueryByMultipleIds($conn, self::entr_table, $favourites);
     }
 
     public static function getFavouriteMovies(
         DatabaseConnection $conn, int $user_id
-    ): ?array {
+    ): array {
 
         $favourites = self::getFavourites($conn, $user_id);
 
@@ -36,7 +36,7 @@ class FavouritesRepository extends Repository {
 
     public static function getFavouriteSeries(
         DatabaseConnection $conn, int $user_id
-    ): ?array {
+    ): array {
 
         $favourites = self::getFavourites($conn, $user_id);
 
