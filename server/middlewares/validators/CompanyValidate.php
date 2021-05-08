@@ -18,6 +18,15 @@ class CompanyValidate {
         return true;
     }
 
+    public static function validateNewContributors($body): bool {
+        foreach($body as $contributor) {
+            if(!isset($contributor['name']) || !isset($contributor['type'])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static function newEntry(array $body): bool {
         /* Id is being taken from auth token */
         if(
@@ -29,7 +38,8 @@ class CompanyValidate {
             !isset($body['contributors']) ||
             !self::validateEpisodesSeasons($body) ||
             !is_array($body['categories']) ||
-            !is_array($body['contributors'])
+            !is_array($body['contributors']) ||
+            (isset($body['new_contributors']) && !self::validateNewContributors($body['new_contributors']))
         ) {
             return false;
         }

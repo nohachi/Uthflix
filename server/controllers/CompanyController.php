@@ -3,23 +3,44 @@
 namespace Controllers;
 
 use DatabaseConnection;
+use Repository\ContributorRepository;
 use Repository\EntryRepository;
-use Repository\UserRepository;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
+require_once __DIR__.'/../repository/ContributorRepository.php';
 
 class CompanyController {
     public static function newEntry(DatabaseConnection $conn, array $body): void {
         $result = EntryRepository::getEntry($conn, ['name' => $body['name']]);
 
         if($result) {
-            echo 'alsjdakladjlfsdf';
             http_response_code(409);
             return;
         }
 
+        if(isset($body['new_contributors']) && !ContributorRepository::insertMultiple($conn, 'contributors', $body['new_contributors'])) {
+            http_response_code(500);
+            return;
+        }
+
+        /* Get the ids of the new added contributors. */
+        $new_contributors = $body['new_contributors'];
+        unset($body['new_contributors']);
+        $contributor_ids = [];
+        foreach($new_contributors as $contributor) {
+            $result = ContributorRepository::getContributor(
+                $conn, [
+                    'name' => $contributor['name'],
+                    'type' => $contributor['type'],
+                ],
+                ['id']
+            );
+            array_push($contributor_ids, $result['id']);
+        }
+
+        $body['contributors'] = array_merge($body['contributors'], $contributor_ids);
         $result = EntryRepository::insertEntryFull($conn, $body);
 
         if(!$result) {

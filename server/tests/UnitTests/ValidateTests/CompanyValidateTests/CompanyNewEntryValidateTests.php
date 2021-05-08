@@ -31,6 +31,28 @@ class CompanyNewEntryValidateTests extends TestClass {
     }
 
     /** @test */
+    public function companyNewEntryWithNewContributorsValidateTest(): void {
+        $entry = [
+            'name' => 'Kimi ni Todoke',
+            'episodes' => 37,
+            'seasons' => 2,
+            'duration' => 23,
+            'description' => 'Description sample.',
+            'release_year' => 2011,
+            'categories' => [1, 2, 7, 9],
+            'contributors' => [3, 7, 8, 2, 5],
+            'new_contributors' => [
+                [
+                    'name' => 'Contributor 1',
+                    'type' => 0,
+                ],
+            ],
+        ];
+
+        self::assertTrue(CompanyValidate::newEntry($entry), 'Must be valid');
+    }
+
+    /** @test */
     public function companyNewEntryNullEpisodesSeasonsValidateTest(): void {
         $entry = [
             'name' => 'Kimi ni Todoke',
@@ -138,6 +160,27 @@ class CompanyNewEntryValidateTests extends TestClass {
     /** @test */
     public function companyNewEntryValidateEmptyTest(): void {
         $entry = [];
+
+        self::assertFalse(CompanyValidate::newEntry($entry), 'Must not be valid');
+    }
+
+    /** @test */
+    public function companyNewEntryWithInvalidNewContributorsValidateTest(): void {
+        $entry = [
+            'name' => 'Kimi ni Todoke',
+            'episodes' => 37,
+            'seasons' => 2,
+            'duration' => 23,
+            'description' => 'Description sample.',
+            'release_year' => 2011,
+            'categories' => [1, 2, 7, 9],
+            'contributors' => [3, 7, 8, 2, 5],
+            'new_contributors' => [
+                [
+                    'name' => 'Contributor 1',
+                ],
+            ],
+        ];
 
         self::assertFalse(CompanyValidate::newEntry($entry), 'Must not be valid');
     }

@@ -72,20 +72,20 @@ insert into
      ('Supernatural');
 
 insert into
-    contributors (name)
-    values ('Sam Esmail'),
-     ('John H. Wallace'),
-     ('Lindsay J. Zavala'),
-     ('Paul A. Auten'),
-     ('Nancy J. Vela'),
-     ('Kimberly J. Heeter'),
-     ('Myra L. Frye'),
-     ('Kathy J. Foreman'),
-     ('Robin J. Roach'),
-     ('Joan J. Bennett'),
-     ('Mable F. Snyder'),
-     ('Sonny S. Alexander'),
-     ('Linda K. Martinez');
+    contributors (name, type)
+    values ('Sam Esmail', 1),
+     ('John H. Wallace', 0),
+     ('Lindsay J. Zavala', 2),
+     ('Paul A. Auten', 3),
+     ('Nancy J. Vela', 4),
+     ('Kimberly J. Heeter', 1),
+     ('Myra L. Frye', 2),
+     ('Kathy J. Foreman', 1),
+     ('Robin J. Roach', 3),
+     ('Joan J. Bennett', 2),
+     ('Mable F. Snyder', 1),
+     ('Sonny S. Alexander', 0),
+     ('Linda K. Martinez', 1);
     
 insert into 
     comments (entry_id, user_id, episode, rating, comment)
