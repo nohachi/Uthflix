@@ -76,4 +76,21 @@ class CompanyController {
 
         echo json_encode($result);
     }
+
+    public static function deleteEntry(
+        DatabaseConnection $conn, int $company_id, $entry_id
+    ): void {
+
+        $result = EntryRepository::deleteEntry($conn, [
+            'id' => $entry_id,
+            'company_id' => $company_id
+        ]);
+
+        if(!$result) {
+            http_response_code(404);
+            return;
+        }
+
+        http_response_code(200);
+    }
 }

@@ -23,6 +23,7 @@
             <file>tests/IntegrationTests/CompanyTests/CompanyNewEntryTests.php</file>
             <file>tests/IntegrationTests/CompanyTests/CompanyUpdateEntryTests.php</file>
             <file>tests/IntegrationTests/CompanyTests/CompanyGetEntriesTests.php</file>
+            <file>tests/IntegrationTests/CompanyTests/CompanyDeleteEntryTests.php</file>
         </testsuite>
         <testsuite name="IntTests">
             <file>tests/IntegrationTests/SessionTests.php</file>

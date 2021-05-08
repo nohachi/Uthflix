@@ -30,12 +30,16 @@ switch($_SERVER['REQUEST_METHOD']) {
     case 'PATCH':
         if(isset($_GET['id'])) {
             update_handler($conn, $roleAuth, $_GET['id'], $body);
+            return;
         }
+        http_response_code(404);
         break;
     case 'DELETE':
         if(isset($_GET['id'])) {
-            /* TODO */
+            delete_entry($conn, $roleAuth, $_GET['id']);
+            return;
         }
+        http_response_code(404);
         break;
     default:
         http_response_code(404);
@@ -86,4 +90,13 @@ function get_entries(
     $company_id = $roleAuth->getTokenId();
 
     CompanyController::getEntries($conn, $company_id);
+}
+
+function delete_entry(
+    DatabaseConnection $conn, RoleAuth $roleAuth, $entry_id
+): void {
+
+    $company_id = $roleAuth->getTokenId();
+
+    CompanyController::deleteEntry($conn, $company_id, $entry_id);
 }
