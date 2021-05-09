@@ -92,6 +92,14 @@ function array_flat(array $array): array {
     return $result;
 }
 
+function print_json($output, bool $pretty = true): void {
+    if($pretty) {
+        debug_print(json_encode($output), JSON_PRETTY_PRINT);
+    } else {
+        debug_print(json_encode($output));
+    }
+}
+
 function debug_print($output): void {
     fwrite(STDERR, print_r($output.PHP_EOL, TRUE));
 }

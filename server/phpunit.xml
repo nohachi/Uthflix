@@ -41,13 +41,14 @@
         <testsuite name="CatRepTests">
             <directory>tests/UnitTests/RepositoryTests/CategoryRepositoryTests.php</directory>
         </testsuite>
-
         <testsuite name="EntRepTests">
             <directory>tests/UnitTests/RepositoryTests/EntryRepositoryTests.php</directory>
         </testsuite>
-
         <testsuite name="FavRepTests">
             <directory>tests/UnitTests/RepositoryTests/FavouritesRepositoryTests.php</directory>
+        </testsuite>
+        <testsuite name="ComRepTests">
+            <directory>tests/UnitTests/RepositoryTests/CommentRepositoryTests.php</directory>
         </testsuite>
 
         <testsuite name="AdminValTests">

@@ -14,7 +14,7 @@ class Repository {
         $selectors_string = serialise_selectors($selectors);
 
         if(!$selectors || !$columns) {
-            return false;
+            return null;
         }
 
         return [$columns, $selectors_string];
