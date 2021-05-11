@@ -13,9 +13,23 @@ require_once __DIR__.'/../utils.php';
 class CommentRepository extends Repository {
     private const table = 'comments';
 
+    public static function getComment(
+        DatabaseConnection $conn, array $selectors, array $return
+    ): ?array {
+
+        return self::selectQuery($conn, self::table, $selectors, $return);
+    }
+
+    public static function getCommentById(
+        DatabaseConnection $conn, int $id, array $return
+    ): ?array {
+
+        return self::getComment($conn, ['id' => $id], $return);
+    }
+
     public static function getCommentsByEntry(
         DatabaseConnection $conn, array $selectors, ?int $episode = null
-    ): ?array {
+    ): array {
 
         $entry = EntryRepository::getEntry($conn, $selectors, ['id']);
 
@@ -47,8 +61,43 @@ class CommentRepository extends Repository {
 
     public static function getCommentsByEntryId(
         DatabaseConnection $conn, int $id, ?int $episode = null
-    ): ?array {
+    ): array {
 
         return self::getCommentsByEntry($conn, ['id' => $id], $episode);
+    }
+
+    public static function addComment(
+        DatabaseConnection $conn, array $data
+    ): bool {
+
+        return self::insertQuery($conn, self::table, $data);
+    }
+
+    public static function updateComment(
+        DatabaseConnection $conn, array $selectors, array $data
+    ): bool {
+
+        return self::updateQuery($conn, self::table, $selectors, $data);
+    }
+
+    public static function updateCommentById(
+        DatabaseConnection $conn, int $id, array $data
+    ): bool {
+
+        return self::updateComment($conn, ['id' => $id], $data);
+    }
+
+    public static function deleteComment(
+        DatabaseConnection $conn, array $selectors
+    ): bool {
+
+        return self::deleteQuery($conn, self::table, $selectors);
+    }
+
+    public static function deleteCommentById(
+        DatabaseConnection $conn, int $id
+    ): bool {
+
+        return self::deleteComment($conn, ['id' => $id]);
     }
 }

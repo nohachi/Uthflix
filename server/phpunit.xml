@@ -3,6 +3,49 @@
          colors="true"
          stopOnFailure="false">
     <testsuites>
+
+        <testsuite name="UtilsTests">
+            <directory>tests/UnitTests/UtilsTests/ArrayFlatTests.php</directory>
+            <directory>tests/UnitTests/UtilsTests/SerialiseSelectorsSameColumnTests.php</directory>
+        </testsuite>
+
+        <testsuite name="AdminValTests">
+            <directory>tests/UnitTests/ValidateTests/AdminValidateTests/AdminUpdateUserValidateTests.php</directory>
+        </testsuite>
+        <testsuite name="CompValTests">
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyNewEntryValidateTests.php</directory>
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
+        </testsuite>
+        <testsuite name="ComValTests">
+            <directory>tests/UnitTests/ValidateTests/CommentValidateTests/AddCommentValidateTests.php</directory>
+            <directory>tests/UnitTests/ValidateTests/CommentValidateTests/UpdateCommentValidateTests.php</directory>
+        </testsuite>
+        <testsuite name="CompEpsSeasTests">
+            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
+        </testsuite>
+
+        <testsuite name="UserRepTests">
+            <file>tests/UnitTests/RepositoryTests/UserRepositoryTests.php</file>
+            <file>tests/UnitTests/RepositoryTests/SelectUserTests.php</file>
+        </testsuite>
+
+        <testsuite name="CatRepTests">
+            <directory>tests/UnitTests/RepositoryTests/CategoryRepositoryTests.php</directory>
+        </testsuite>
+        <testsuite name="EntRepTests">
+            <directory>tests/UnitTests/RepositoryTests/EntryRepositoryTests.php</directory>
+        </testsuite>
+        <testsuite name="FavRepTests">
+            <directory>tests/UnitTests/RepositoryTests/FavouritesRepositoryTests.php</directory>
+        </testsuite>
+        <testsuite name="ComRepTests">
+            <directory>tests/UnitTests/RepositoryTests/CommentRepositoryTests.php</directory>
+        </testsuite>
+
+        <testsuite name="MiscIntTests">
+            <file>tests/IntegrationTests/SessionTests.php</file>
+            <file>tests/IntegrationTests/AuthTests.php</file>
+        </testsuite>
         <testsuite name="SessionTests">
             <file>tests/IntegrationTests/SessionTests.php</file>
         </testsuite>
@@ -28,44 +71,9 @@
         <testsuite name="FavTests">
             <file>tests/IntegrationTests/FavouritesTests/FavouritesTests.php</file>
         </testsuite>
-        <testsuite name="MiscIntTests">
-            <file>tests/IntegrationTests/SessionTests.php</file>
-            <file>tests/IntegrationTests/AuthTests.php</file>
+        <testsuite name="ComTests">
+            <file>tests/IntegrationTests/CommentTests/CommentTests.php</file>
         </testsuite>
 
-        <testsuite name="UserRepTests">
-            <file>tests/UnitTests/RepositoryTests/UserRepositoryTests.php</file>
-            <file>tests/UnitTests/RepositoryTests/SelectUserTests.php</file>
-        </testsuite>
-
-        <testsuite name="CatRepTests">
-            <directory>tests/UnitTests/RepositoryTests/CategoryRepositoryTests.php</directory>
-        </testsuite>
-        <testsuite name="EntRepTests">
-            <directory>tests/UnitTests/RepositoryTests/EntryRepositoryTests.php</directory>
-        </testsuite>
-        <testsuite name="FavRepTests">
-            <directory>tests/UnitTests/RepositoryTests/FavouritesRepositoryTests.php</directory>
-        </testsuite>
-        <testsuite name="ComRepTests">
-            <directory>tests/UnitTests/RepositoryTests/CommentRepositoryTests.php</directory>
-        </testsuite>
-
-        <testsuite name="AdminValTests">
-            <directory>tests/UnitTests/ValidateTests/AdminValidateTests/AdminUpdateUserValidateTests.php</directory>
-        </testsuite>
-        <testsuite name="CompValTests">
-            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyNewEntryValidateTests.php</directory>
-            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
-        </testsuite>
-        <testsuite name="CompEpsSeasTests">
-            <directory>tests/UnitTests/ValidateTests/CompanyValidateTests/CompanyEpisodesSeasonsValidateTests.php</directory>
-        </testsuite>
-
-        <testsuite name="UtilsTests">
-            <directory>tests/UnitTests/UtilsTests/ArrayFlatTests.php</directory>
-            <directory>tests/UnitTests/UtilsTests/SerialiseSelectorsSameColumnTests.php</directory>
-
-        </testsuite>
     </testsuites>
 </phpunit>

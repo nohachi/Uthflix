@@ -1,0 +1,83 @@
+<?php
+
+use Controllers\CommentController;
+use Middlewares\CommentValidate;
+use Middlewares\RoleAuth;
+
+require_once __DIR__.'/pre_process.php';
+require_once __DIR__.'/classes/DatabaseConnection.php';
+require_once __DIR__.'/middlewares/RoleAuth.php';
+require_once __DIR__.'/controllers/CommentController.php';
+require_once __DIR__.'/middlewares/validators/CommentValidate.php';
+
+[$conn, $headers, $body] = setup();
+
+/* User middleware. */
+$roleAuth = new RoleAuth($conn, $headers);
+
+if(!$roleAuth->isAuth()) {
+    http_response_code(401);
+    return;
+}
+
+$user_id = $roleAuth->getTokenId();
+
+switch($_SERVER['REQUEST_METHOD']) {
+    case 'POST':
+        post_handler($conn, $user_id, $body);
+        break;
+    case 'GET':
+        if(isset($_GET['entry'])) {
+            get_handler($conn, $_GET['entry']);
+            return;
+        }
+        http_response_code(404);
+        break;
+    case 'PATCH':
+        if(isset($_GET['comment'])) {
+            patch_handler($conn, $_GET['comment'], $user_id, $body);
+        }
+        break;
+    case 'DELETE':
+        if(isset($_GET['comment'])) {
+            delete_handler($conn, $user_id, $_GET['comment']);
+            return;
+        }
+        http_response_code(400);
+        break;
+    default:
+        http_response_code(404);
+}
+
+/* Handlers */
+function post_handler(DatabaseConnection $conn, int $user_id, array $body): void {
+
+    $body['user_id'] = $user_id;
+
+    if(!CommentValidate::newComment($body)) {
+        http_response_code(422);
+        return;
+    }
+
+    CommentController::addComment($conn, $body);
+}
+
+function get_handler(DatabaseConnection $conn, int $entry_id): void {
+    CommentController::getComments($conn, $entry_id);
+}
+
+function patch_handler(
+    DatabaseConnection $conn, int $comment_id, int $user_id, array $body
+): void {
+
+    if(!CommentValidate::updateComment($body)) {
+        http_response_code(422);
+        return;
+    }
+
+    CommentController::updateComment($conn, $comment_id, $user_id, $body);
+}
+
+function delete_handler(DatabaseConnection $conn, int $user_id, int $comment_id): void {
+    CommentController::deleteComment($conn, $comment_id, $user_id);
+}
