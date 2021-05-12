@@ -81,7 +81,7 @@ function serialise_values(array $values): ?string {
 function array_flat(array $array): array {
     $result = array();
 
-    foreach ($array as $key => $value)  {
+    foreach($array as $key => $value)  {
         if(is_array($value)) {
             $result = array_merge($result, array_flat($value));
         } else {
