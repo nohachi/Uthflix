@@ -74,6 +74,9 @@
         <testsuite name="ComTests">
             <file>tests/IntegrationTests/CommentTests/CommentTests.php</file>
         </testsuite>
+        <testsuite name="EntTests">
+            <file>tests/IntegrationTests/EntryTests/GetEntryTests.php</file>
+        </testsuite>
 
     </testsuites>
 </phpunit>

@@ -1,9 +1,9 @@
 # Rename to .env and remove all the comments.
 DB_HOST=database_host       # Database host.
 DB_NAME=database_name       # Database name.
-DB_DEV=dev_database_name    # Testing database.
-DB_USERNAME=username        # DB username.
-DB_PASSWORD=password        # DB password.
+DB_DEV=dev_database_name    # Testing database name.
+DB_USERNAME=username        # Database username.
+DB_PASSWORD=password        # Database password.
 JWT_SECRET=secret_key       # Secret key to encrypt/decrypt auth tokens.
 ENV=dev|prod                # Environment for testing | for release.
-HASH_ROUNDS=12              # Pass
+HASH_ROUNDS=12              # How many times the passwords to be hashed.
