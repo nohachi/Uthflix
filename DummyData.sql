@@ -190,3 +190,11 @@ insert into
     (6, 8),
     (7, 8),
     (8, 8);
+    
+insert into
+    notifications (user_id, entry_id, watch_date)
+    values (3, 5, 1626097994),
+    (7, 5, 1626097994);
+    
+    
+    

@@ -41,6 +41,9 @@
         <testsuite name="ComRepTests">
             <directory>tests/UnitTests/RepositoryTests/CommentRepositoryTests.php</directory>
         </testsuite>
+        <testsuite name="NotRepTests">
+            <directory>tests/UnitTests/RepositoryTests/NotificationsRepositoryTests.php</directory>
+        </testsuite>
 
         <testsuite name="MiscIntTests">
             <file>tests/IntegrationTests/SessionTests.php</file>
@@ -80,6 +83,8 @@
         <testsuite name="SeaTests">
             <file>tests/IntegrationTests/SearchTests/SearchTests.php</file>
         </testsuite>
-
+        <testsuite name="NotTests">
+            <file>tests/IntegrationTests/NotificationsTests/NotificationsTests.php</file>
+        </testsuite>
     </testsuites>
 </phpunit>
