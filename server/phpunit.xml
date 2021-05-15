@@ -85,6 +85,7 @@
         </testsuite>
         <testsuite name="NotTests">
             <file>tests/IntegrationTests/NotificationsTests/NotificationsTests.php</file>
+            <file>tests/IntegrationTests/NotificationsTests/UpcomingNotificationsTests.php</file>
         </testsuite>
     </testsuites>
 </phpunit>

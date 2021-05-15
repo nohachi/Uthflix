@@ -6,4 +6,5 @@ class Config {
         'password' => '^.{8,1024}$',
         'name' => '^(\\p{L}|[ ,.\'\\-0-9]){1,64}$',
     ];
+    public static int $upcomingNotificationsMaxTime = 15 * 60;
 }

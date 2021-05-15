@@ -2,10 +2,12 @@
 
 namespace Controllers;
 
+use Config;
 use DatabaseConnection;
 use Repository\NotificationsRepository;
 use Repository\EntryRepository;
 
+require_once __DIR__.'/../Config.php';
 require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/NotificationsRepository.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
@@ -29,6 +31,30 @@ class NotificationsController {
         $result = NotificationsRepository::getNotificationsByUserId(
             $conn, $user_id, ['id', 'entry_id', 'watch_date']
         );
+
+        foreach($result as $k => $v) {
+            $entry = EntryRepository::getEntryById($conn, $v['entry_id'], ['id', 'name']);
+            unset($result[$k]['entry_id']);
+            $result[$k]['entry'] = $entry;
+        }
+
+        echo json_encode($result);
+    }
+
+    public static function getUpcomingNotifications(
+        DatabaseConnection $conn, int $user_id
+    ) {
+
+        /* Upcoming notifications are less than 15 minutes. */
+        $result = $conn->selectQuery('
+            SELECT id, entry_id, watch_date 
+            FROM notifications 
+            WHERE user_id = :user_id AND (watch_date - :current_time) <= :max_time;
+        ', [
+            'user_id' => $user_id,
+            'current_time' => time(),
+            'max_time' => Config::$upcomingNotificationsMaxTime
+        ]);
 
         foreach($result as $k => $v) {
             $entry = EntryRepository::getEntryById($conn, $v['entry_id'], ['id', 'name']);

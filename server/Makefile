@@ -1,6 +1,9 @@
 run:
 	php -S localhost:8000
 
+socket:
+	php -f socket.php
+
 test:
 	./vendor/bin/phpunit
 

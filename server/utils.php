@@ -93,11 +93,7 @@ function array_flat(array $array): array {
 }
 
 function print_json($output, bool $pretty = true): void {
-    if($pretty) {
-        debug_print(json_encode($output), JSON_PRETTY_PRINT);
-    } else {
-        debug_print(json_encode($output));
-    }
+    debug_print(json_encode($output), JSON_PRETTY_PRINT);
 }
 
 function debug_print($output): void {

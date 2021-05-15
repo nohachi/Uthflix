@@ -76,7 +76,7 @@ class Auth extends JwtHandler {
     private function getToken(array $headers): ?string {
         if(
             array_key_exists('Authorization', $headers) &&
-            !empty(trim(headers['Authorization']))
+            !empty(trim($headers['Authorization']))
         ) {
             return explode(' ', trim($headers['Authorization']))[1];
         }
