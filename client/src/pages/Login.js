@@ -1,10 +1,79 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useAuthKeyContext } from '../contextes/useAuthKey';
+import ApiMap from '../Utils/ApiMap';
+import { AxiosInstance } from '../Utils/AxiosInstance';
 
 function Login() {
+    const setAuthKey = useAuthKeyContext().setAuthKey;
+
+    const [loginData, setLoginData] = useState({
+        username: '',
+        password: '',
+    });
+
+    const [errorMessage, setErrorMessage] = useState('');
+
+    function updateData(key, value) {
+        setLoginData({
+            ...loginData,
+            ...{
+                [key]: value,
+            },
+        });
+    }
+
+    function submitSession(event) {
+        event.preventDefault();
+
+        const data = loginData;
+        updateData('password', '');
+
+        const url = ApiMap['postSession'];
+
+        AxiosInstance()
+            .post(url, data)
+            .then(
+                response => {
+                    setAuthKey(response.data);
+                    setErrorMessage('');
+                },
+                error => {
+                    if (error.response.status === 401) {
+                        setErrorMessage('Invalid username or password.');
+                    } else {
+                        setErrorMessage('Network error.');
+                    }
+                }
+            );
+    }
+
     return (
-        <div>
-            <h1>Login</h1>
-        </div>
+        <form>
+            <span style={{ color: 'red' }}>{errorMessage}</span>
+            <div>
+                <label htmlFor={'username'}>Username</label>
+                <input
+                    id={'username'}
+                    type={'text'}
+                    value={loginData.username}
+                    onChange={({ target: { value } }) =>
+                        updateData('username', value)
+                    }
+                />
+            </div>
+            <div>
+                <label htmlFor={'password'}>Password</label>
+                <input
+                    id={'password'}
+                    type={'password'}
+                    value={loginData.password}
+                    onChange={({ target: { value } }) =>
+                        updateData('password', value)
+                    }
+                />
+            </div>
+            <button onClick={submitSession}>Login</button>
+        </form>
     );
 }
 

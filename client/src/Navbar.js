@@ -1,6 +1,8 @@
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';
 
+import { useAuthKeyContext } from './contextes/useAuthKey';
+
 class Page {
     constructor(name, path) {
         this.name = name;
@@ -9,22 +11,30 @@ class Page {
 }
 
 function Navbar() {
-    const pages = [
-        new Page('Home', '/home'),
-        new Page('Login', '/login'),
-        new Page('Register', '/register'),
-    ];
+    const { authKey, setAuthKey } = useAuthKeyContext();
+
+    const pages = [new Page('Home', '/')];
+
+    if (!authKey) {
+        pages.push(new Page('Login', '/login'));
+        pages.push(new Page('Register', '/register'));
+    }
 
     return (
-        <div>
-            <ul>
-                {pages.map(page => (
-                    <li>
-                        <Link to={page.path}>{page.name}</Link>
-                    </li>
-                ))}
-            </ul>
-        </div>
+        <ul>
+            {pages.map((page, i) => (
+                <li key={i}>
+                    <Link key={i} to={page.path}>
+                        {page.name}
+                    </Link>
+                </li>
+            ))}
+            {authKey && (
+                <a href={'#'} onClick={() => setAuthKey(null)}>
+                    Logout
+                </a>
+            )}
+        </ul>
     );
 }
 
