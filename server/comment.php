@@ -15,7 +15,7 @@ require_once __DIR__.'/middlewares/validators/CommentValidate.php';
 /* User middleware. */
 $roleAuth = new RoleAuth($conn, $headers);
 
-if(!$roleAuth->isAuth()) {
+if(!$roleAuth->isAuth() && !isset($_GET['entry'])) {
     http_response_code(401);
     return;
 }
@@ -28,7 +28,8 @@ switch($_SERVER['REQUEST_METHOD']) {
         break;
     case 'GET':
         if(isset($_GET['entry'])) {
-            get_handler($conn, $_GET['entry']);
+            $episode = $_GET['episode'] ?? null;
+            get_handler($conn, $_GET['entry'], $episode);
             return;
         }
         http_response_code(404);
@@ -62,8 +63,8 @@ function post_handler(DatabaseConnection $conn, int $user_id, array $body): void
     CommentController::addComment($conn, $body);
 }
 
-function get_handler(DatabaseConnection $conn, int $entry_id): void {
-    CommentController::getComments($conn, $entry_id);
+function get_handler(DatabaseConnection $conn, int $entry_id, ?int $episode): void {
+    CommentController::getComments($conn, $entry_id, $episode);
 }
 
 function patch_handler(

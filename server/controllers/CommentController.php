@@ -4,22 +4,36 @@ namespace Controllers;
 
 use DatabaseConnection;
 use Repository\CommentRepository;
+use Repository\UserRepository;
 
 require_once __DIR__.'/../repository/CommentRepository.php';
 
 class CommentController {
     public static function getComments(
-        DatabaseConnection $conn, int $entry_id
+        DatabaseConnection $conn, int $entry_id, ?int $episode
     ): void {
 
-        $results = CommentRepository::getCommentsByEntryId($conn, $entry_id);
-
-        if(!$results) {
-            http_response_code(404);
-            return;
+        if($episode === null) {
+            $result = $conn->selectQuery('
+                SELECT * FROM comments 
+                WHERE entry_id = :entry_id AND episode IS NULL;
+                ', [
+                'entry_id' => $entry_id
+            ]);
+        } else {
+            $result = CommentRepository::getComment($conn, [
+                'entry_id' => $entry_id,
+                'episode' => $episode
+            ]);
         }
 
-        http_response_code(200);
+        foreach($result as $k => $v) {
+            $user = UserRepository::getUserById($conn, $v['user_id'], ['id', 'username']);
+            unset($result[$k]['user_id']);
+            $result[$k]['user'] = $user;
+        }
+
+        echo json_encode($result);
     }
 
     public static function addComment(

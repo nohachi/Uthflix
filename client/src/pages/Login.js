@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { useAuthKeyContext } from '../contextes/useAuthKey';
-import ApiMap from '../Utils/ApiMap';
+import { useHistory } from 'react-router-dom';
+
 import { AxiosInstance } from '../Utils/AxiosInstance';
+import ApiMap from '../Utils/ApiMap';
 
 function Login() {
-    const setAuthKey = useAuthKeyContext().setAuthKey;
+    const { authKey, setAuthKey } = useAuthKeyContext();
+
+    if (authKey) {
+        useHistory().push('/');
+    }
 
     const [loginData, setLoginData] = useState({
         username: '',

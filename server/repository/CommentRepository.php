@@ -14,8 +14,8 @@ class CommentRepository extends Repository {
     private const table = 'comments';
 
     public static function getComment(
-        DatabaseConnection $conn, array $selectors, array $return
-    ): ?array {
+        DatabaseConnection $conn, array $selectors, array $return = ['*']
+    ): array {
 
         return self::selectQuery($conn, self::table, $selectors, $return);
     }

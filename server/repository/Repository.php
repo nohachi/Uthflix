@@ -9,7 +9,7 @@ require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../utils.php';
 
 class Repository {
-    private function selectSerialiser($columns, $selectors): ?array {
+    private static function selectSerialiser($columns, $selectors): ?array {
         $columns = serialise_table_columns($columns);
         $selectors_string = serialise_selectors($selectors);
 

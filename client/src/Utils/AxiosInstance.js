@@ -8,7 +8,7 @@ function AxiosInstanceAuth(authKey) {
         baseURL: process.env.REACT_APP_API_URL,
         timeout: 10000,
         headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
+            'Content-Type': 'application/json',
             Authorization: `Bearer ${authKey}`,
         },
     });
