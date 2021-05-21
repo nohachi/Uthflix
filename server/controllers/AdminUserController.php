@@ -1,11 +1,11 @@
 <?php
 
-namespace Controllers\AdminController;
+namespace Controllers;
 
 use DatabaseConnection;
 use Repository\UserRepository;
 
-require_once __DIR__.'/../../repository/UserRepository.php';
+require_once __DIR__ . '/../repository/UserRepository.php';
 
 class AdminUserController {
     public static function getUsersByRole(DatabaseConnection $conn, int $role): void {

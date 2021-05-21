@@ -1,12 +1,12 @@
 <?php
 
-use Controllers\AdminController\AdminUserController;
+use Controllers\AdminUserController;
 use Middlewares\AdminValidate;
 
 require_once __DIR__.'/../pre_process.php';
 require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../middlewares/validators/AdminValidate.php';
-require_once __DIR__.'/../controllers/AdminController/AdminUserController.php';
+require_once __DIR__ . '/../controllers/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();
 
