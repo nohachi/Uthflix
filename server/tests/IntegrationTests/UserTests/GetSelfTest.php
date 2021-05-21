@@ -26,7 +26,7 @@ class GetSelfTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ]);
 
         self::assertEquals(
@@ -61,7 +61,7 @@ class GetSelfTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ]);
 
         self::assertEquals(
@@ -89,7 +89,7 @@ class GetSelfTest extends TestClass {
         UserRepository::deleteUser($this->conn, ['username' => $data['username']]);
 
         $request = Requests::get($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ]);
 
         self::assertEquals(
@@ -110,7 +110,7 @@ class GetSelfTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::get($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body.'asd',
+            'Cookie' => $request.'asd',
         ]);
 
         delete_user($data);

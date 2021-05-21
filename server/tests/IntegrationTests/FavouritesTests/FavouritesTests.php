@@ -31,7 +31,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::post(
             $this->host.'/favourites.php?entry='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -57,7 +57,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::delete(
             $this->host.'/favourites.php?entry='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -79,7 +79,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/favourites.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -106,7 +106,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/favourites.php?type=movies',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -132,7 +132,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/favourites.php?type=series',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -157,7 +157,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/favourites.php?type=sdjklfghsdjkfhsdfe',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             422,
@@ -176,7 +176,7 @@ class FavouritesTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/favourites.php',
-            ['Authorization' => 'Bearer '.$request->body.'aksjdlaksd']
+            ['Cookie' => $request.'aksjdlaksd']
         );
         self::assertEquals(
             401,

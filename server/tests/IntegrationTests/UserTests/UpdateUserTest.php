@@ -35,7 +35,7 @@ class UpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ], json_encode($newData));
 
         $result = UserRepository::getUser($this->conn, ['username' => $newData['username']]);
@@ -66,7 +66,7 @@ class UpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer'.$request->body.'asdasdasd',
+            'Cookie' => $request.'asdasdasd',
         ], json_encode($newData));
 
         self::assertEquals(
@@ -94,7 +94,7 @@ class UpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ], json_encode($newData));
 
         self::assertEquals(
@@ -122,7 +122,7 @@ class UpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ], json_encode($newData));
 
         self::assertEquals(
@@ -145,7 +145,7 @@ class UpdateUserTest extends TestClass {
         $request = new_session($data);
 
         $request = Requests::patch($this->host.'/user.php', [
-            'Authorization' => 'Bearer '.$request->body,
+            'Cookie' => $request,
         ], $newData);
 
         self::assertEquals(

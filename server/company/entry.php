@@ -2,41 +2,39 @@
 
 use Controllers\CompanyController;
 use Middlewares\CompanyValidate;
-use Middlewares\RoleAuth;
 
 require_once __DIR__.'/../pre_process.php';
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../middlewares/RoleAuth.php';
 require_once __DIR__.'/../controllers/CompanyController.php';
 require_once __DIR__.'/../middlewares/validators/CompanyValidate.php';
 
 [$conn, $headers, $body] = setup();
 
 /* Validate company role middleware. */
-$roleAuth = new RoleAuth($conn, $headers);
-
-if(!$roleAuth->isAuthRole(1)) {
+if(!$_SESSION['id'] || !authRole($conn, $_SESSION['id'], 1)) {
     http_response_code(401);
     return;
 }
 
+$id = $_SESSION['id'];
+
 switch($_SERVER['REQUEST_METHOD']) {
     case 'POST':
-        post_handler($conn, $roleAuth, $body);
+        post_handler($conn, $id, $body);
         break;
     case 'GET':
-        get_entries($conn, $roleAuth);
+        get_entries($conn, $id);
         break;
     case 'PATCH':
         if(isset($_GET['id'])) {
-            update_handler($conn, $roleAuth, $_GET['id'], $body);
+            update_handler($conn, $id, $_GET['id'], $body);
             return;
         }
         http_response_code(404);
         break;
     case 'DELETE':
         if(isset($_GET['id'])) {
-            delete_entry($conn, $roleAuth, $_GET['id']);
+            delete_entry($conn, $id, $_GET['id']);
             return;
         }
         http_response_code(404);
@@ -46,7 +44,7 @@ switch($_SERVER['REQUEST_METHOD']) {
 }
 
 function post_handler(
-    DatabaseConnection $conn, RoleAuth $roleAuth, ?array $body
+    DatabaseConnection $conn, int $id, ?array $body
 ): void {
 
     if(!$body) {
@@ -59,13 +57,13 @@ function post_handler(
         return;
     }
 
-    $body['company_id'] = $roleAuth->getTokenId();
+    $body['company_id'] = $id;
 
     CompanyController::newEntry($conn, $body);
 }
 
 function update_handler(
-    DatabaseConnection $conn, RoleAuth $roleAuth, int $entry_id, ?array $body
+    DatabaseConnection $conn, int $id, int $entry_id, ?array $body
 ): void {
 
     if(!$body) {
@@ -78,25 +76,19 @@ function update_handler(
         return;
     }
 
-    $company_id = $roleAuth->getTokenId();
-
-    CompanyController::updateEntry($conn, $company_id, $entry_id, $body);
+    CompanyController::updateEntry($conn, $id, $entry_id, $body);
 }
 
 function get_entries(
-    DatabaseConnection $conn, RoleAuth $roleAuth
+    DatabaseConnection $conn, int $id
 ): void {
 
-    $company_id = $roleAuth->getTokenId();
-
-    CompanyController::getEntries($conn, $company_id);
+    CompanyController::getEntries($conn, $id);
 }
 
 function delete_entry(
-    DatabaseConnection $conn, RoleAuth $roleAuth, $entry_id
+    DatabaseConnection $conn, int $id, $entry_id
 ): void {
 
-    $company_id = $roleAuth->getTokenId();
-
-    CompanyController::deleteEntry($conn, $company_id, $entry_id);
+    CompanyController::deleteEntry($conn, $id, $entry_id);
 }

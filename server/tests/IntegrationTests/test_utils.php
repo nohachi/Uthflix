@@ -1,19 +1,24 @@
 <?php
 
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
 use JetBrains\PhpStorm\ArrayShape;
 
 require_once __DIR__.'/../../utils.php';
 
 const HOST = 'http://localhost:8000';
 
-function new_session(array $data, string $host = HOST): Requests_Response {
-    return Requests::post($host.'/session.php', [], json_encode($data));
+function parse_session_cookie(string $raw): string {
+    preg_match('/PHPSESSID=[a-z0-9]+(?=;)/', $raw, $matches);
+    return $matches[0];
 }
 
-function setup_account(array $data, $host = HOST): Requests_Response {
-    return Requests::post($host.'/user.php', [], json_encode($data));
+function new_session(array $data, string $host = HOST): string {
+    $request = Requests::post($host.'/session.php', [], json_encode($data));
+    return parse_session_cookie($request->raw);
+}
+
+function setup_account(array $data, $host = HOST): string {
+    $request = Requests::post($host.'/user.php', [], json_encode($data));
+    return parse_session_cookie($request->raw);
 }
 
 #[ArrayShape(['body' => "int", 'code' => "int"])]
@@ -47,7 +52,7 @@ function delete_user(array $data, string $host = HOST): array {
     $session = new_session($data, $host);
 
     return delete_request($host.'/user.php',
-        ['Authorization' => 'Bearer '.$session->body],
+        ['Cookie' => $session],
         json_encode(['password' => $data['password']],
     ));
 }
@@ -57,7 +62,7 @@ function admin_delete_user(array $admin_creds, int $user_id, string $host = HOST
     $session = new_session($admin_creds, $host);
 
     return delete_request($host.'/admin/user.php?id='.$user_id,
-        ['Authorization' => 'Bearer '.$session->body],
+        ['Cookie' => $session],
         json_encode(['adminPassword' => $admin_creds['password']],
     ));
 }

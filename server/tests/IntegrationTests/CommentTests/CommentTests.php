@@ -35,7 +35,7 @@ class CommentTests extends TestClass {
 
         $request = Requests::post(
             $this->host.'/comment.php',
-            ['Authorization' => 'Bearer '.$request->body], json_encode($comment)
+            ['Cookie' => $request], json_encode($comment)
         );
         self::assertEquals(
             200,
@@ -66,7 +66,7 @@ class CommentTests extends TestClass {
 
         $request = Requests::patch(
             $this->host.'/comment.php?comment='.$comment_id,
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($comment),
         );
         self::assertEquals(
@@ -94,7 +94,7 @@ class CommentTests extends TestClass {
 
         $request = Requests::delete(
             $this->host.'/comment.php?comment='.$comment_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,

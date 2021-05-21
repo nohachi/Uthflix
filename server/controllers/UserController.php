@@ -6,7 +6,6 @@ use DatabaseConnection;
 use Repository\UserRepository;
 
 require_once __DIR__.'/SessionController.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 
 class UserController {
     public static function newUser(DatabaseConnection $conn, array $body): void {
@@ -104,6 +103,7 @@ class UserController {
              * right before the above query.
              */
             http_response_code(401);
+            return;
         }
 
         echo json_encode($result);

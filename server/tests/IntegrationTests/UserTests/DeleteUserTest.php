@@ -46,7 +46,7 @@ class DeleteUserTest extends TestClass {
         $request = new_session($data);
 
         $request = delete_request($this->host.'/user.php',
-            ['Authorization', 'Bearer '.$request->body],
+            ['Cookie', $request],
             ['password' => $data['password'].'asdasdasd'],
         );
 
@@ -60,10 +60,10 @@ class DeleteUserTest extends TestClass {
 
     /** @test */
     public function deleteUserUnauthorisedTokenTest(): void {
-        $token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJsb2NhbGhvc3QiLCJhdWQiOiJsb2NhbGhvc3QiLCJpYXQiOjE2MjAwNjc1ODIsImV4cCI6MTYyMDA3MTE4MiwiZGF0YSI6eyJpZCI6IjMyNDEifX0.cnPT7b7BmUf3lQW18DDTxae1Gd9-4fkzDkG5jnLZAk8';
+        $token = 'PHPSESSID=eyJ0eXAiOiJnLZAk8';
 
         $request = delete_request($this->host.'/user.php',
-            ['Authorization', 'Bearer '.$token],
+            ['Cookie', $token],
             ['password' => 'asdasdasdasd']
         );
 

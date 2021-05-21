@@ -26,7 +26,7 @@ class factory_jazzyAdminGetUserByIdTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?id=3',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -53,7 +53,7 @@ class factory_jazzyAdminGetUserByIdTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?id=3',
-            ['Authorization' => 'Bearer '.$request->body.'asd']
+            ['Cookie' => $request.'asd']
         );
 
         self::assertEquals(
@@ -78,7 +78,7 @@ class factory_jazzyAdminGetUserByIdTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?id=0',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(

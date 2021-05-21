@@ -2,25 +2,21 @@
 
 use Controllers\CommentController;
 use Middlewares\CommentValidate;
-use Middlewares\RoleAuth;
 
 require_once __DIR__.'/pre_process.php';
 require_once __DIR__.'/classes/DatabaseConnection.php';
-require_once __DIR__.'/middlewares/RoleAuth.php';
 require_once __DIR__.'/controllers/CommentController.php';
 require_once __DIR__.'/middlewares/validators/CommentValidate.php';
 
 [$conn, $headers, $body] = setup();
 
 /* User middleware. */
-$roleAuth = new RoleAuth($conn, $headers);
-
-if(!$roleAuth->isAuth() && !isset($_GET['entry'])) {
+if(!isset($_SESSION['id']) && !isset($_GET['entry'])) {
     http_response_code(401);
     return;
 }
 
-$user_id = $roleAuth->getTokenId();
+$user_id = $_SESSION['id'];
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'POST':

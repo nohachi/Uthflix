@@ -30,7 +30,6 @@ class NewUserTest extends TestClass {
             $request->status_code,
             'Status code should be 201'
         );
-        self::assertNotEmpty($request->body, 'Should return an auth token.');
     }
 
     /** @test */
@@ -48,7 +47,6 @@ class NewUserTest extends TestClass {
             $request->status_code,
             'Status code should be 201'
         );
-        self::assertNotEmpty($request->body, 'Should return auth token.');
     }
 
     /** @test */
@@ -65,7 +63,6 @@ class NewUserTest extends TestClass {
             $request->status_code,
             'Status code should be 422'
         );
-        self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
@@ -83,7 +80,6 @@ class NewUserTest extends TestClass {
             $request->status_code,
             'Status code should be 422'
         );
-        self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
@@ -101,6 +97,5 @@ class NewUserTest extends TestClass {
             $request->status_code,
             'Status code should be 409'
         );
-        self::assertEmpty($request->body, 'Should return empty body.');
     }
 }

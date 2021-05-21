@@ -40,7 +40,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntry($this->conn, ['name' => $entry['name']]);
@@ -75,7 +75,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntry($this->conn, ['name' => $entry['name']]);
@@ -116,7 +116,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         self::assertEquals(
@@ -157,7 +157,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         self::assertEquals(
@@ -191,7 +191,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntry($this->conn, ['name' => $entry['name']]);
@@ -225,7 +225,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntryById($this->conn, $result['id'], ['name']);
@@ -259,7 +259,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntryById($this->conn, $result['id'], ['name']);
@@ -291,7 +291,7 @@ class CompanyUpdateEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::patch(
             $this->host.'/company/entry.php?id=0',
-            ['Authorization' => 'Bearer ' . $request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
 

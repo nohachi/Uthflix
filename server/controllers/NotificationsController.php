@@ -8,7 +8,6 @@ use Repository\NotificationsRepository;
 use Repository\EntryRepository;
 
 require_once __DIR__.'/../Config.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/NotificationsRepository.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
 

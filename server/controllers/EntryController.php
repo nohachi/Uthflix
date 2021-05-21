@@ -7,7 +7,6 @@ use Repository\EntryRepository;
 use Repository\UserRepository;
 
 require_once __DIR__.'/SessionController.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
 require_once __DIR__.'/../repository/UserRepository.php';
 

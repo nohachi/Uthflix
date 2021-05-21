@@ -2,6 +2,7 @@
 
 namespace Tests\IntegrationTests;
 
+use Requests;
 use Tests\TestClass;
 
 include_once __DIR__ . '/../TestClass.php';
@@ -21,14 +22,16 @@ class SessionTests extends TestClass {
             'password' => 'asdasdasd',
         ];
 
-        $request = new_session($data);
+        $request = Requests::post(
+            $this->host.'/session.php', [], json_encode($data)
+        );
 
         self::assertEquals(
             201,
             $request->status_code,
             'Status code should be 201.'
         );
-        self::assertNotEmpty($request->body, 'Should get an auth key.');
+        self::assertEmpty($request->body, 'Should return empty body.');
     }
 
     /** @test */
@@ -38,11 +41,12 @@ class SessionTests extends TestClass {
             'password' => 'asdasdasdasd',
         ];
 
-        $request = new_session($data);
+        $request = Requests::post(
+            $this->host.'/session.php', [], json_encode($data)
+        );
 
-        self::assertEquals(
-            401,
-            $request->status_code,
+        self::assertNotNull(
+            $request,
             'Status code should be 401.'
         );
         self::assertEmpty($request->body, 'Should return empty body.');
@@ -55,7 +59,9 @@ class SessionTests extends TestClass {
             'password' => 'asdasdasd',
         ];
 
-        $request = new_session($data);
+        $request = Requests::post(
+            $this->host.'/session.php', [], json_encode($data)
+        );
 
         self::assertEquals(
             403,

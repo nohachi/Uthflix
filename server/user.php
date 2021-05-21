@@ -1,12 +1,10 @@
 <?php
 
 use Controllers\UserController;
-use Middlewares\Auth;
 use Middlewares\UserValidate;
 
 require_once __DIR__.'/pre_process.php';
 require_once __DIR__.'/classes/DatabaseConnection.php';
-require_once __DIR__.'/middlewares/Auth.php';
 require_once __DIR__.'/middlewares/validators/UserValidate.php';
 require_once __DIR__.'/controllers/UserController.php';
 
@@ -24,7 +22,7 @@ switch($_SERVER['REQUEST_METHOD']) {
         }
         break;
     case 'PATCH':
-        patch_handler($conn, $headers, $body);
+        patch_handler($conn, $body);
         break;
     case 'DELETE':
         delete_handler($conn, $headers, $body);
@@ -53,20 +51,18 @@ function get_handler($conn) {
     UserController::getUser($conn, $username);
 }
 
-function patch_handler(DatabaseConnection $conn, array $headers, ?array $body): void {
+function patch_handler(DatabaseConnection $conn, ?array $body): void {
 
     if(!$body) {
         http_response_code(400);
         return;
     }
 
-    $auth = new Auth($conn, $headers);
-
-    if(!$auth->isAuth()) {
-        http_response_code($auth->isBanned() ? 403 : 401);
+    if(!isset($_SESSION['id'])) {
+        http_response_code(401);
     }
 
-    $id = $auth->getTokenId();
+    $id = $_SESSION['id'];
 
     if(!UserValidate::updateUserBody($body)) {
         http_response_code(422);
@@ -78,14 +74,12 @@ function patch_handler(DatabaseConnection $conn, array $headers, ?array $body): 
 
 function delete_handler(DatabaseConnection $conn, array $headers, ?array $body): void {
 
-    $auth = new Auth($conn, $headers);
-
-    if(!$auth->isAuth()) {
-        http_response_code($auth->isBanned() ? 403 : 401);
+    if(!$_SESSION['id']) {
+        http_response_code(401);
         return;
     }
 
-    $id = $auth->getTokenId();
+    $id = $_SESSION['id'];
 
     if(empty($body)) {
         http_response_code(400);
@@ -99,14 +93,12 @@ function delete_handler(DatabaseConnection $conn, array $headers, ?array $body):
 
 function get_self_handler(DatabaseConnection $conn, array $headers): void {
 
-    $auth = new Auth($conn, $headers);
-
-    if(!$auth->isAuth()) {
-        http_response_code($auth->isBanned() ? 403 : 401);
+    if(!isset($_SESSION['id'])) {
+        http_response_code(401);
         return;
     }
 
-    $id = $auth->getTokenId();
+    $id = $_SESSION['id'];
 
     UserController::getSelf($conn, $id);
 }

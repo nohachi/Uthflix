@@ -6,7 +6,6 @@ use JwtHandler;
 use Repository\UserRepository;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/UserRepository.php';
 
 class SessionController {
@@ -25,12 +24,8 @@ class SessionController {
             return;
         }
 
-        $jwt = new JwtHandler();
-        $token = $jwt->jwtEncodeData(['id' => $result['id']]);
 
-        header("Content-Type: text/plain; charset=UTF-8");
-
-        echo $token;
+        $_SESSION['id'] = $result['id'];
         http_response_code(201);
     }
 }

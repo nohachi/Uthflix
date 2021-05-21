@@ -32,7 +32,7 @@ class CompanyDeleteEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::delete(
             $this->host.'/company/entry.php?id='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -58,7 +58,7 @@ class CompanyDeleteEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::delete(
             $this->host.'/company/entry.php?id='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -84,7 +84,7 @@ class CompanyDeleteEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::delete(
             $this->host.'/company/entry.php?id='.$entry_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -108,7 +108,7 @@ class CompanyDeleteEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::delete(
             $this->host.'/company/entry.php?id=0',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -129,7 +129,7 @@ class CompanyDeleteEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::delete(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(

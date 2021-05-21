@@ -26,7 +26,7 @@ class AdminGetUsersByRoleTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?role=1',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -54,7 +54,7 @@ class AdminGetUsersByRoleTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?role=1',
-            ['Authorization' => 'Bearer '.$request->body.'asd']
+            ['Cookie' => $request.'asd']
         );
 
         self::assertEquals(

@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__.'/Config.php';
+require_once __DIR__.'/classes/DatabaseConnection.php';
 
 function match_regex(string $var, string $regex_name): bool {
     $regex = '/'.Config::$regex[$regex_name] . '/i';
@@ -92,8 +93,17 @@ function array_flat(array $array): array {
     return $result;
 }
 
+function authRole(DatabaseConnection $conn, ?int $id, int $role): bool {
+    return (bool)$conn->selectQuery(
+        'SELECT role FROM users WHERE id = :id AND role = :role', [
+            'id' => $id,
+            'role' => $role,
+        ]
+    );
+}
+
 function print_json($output, bool $pretty = true): void {
-    debug_print(json_encode($output), JSON_PRETTY_PRINT);
+    debug_print(json_encode($output, JSON_PRETTY_PRINT));
 }
 
 function debug_print($output): void {

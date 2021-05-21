@@ -38,7 +38,7 @@ class UpcomingNotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/upcoming.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -69,7 +69,7 @@ class UpcomingNotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/upcoming.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,

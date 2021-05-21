@@ -28,7 +28,7 @@ class NotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::get(
             $this->host.'/notifications.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,
@@ -56,7 +56,7 @@ class NotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::post(
             $this->host.'/notifications.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($body)
         );
         self::assertEquals(
@@ -88,7 +88,7 @@ class NotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::patch(
             $this->host.'/notifications.php?id='.$notification_id,
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($body)
         );
         self::assertEquals(
@@ -115,7 +115,7 @@ class NotificationsTests extends TestClass {
         $request = new_session($data);
         $request = Requests::delete(
             $this->host.'/notifications.php?id='.$notification_id,
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
         self::assertEquals(
             200,

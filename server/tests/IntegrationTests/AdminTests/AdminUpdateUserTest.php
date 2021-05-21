@@ -37,7 +37,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = Requests::patch(
             $this->host.'/admin/user.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body], json_encode([
+            ['Cookie' => $request], json_encode([
                 'adminPassword' => $admin_data['password'],
                 'data' => $user_data,
             ])
@@ -74,7 +74,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = Requests::patch(
             $this->host.'/admin/user.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body], json_encode([
+            ['Cookie' => $request], json_encode([
                 'adminPassword' => $admin_data['password'],
                 'data' => $user_data,
             ])
@@ -103,7 +103,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?id=4',
-            ['Authorization' => 'Bearer '.$request->body.'asd']
+            ['Cookie' => $request.'asd']
         );
 
         self::assertEquals(
@@ -125,7 +125,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = Requests::get(
             $this->host.'/admin/user.php?id=0',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
@@ -152,11 +152,11 @@ class AdminUpdateUserTest extends TestClass {
 
         $result = UserRepository::getUser($this->conn, ['username' => '_zabra'], ['id']);
 
-        $token = $request->body;
+        $token = $request;
 
         $request = Requests::patch(
             $this->host.'/admin/user.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$token], json_encode([
+            ['Cookie' => $token], json_encode([
                 'adminPassword' => $admin_data['password'],
                 'data' => $user_data,
             ])
@@ -183,7 +183,7 @@ class AdminUpdateUserTest extends TestClass {
 
         $request = Requests::patch(
             $this->host.'/admin/user.php?id='.$result['id'],
-            ['Authorization' => 'Bearer '.$request->body], 'asd{');
+            ['Cookie' => $request], 'asd{');
 
         self::assertEquals(
             401,

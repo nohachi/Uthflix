@@ -7,7 +7,6 @@ use Repository\ContributorRepository;
 use Repository\EntryRepository;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
 require_once __DIR__.'/../repository/ContributorRepository.php';
 

@@ -6,7 +6,6 @@ use DatabaseConnection;
 use Repository\FavouritesRepository;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../classes/JwtHandler.php';
 require_once __DIR__.'/../repository/FavouritesRepository.php';
 
 class FavouritesController {

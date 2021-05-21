@@ -2,23 +2,21 @@
 
 use Controllers\AdminController\AdminUserController;
 use Middlewares\AdminValidate;
-use Middlewares\RoleAuth;
 
 require_once __DIR__.'/../pre_process.php';
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../middlewares/RoleAuth.php';
 require_once __DIR__.'/../middlewares/validators/AdminValidate.php';
 require_once __DIR__.'/../controllers/AdminController/AdminUserController.php';
 
 [$conn, $headers, $body] = setup();
 
 /* Admin middleware. */
-$roleAuth = new RoleAuth($conn, $headers);
-
-if(!$roleAuth->isAuthRole(2)) {
+if(!isset($_SESSION['id']) || !authRole($conn, $_SESSION['id'], 2)) {
     http_response_code(404);
     return;
 }
+
+$id = $_SESSION['id'];
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'GET':
@@ -34,14 +32,14 @@ switch($_SERVER['REQUEST_METHOD']) {
         break;
     case 'PATCH':
         if(isset($_GET['id'])) {
-            update_user_handler($conn, $roleAuth->getTokenId(), $_GET['id'], $body);
-            break;
+            update_user_handler($conn, $id, $_GET['id'], $body);
         }
+        break;
     case 'DELETE':
         if(isset($_GET['id'])) {
-            delete_user_handler($conn, $roleAuth->getTokenId(), $_GET['id'], $body);
-            break;
+            delete_user_handler($conn, $id, $_GET['id'], $body);
         }
+        break;
     default:
         http_response_code(404);
 }

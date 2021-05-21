@@ -41,7 +41,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         self::assertEquals(
@@ -88,7 +88,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         self::assertEquals(
@@ -128,7 +128,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntry($this->conn, ['name' => $entry['name']]);
@@ -162,7 +162,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
         $result = EntryRepository::getEntry($this->conn, ['name' => $entry['name']]);
@@ -195,7 +195,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             json_encode($entry)
         );
 
@@ -216,7 +216,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             '{askdaskj'
         );
 
@@ -237,7 +237,7 @@ class CompanyNewEntryTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::post(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body],
+            ['Cookie' => $request],
             '{askdaskj'
         );
 

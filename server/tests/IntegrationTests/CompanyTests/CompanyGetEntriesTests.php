@@ -28,7 +28,7 @@ class CompanyGetEntriesTests extends TestClass {
         $request = new_session($company_data);
         $request = Requests::get(
             $this->host.'/company/entry.php',
-            ['Authorization' => 'Bearer '.$request->body]
+            ['Cookie' => $request]
         );
 
         self::assertEquals(
