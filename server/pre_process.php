@@ -6,6 +6,8 @@ require_once __DIR__.'/vendor/autoload.php';
 require_once __DIR__.'/classes/DatabaseConnection.php';
 
 function setup(): array {
+    session_start();
+
     /* Environment variables */
     $dotenv = Dotenv\Dotenv::createImmutable(__DIR__, '.env');
     $dotenv->load();

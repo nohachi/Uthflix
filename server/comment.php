@@ -29,11 +29,11 @@ switch($_SERVER['REQUEST_METHOD']) {
     case 'GET':
         if(isset($_GET['entry'])) {
             $episode = $_GET['episode'] ?? null;
-            get_handler($conn, $_GET['entry'], $episode);
-            return;
+            get_handler($conn, $_GET['entry'], $episode, $user_id);
+        } else {
+            get_own_handler($conn, $user_id);
         }
-        http_response_code(404);
-        break;
+        return;
     case 'PATCH':
         if(isset($_GET['comment'])) {
             patch_handler($conn, $_GET['comment'], $user_id, $body);
@@ -45,6 +45,11 @@ switch($_SERVER['REQUEST_METHOD']) {
             return;
         }
         http_response_code(400);
+        break;
+    case 'OPTIONS':
+        header('Access-Control-Allow-Methods: POST, GET, PATCH, DELETE, OPTIONS');
+        header('Access-Control-Allow-Headers: Content-Type, Authorization');
+        http_response_code(204);
         break;
     default:
         http_response_code(404);
@@ -63,8 +68,24 @@ function post_handler(DatabaseConnection $conn, int $user_id, array $body): void
     CommentController::addComment($conn, $body);
 }
 
-function get_handler(DatabaseConnection $conn, int $entry_id, ?int $episode): void {
-    CommentController::getComments($conn, $entry_id, $episode);
+function get_handler(
+    DatabaseConnection $conn,
+    int $entry_id,
+    ?int $episode,
+    ?int $user_id
+): void {
+
+    CommentController::getComments($conn, $entry_id, $episode, $user_id);
+}
+
+function get_own_handler(DatabaseConnection $conn, ?int $user_id): void {
+
+    if(!$user_id) {
+        http_response_code(401);
+        return;
+    }
+
+    CommentController::getOwnComments($conn, $user_id);
 }
 
 function patch_handler(
@@ -79,6 +100,11 @@ function patch_handler(
     CommentController::updateComment($conn, $comment_id, $user_id, $body);
 }
 
-function delete_handler(DatabaseConnection $conn, int $user_id, int $comment_id): void {
+function delete_handler(
+    DatabaseConnection $conn,
+    int $user_id,
+    int $comment_id
+): void {
+
     CommentController::deleteComment($conn, $comment_id, $user_id);
 }

@@ -4,13 +4,14 @@ namespace Controllers;
 
 use DatabaseConnection;
 use Repository\CommentRepository;
+use Repository\EntryRepository;
 use Repository\UserRepository;
 
 require_once __DIR__.'/../repository/CommentRepository.php';
 
 class CommentController {
     public static function getComments(
-        DatabaseConnection $conn, int $entry_id, ?int $episode
+        DatabaseConnection $conn, int $entry_id, ?int $episode, ?int $user_id
     ): void {
 
         if($episode === null) {
@@ -31,6 +32,26 @@ class CommentController {
             $user = UserRepository::getUserById($conn, $v['user_id'], ['id', 'username']);
             unset($result[$k]['user_id']);
             $result[$k]['user'] = $user;
+            $result[$k]['you'] = $result[$k]['user']['id'] == $user_id;
+        }
+
+        echo json_encode($result);
+    }
+
+    public static function getOwnComments(
+        DatabaseConnection $conn, int $user_id
+    ): void {
+
+        $result = CommentRepository::getComment(
+            $conn,
+            ['user_id' => $user_id],
+            ['id', 'entry_id', 'episode', 'rating', 'comment']
+        );
+
+        foreach($result as $k => $v) {
+            $entry = EntryRepository::getEntryById($conn, $v['entry_id'], ['id', 'name']);
+            unset($result[$k]['entry_id']);
+            $result[$k]['entry'] = $entry;
         }
 
         echo json_encode($result);
