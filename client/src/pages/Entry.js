@@ -212,23 +212,35 @@ function Home() {
 
             <h1>{entry.name}</h1>
             {/*<span>{entry.company.name}</span>*/}
-            <span>Release Year: {entry.release_year}</span>
+            <span>
+                <b>Release Year:</b> {entry.release_year}
+            </span>
             <br />
-            <span>Duration: {entry.duration} mins</span>
+            <span>
+                <b>Duration:</b> {entry.duration} mins
+            </span>
             <br />
             {entry.seasons && (
                 <>
-                    <span>Seasons: {entry.seasons}</span>
+                    <span>
+                        <b>Seasons:</b> {entry.seasons}
+                    </span>
                     <br />
                 </>
             )}
             {entry.episodes && (
                 <>
-                    <span>Episodes: {entry.episodes}</span>
+                    <span>
+                        <b>Episodes:</b> {entry.episodes}
+                    </span>
                     <br />
                 </>
             )}
-            <p>{entry.description}</p>
+            <p>
+                <b>Summary</b>
+                <br />
+                {entry.description}
+            </p>
             <span style={{ fontWeight: 'bold' }}>Genres: </span>
             {entry.categories &&
                 entry.categories.map((category, i) => (

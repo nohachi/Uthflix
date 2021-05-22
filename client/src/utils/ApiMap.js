@@ -16,6 +16,8 @@ const ApiMap = {
     postFavourite: '/favourites.php',
     getFavourites: '/favourites.php',
     deleteFavourite: '/favourites.php',
+    getAllCategories: '/search_data.php',
+    getAllContributors: '/search_data.php',
 };
 
 export default ApiMap;

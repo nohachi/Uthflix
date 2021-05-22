@@ -25,6 +25,13 @@ class CategoryRepository extends Repository {
         return self::getEntry($conn, ['id' => $id], $select);
     }
 
+    public static function getAllCategories(
+        DatabaseConnection $conn
+    ): array {
+
+        return $conn->selectQuery('SELECT * FROM categories');
+    }
+
     public static function getCategories(
         DatabaseConnection $conn, array $selectors, array $columns = ['*']
     ): ?array {

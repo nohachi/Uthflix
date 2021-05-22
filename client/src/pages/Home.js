@@ -3,6 +3,7 @@ import { AxiosInstance } from '../utils/AxiosInstance';
 import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';
 
 import ApiMap from '../utils/ApiMap';
+import Search from '../components/Search';
 
 function Home() {
     const [movies, setMovies] = useState([]);
@@ -67,6 +68,7 @@ function Home() {
 
     return (
         <div>
+            <Search />
             {Object.values(errorMessages).map((errorMessage, i) => (
                 <>
                     <span key={i} style={{ color: 'red' }}>

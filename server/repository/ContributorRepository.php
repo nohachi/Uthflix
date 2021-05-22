@@ -25,6 +25,13 @@ class ContributorRepository extends Repository {
         return self::getContributor($conn, ['id' => $id], $select);
     }
 
+    public static function getAllContributors(
+        DatabaseConnection $conn
+    ): array {
+
+        return $conn->selectQuery('SELECT * FROM contributors');
+    }
+
     public static function getContributors(
         DatabaseConnection $conn, array $selectors, array $columns = ['*']
     ): ?array {

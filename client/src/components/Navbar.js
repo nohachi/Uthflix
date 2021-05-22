@@ -7,9 +7,9 @@ import {
     useHistory,
 } from 'react-router-dom';
 
-import { useAuthKeyContext } from './contextes/useAuthKey';
-import ApiMap from './utils/ApiMap';
-import { AxiosInstance } from './utils/AxiosInstance';
+import { useAuthKeyContext } from '../contextes/useAuthKey';
+import ApiMap from '../utils/ApiMap';
+import { AxiosInstance } from '../utils/AxiosInstance';
 
 class Page {
     constructor(name, path) {
@@ -41,18 +41,24 @@ function Navbar() {
     }
 
     return (
-        <ul>
+        <ul style={{ display: 'flex', listStyleType: 'none' }}>
             {pages.map((page, i) => (
-                <li key={i}>
-                    <Link key={i} to={page.path}>
-                        {page.name}
-                    </Link>
-                </li>
+                <>
+                    <li key={i}>
+                        <Link key={i} to={page.path}>
+                            {page.name}
+                        </Link>
+                    </li>
+                    {(i + 1 < pages.length || (i < pages.length && authKey)) &&
+                        '|'}
+                </>
             ))}
             {authKey && (
-                <a href={'#'} onClick={deleteSession}>
-                    Logout
-                </a>
+                <li>
+                    <a href={'#'} onClick={deleteSession}>
+                        Logout
+                    </a>
+                </li>
             )}
         </ul>
     );

@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 
 import { AuthKeyContextProvider } from './contextes/useAuthKey';
 
-import Navbar from './Navbar';
+import Navbar from './components/Navbar';
 
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -12,6 +12,7 @@ import Entry from './pages/Entry';
 import Profile from './pages/Profile';
 import ApiMap from './utils/ApiMap';
 import { AxiosInstance } from './utils/AxiosInstance';
+import Search from './components/Search';
 
 function App() {
     const [authKey, setAuth] = useState(true);
