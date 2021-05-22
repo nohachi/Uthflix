@@ -73,19 +73,19 @@ insert into
 
 insert into
     contributors (name, type)
-    values ('Sam Esmail', 1),
-     ('John H. Wallace', 0),
-     ('Lindsay J. Zavala', 2),
-     ('Paul A. Auten', 3),
-     ('Nancy J. Vela', 4),
-     ('Kimberly J. Heeter', 1),
-     ('Myra L. Frye', 2),
-     ('Kathy J. Foreman', 1),
-     ('Robin J. Roach', 3),
-     ('Joan J. Bennett', 2),
-     ('Mable F. Snyder', 1),
-     ('Sonny S. Alexander', 0),
-     ('Linda K. Martinez', 1);
+    values ('Sam Esmail', 'Author'),
+     ('John H. Wallace', 'Main Role'),
+     ('Lindsay J. Zavala', 'Support Role'),
+     ('Paul A. Auten', 'Director'),
+     ('Nancy J. Vela', 'Camera'),
+     ('Kimberly J. Heeter', 'Cast'),
+     ('Myra L. Frye', 'Main Role'),
+     ('Kathy J. Foreman', 'Cast'),
+     ('Robin J. Roach', 'Cast'),
+     ('Joan J. Bennett', 'Cast'),
+     ('Mable F. Snyder', 'Cast'),
+     ('Sonny S. Alexander', 'Cast'),
+     ('Linda K. Martinez', 'Cast');
     
 insert into 
     comments (entry_id, user_id, episode, rating, comment)

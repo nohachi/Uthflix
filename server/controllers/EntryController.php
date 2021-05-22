@@ -3,6 +3,7 @@
 namespace Controllers;
 
 use DatabaseConnection;
+use Repository\ContributorRepository;
 use Repository\EntryRepository;
 use Repository\FavouritesRepository;
 use Repository\UserRepository;
@@ -19,7 +20,7 @@ class EntryController {
         ?int $user_id
     ): void {
 
-        $result = EntryRepository::getEntryById($conn, $entry_id);
+        $result = EntryRepository::getEntryFull($conn, ['id' => $entry_id]);
 
         if(!$result) {
             http_response_code(404);
@@ -42,7 +43,6 @@ class EntryController {
                 'user_id' => $user_id,
                 'entry_id' => $entry_id,
             ]);
-
         $result['favourite'] = $favourite;
 
         echo json_encode($result);

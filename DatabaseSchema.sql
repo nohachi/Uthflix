@@ -30,7 +30,7 @@ create table if not exists categories(
 create table if not exists contributors(
     id int auto_increment, 
     name varchar(255) not null, 
-    type int, 
+    type varchar(64), 
     primary key (id) 
 );
 

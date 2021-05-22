@@ -229,6 +229,25 @@ function Home() {
                 </>
             )}
             <p>{entry.description}</p>
+            <span style={{ fontWeight: 'bold' }}>Genres: </span>
+            {entry.categories &&
+                entry.categories.map((category, i) => (
+                    <>
+                        <a href={'#'}>{category.name}</a>
+                        {i + 1 < entry.categories.length && <>, </>}
+                    </>
+                ))}
+            <br />
+            <br />
+            <span style={{ fontWeight: 'bold' }}>Contributors</span>
+            {entry.contributors &&
+                entry.contributors.map(contributor => (
+                    <div>
+                        <span>{contributor.type}: </span>
+                        <a href={'#'}>{contributor.name}</a>
+                    </div>
+                ))}
+            <br />
             {entry.favourite ? (
                 <button onClick={() => removeFavourite()}>
                     Remove from favourites

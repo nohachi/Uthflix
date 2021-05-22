@@ -31,7 +31,7 @@ class EntryRepository extends Repository {
     }
 
     public static function getEntryFull(
-        DatabaseConnection $conn, int $selector
+        DatabaseConnection $conn, array $selector
     ): ?array {
 
         $entry = self::getEntry($conn, $selector);
