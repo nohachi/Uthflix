@@ -65,6 +65,7 @@ class CommentController {
         if(CommentRepository::getComment($conn, [
             'user_id' => $body['user_id'],
             'episode' => $body['episode'],
+            'entry_id' => $body['entry_id'],
         ])) {
             http_response_code(409);
             return;

@@ -13,6 +13,9 @@ const ApiMap = {
     deleteComment: '/comment.php',
     getSelf: '/user.php',
     getUser: '/user.php',
+    postFavourite: '/favourites.php',
+    getFavourites: '/favourites.php',
+    deleteFavourite: '/favourites.php',
 };
 
 export default ApiMap;

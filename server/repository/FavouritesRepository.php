@@ -6,11 +6,35 @@ namespace Repository;
 use DatabaseConnection;
 
 require_once __DIR__.'/Repository.php';
+require_once __DIR__.'/UserRepository.php';
 require_once __DIR__.'/../utils.php';
 
 class FavouritesRepository extends Repository {
     private const table = 'favourites';
     private const entr_table = 'entries';
+
+    public static function getFavourite(
+        DatabaseConnection $conn, array $selectors, array $return = ['*']
+    ): ?array {
+
+        return self::selectFirstQuery($conn, self::table, $selectors, $return);
+    }
+
+    public static function getFavouriteMoviesByUsername(
+        DatabaseConnection $conn, string $username
+    ): array {
+
+        $user_id = UserRepository::getUserByUsername($conn, $username, ['id']);
+        return self::getFavouriteMovies($conn, $user_id['id']);
+    }
+
+    public static function getFavouriteSeriesByUsername(
+        DatabaseConnection $conn, string $username
+    ): array {
+
+        $user_id = UserRepository::getUserByUsername($conn, $username, ['id']);
+        return self::getFavouriteSeries($conn, $user_id['id']);
+    }
 
     public static function getFavourites(
         DatabaseConnection $conn, int $user_id

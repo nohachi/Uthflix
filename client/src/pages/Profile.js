@@ -11,10 +11,12 @@ function Home() {
     const [user, setUser] = useState({
         username: '',
         name: '',
-        role: 0,
+        role: '',
     });
 
     const [comments, setComments] = useState([]);
+    const [favouriteMovies, setFavouriteMovies] = useState([]);
+    const [favouriteSeries, setFavouriteSeries] = useState([]);
 
     const { name } = useParams();
 
@@ -24,6 +26,8 @@ function Home() {
 
     const [errorMessages, setErrorMessages] = useState({
         user: '',
+        comments: '',
+        favourites: '',
     });
 
     function setErrorMessage(type, message) {
@@ -76,6 +80,75 @@ function Home() {
             role = '';
     }
 
+    function getFavourites(type) {
+        let route = ApiMap.getFavourites;
+
+        if (authKey && !name) {
+            AxiosInstance()
+                .get(route, { params: { type }, withCredentials: true })
+                .then(
+                    response => {
+                        setErrorMessage('favourites', '');
+                        if (type === 'series') {
+                            setFavouriteSeries(response.data);
+                        } else {
+                            setFavouriteMovies(response.data);
+                        }
+                    },
+                    () => {
+                        setErrorMessage(
+                            'favourites',
+                            'Could not fetch favourites.'
+                        );
+                        if (type === 'series') {
+                            setFavouriteSeries([]);
+                        } else {
+                            setFavouriteMovies([]);
+                        }
+                    }
+                );
+        } else {
+            AxiosInstance()
+                .get(route, { params: { username: name } })
+                .then(
+                    () => {
+                        setErrorMessage('favourites', '');
+                        getFavourites('series');
+                        getFavourites('movies');
+                    },
+                    () => {
+                        setErrorMessage(
+                            'favourites',
+                            'Could not remove from favourites.'
+                        );
+                        getFavourites('series');
+                        getFavourites('movies');
+                    }
+                );
+        }
+    }
+
+    function deleteFavourite(id) {
+        if (authKey && !name) {
+            let route = ApiMap.deleteFavourite;
+            AxiosInstance()
+                .delete(route, { params: { entry: id }, withCredentials: true })
+                .then(
+                    () => {
+                        setErrorMessage('favourites', '');
+                        getFavourites('series');
+                        getFavourites('movies');
+                    },
+                    () => {
+                        setErrorMessage(
+                            'favourites',
+                            'Could not delete from favourites.'
+                        );
+                    }
+                );
+        }
+    }
+
     function getComments() {
         if (authKey && !name) {
             let route = ApiMap.getSelfComments;
@@ -123,6 +196,8 @@ function Home() {
     }
 
     useEffect(() => getComments(), []);
+    useEffect(() => getFavourites('series'), []);
+    useEffect(() => getFavourites('movies'), []);
 
     function updateComment(prop, index, value) {
         let newComments = [...comments];
@@ -162,9 +237,55 @@ function Home() {
     return (
         <div>
             <div>
+                {Object.values(errorMessages).map(
+                    (errorMessage, i) =>
+                        errorMessage && (
+                            <>
+                                <span key={i} style={{ color: 'red' }}>
+                                    {errorMessage}
+                                </span>
+                                <br />
+                            </>
+                        )
+                )}
+            </div>
+            <div>
                 {user.username && <h1>Username: {user.username}</h1>}
                 {user.name && <h2>Name: {user.name}</h2>}
                 {user.role && <h2>Role: {role}</h2>}
+            </div>
+            <div>
+                <h1>Favourites</h1>
+                <div>
+                    <h3>Series</h3>
+                    {favouriteSeries.map((favourite, i) => (
+                        <div>
+                            <a href={`entry/${favourite.id}`}>
+                                {favourite.name}
+                            </a>
+                            <button
+                                onClick={() => deleteFavourite(favourite.id)}
+                            >
+                                Remove
+                            </button>
+                        </div>
+                    ))}
+                </div>
+                <div>
+                    <h3>Movies</h3>
+                    {favouriteMovies.map((favourite, i) => (
+                        <div>
+                            <a href={`entry/${favourite.id}`}>
+                                {favourite.name}
+                            </a>
+                            <button
+                                onClick={() => deleteFavourite(favourite.id)}
+                            >
+                                Remove
+                            </button>
+                        </div>
+                    ))}
+                </div>
             </div>
             <div>
                 <h1>Comments</h1>

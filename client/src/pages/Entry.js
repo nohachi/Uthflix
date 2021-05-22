@@ -32,7 +32,7 @@ function Home() {
         });
     }
 
-    useEffect(() => {
+    function getEntry() {
         let route = ApiMap.getEntryById;
 
         AxiosInstance()
@@ -40,6 +40,7 @@ function Home() {
                 params: {
                     id,
                 },
+                withCredentials: true,
             })
             .then(response => {
                 setErrorMessage('entry', '');
@@ -52,12 +53,11 @@ function Home() {
                 const episode = response.data.episodes ? 1 : null;
                 fetchComments(episode);
             });
-    }, []);
+    }
 
     function fetchComments(episode) {
         const route = ApiMap.getCommentsById;
         let params;
-
         setEpisode(episode);
 
         if (episode) {
@@ -68,7 +68,6 @@ function Home() {
         } else {
             params = { entry: id };
         }
-
         AxiosInstance()
             .get(route, { params, withCredentials: true })
             .then(
@@ -85,14 +84,12 @@ function Home() {
                     setErrorMessage('comments', 'Could not fetch comments.')
             );
     }
-
     function postComment() {
         const route = ApiMap.postComment;
         const data = {
             ...comment,
             ...{ episode, entry_id: id },
         };
-
         AxiosInstanceAuth()
             .post(route, data, { withCredentials: true })
             .then(
@@ -110,11 +107,9 @@ function Home() {
                 }
             );
     }
-
     function patchComment(index) {
         const route = ApiMap.patchComment;
         const data = { ...comments[index] };
-
         AxiosInstanceAuth()
             .patch(route, data, {
                 params: { comment: data.id },
@@ -126,15 +121,11 @@ function Home() {
                     fetchComments(episode);
                     setErrorMessage('comment', '');
                 },
-                () => {
-                    setErrorMessage('comment', 'Could not post comment.');
-                }
+                () => setErrorMessage('comment', 'Could not update comment.')
             );
     }
-
     function deleteComment(index) {
         const route = ApiMap.deleteComment;
-
         AxiosInstanceAuth()
             .delete(route, {
                 params: { comment: comments[index].id },
@@ -146,17 +137,54 @@ function Home() {
                     fetchComments(episode);
                     setErrorMessage('comment', '');
                 },
-                () => {
-                    setErrorMessage('comment', 'Could not post comment.');
-                }
+                () => setErrorMessage('comment', 'Could not delete comment.')
             );
     }
+    function addFavourite() {
+        const route = ApiMap.postFavourite;
 
+        AxiosInstanceAuth()
+            .post(
+                route,
+                {},
+                {
+                    params: { entry: entry.id },
+                    withCredentials: true,
+                }
+            )
+            .then(
+                () => {
+                    setErrorMessage('favourite', '');
+                    getEntry();
+                },
+                () =>
+                    setErrorMessage('favourite', 'Could not add to favourites.')
+            );
+    }
+    function removeFavourite() {
+        const route = ApiMap.deleteFavourite;
+        AxiosInstanceAuth()
+            .delete(route, {
+                params: { entry: entry.id },
+                withCredentials: true,
+            })
+            .then(
+                () => {
+                    setErrorMessage('favourite', '');
+                    getEntry();
+                },
+                () =>
+                    setErrorMessage(
+                        'favourite',
+                        'Could not remove from favourites.'
+                    )
+            );
+    }
     const episodeOptions = [];
+
     for (let i = 0; i < entry.episodes; i++) {
         episodeOptions.push(i + 1);
     }
-
     function updateComment(prop, index, value) {
         let newComments = [...comments];
         newComments[index] = {
@@ -166,16 +194,21 @@ function Home() {
         setComments(newComments);
     }
 
+    useEffect(() => getEntry(), []);
+
     return (
         <div>
-            {Object.values(errorMessages).map((errorMessage, i) => (
-                <>
-                    <span key={i} style={{ color: 'red' }}>
-                        {errorMessage}
-                    </span>
-                    <br />
-                </>
-            ))}
+            {Object.values(errorMessages).map(
+                (errorMessage, i) =>
+                    errorMessage && (
+                        <>
+                            <span key={i} style={{ color: 'red' }}>
+                                {errorMessage}
+                            </span>
+                            <br />
+                        </>
+                    )
+            )}
 
             <h1>{entry.name}</h1>
             {/*<span>{entry.company.name}</span>*/}
@@ -196,6 +229,15 @@ function Home() {
                 </>
             )}
             <p>{entry.description}</p>
+            {entry.favourite ? (
+                <button onClick={() => removeFavourite()}>
+                    Remove from favourites
+                </button>
+            ) : (
+                <button onClick={() => addFavourite()}>
+                    Add to favourites
+                </button>
+            )}
             <div>
                 <h3>Comments</h3>
                 {entry.episodes && (
@@ -247,6 +289,7 @@ function Home() {
                     <br />
                     <div>
                         <label htmlFor={'rating'}>Rating</label>
+                        <br />
                         <input
                             id={'rating'}
                             type={'number'}
@@ -265,6 +308,7 @@ function Home() {
 
                     <div>
                         <label htmlFor={'comment'}>Comment</label>
+                        <br />
                         <textarea
                             id={'comment'}
                             value={comment.comment}
@@ -274,6 +318,8 @@ function Home() {
                                     ...{ comment: value },
                                 });
                             }}
+                            rows={5}
+                            cols={100}
                         />
                     </div>
                     <button onClick={postComment}>Post</button>

@@ -8,10 +8,12 @@ require_once __DIR__.'/controllers/EntryController.php';
 
 [$conn, $headers, $body] = setup();
 
+$user_id = $_SESSION['id'] ?? null;
+
 switch($_SERVER['REQUEST_METHOD']) {
     case 'GET':
         if(isset($_GET['id'])) {
-            get_entry_handler($conn, $_GET['id']);
+            get_entry_handler($conn, $_GET['id'], $user_id);
         } else if(isset($_GET['type'])) {
             get_type_handler($conn, $_GET['type']);
         }
@@ -21,8 +23,8 @@ switch($_SERVER['REQUEST_METHOD']) {
 }
 
 /* Handlers */
-function get_entry_handler(DatabaseConnection $conn, int $id): void {
-    EntryController::getEntry($conn, $id);
+function get_entry_handler(DatabaseConnection $conn, int $id, ?int $user_id): void {
+    EntryController::getEntry($conn, $id, $user_id);
 }
 
 function get_type_handler(DatabaseConnection $conn, int $type): void {

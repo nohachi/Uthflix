@@ -4,14 +4,20 @@ namespace Controllers;
 
 use DatabaseConnection;
 use Repository\EntryRepository;
+use Repository\FavouritesRepository;
 use Repository\UserRepository;
 
 require_once __DIR__.'/SessionController.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
 require_once __DIR__.'/../repository/UserRepository.php';
+require_once __DIR__.'/../repository/FavouritesRepository.php';
 
 class EntryController {
-    public static function getEntry(DatabaseConnection $conn, int $entry_id): void {
+    public static function getEntry(
+        DatabaseConnection $conn,
+        int $entry_id,
+        ?int $user_id
+    ): void {
 
         $result = EntryRepository::getEntryById($conn, $entry_id);
 
@@ -19,6 +25,7 @@ class EntryController {
             http_response_code(404);
             return;
         }
+
 
         $company = UserRepository::getUserById($conn, $result['company_id'], ['username', 'name']);
 
@@ -29,6 +36,14 @@ class EntryController {
 
         unset($result['company_id']);
         $result['company'] = $company;
+
+
+        $favourite = $user_id && FavouritesRepository::getFavourite($conn, [
+                'user_id' => $user_id,
+                'entry_id' => $entry_id,
+            ]);
+
+        $result['favourite'] = $favourite;
 
         echo json_encode($result);
     }
