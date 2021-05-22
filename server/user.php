@@ -16,7 +16,7 @@ switch($_SERVER['REQUEST_METHOD']) {
         break;
     case 'GET':
         if(isset($_GET['username'])) {
-            get_handler($conn);
+            get_handler($conn, $_GET['username']);
         } else {
             get_self_handler($conn, $headers);
         }
@@ -46,8 +46,7 @@ function post_handler(DatabaseConnection $conn, ?array $body): void {
     UserController::newUser($conn, $body);
 }
 
-function get_handler($conn) {
-    $username = $_GET['username'];
+function get_handler(DatabaseConnection $conn, string $username) {
     UserController::getUser($conn, $username);
 }
 

@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import AxiosInstanceAuth, { AxiosInstance } from '../Utils/AxiosInstance';
+import AxiosInstanceAuth, { AxiosInstance } from '../utils/AxiosInstance';
 
-import ApiMap from '../Utils/ApiMap';
+import ApiMap from '../utils/ApiMap';
 
 function Home() {
+    const { id } = useParams();
     const [entry, setEntry] = useState({});
+
     const [comments, setComments] = useState([]);
 
     const [episode, setEpisode] = useState();
@@ -20,8 +22,6 @@ function Home() {
         comments: '',
         comment: '',
     });
-
-    const { id } = useParams();
 
     function setErrorMessage(type, message) {
         setErrorMessages({
@@ -70,11 +70,16 @@ function Home() {
         }
 
         AxiosInstance()
-            .get(route, { params })
+            .get(route, { params, withCredentials: true })
             .then(
                 response => {
                     setErrorMessage('comments', '');
-                    setComments(response.data);
+
+                    let commentList = response.data;
+
+                    commentList.forEach(c => (c.edit = false));
+
+                    setComments(commentList);
                 },
                 () => () =>
                     setErrorMessage('comments', 'Could not fetch comments.')
@@ -89,20 +94,76 @@ function Home() {
         };
 
         AxiosInstanceAuth()
-            .post(route, data)
+            .post(route, data, { withCredentials: true })
             .then(
-                response => {
-                    setComment({ rating: null, comment: '' });
+                () => {
+                    setComment({ rating: '', comment: '' });
                     fetchComments(episode);
                     setErrorMessage('comment', '');
                 },
-                () => setErrorMessage('comment', 'Could not post comment.')
+                error => {
+                    if (error.response.status === 409) {
+                        setErrorMessage('comment', 'Episode already rated.');
+                    } else {
+                        setErrorMessage('comment', 'Could not post comment.');
+                    }
+                }
+            );
+    }
+
+    function patchComment(index) {
+        const route = ApiMap.patchComment;
+        const data = { ...comments[index] };
+
+        AxiosInstanceAuth()
+            .patch(route, data, {
+                params: { comment: data.id },
+                withCredentials: true,
+            })
+            .then(
+                () => {
+                    setComment({ rating: '', comment: '' });
+                    fetchComments(episode);
+                    setErrorMessage('comment', '');
+                },
+                () => {
+                    setErrorMessage('comment', 'Could not post comment.');
+                }
+            );
+    }
+
+    function deleteComment(index) {
+        const route = ApiMap.deleteComment;
+
+        AxiosInstanceAuth()
+            .delete(route, {
+                params: { comment: comments[index].id },
+                withCredentials: true,
+            })
+            .then(
+                () => {
+                    setComment({ rating: '', comment: '' });
+                    fetchComments(episode);
+                    setErrorMessage('comment', '');
+                },
+                () => {
+                    setErrorMessage('comment', 'Could not post comment.');
+                }
             );
     }
 
     const episodeOptions = [];
     for (let i = 0; i < entry.episodes; i++) {
         episodeOptions.push(i + 1);
+    }
+
+    function updateComment(prop, index, value) {
+        let newComments = [...comments];
+        newComments[index] = {
+            ...newComments[index],
+            [prop]: value,
+        };
+        setComments(newComments);
     }
 
     return (
@@ -218,7 +279,7 @@ function Home() {
                     <button onClick={postComment}>Post</button>
                 </div>
                 <div>
-                    {comments.map(comment => (
+                    {comments.map((comment, i) => (
                         <div>
                             <span
                                 style={{ fontWeight: 'bold' }}
@@ -227,8 +288,76 @@ function Home() {
                                 {comment.user.username}
                             </span>
                             <br />
-                            <span>Rating: {comment.rating}</span>
-                            <p>{comment.comment}</p>
+                            {!comment.edit ? (
+                                <span>Rating: {comment.rating}</span>
+                            ) : (
+                                <input
+                                    id={'rating'}
+                                    type={'number'}
+                                    step={'0.1'}
+                                    min={0}
+                                    max={10}
+                                    value={comment.rating}
+                                    onChange={({ target: { value } }) =>
+                                        updateComment('rating', i, value)
+                                    }
+                                />
+                            )}
+                            <br />
+                            {!comment.edit ? (
+                                <div>
+                                    {comment.comment.split('\n').map(c => (
+                                        <p>{c}</p>
+                                    ))}
+                                </div>
+                            ) : (
+                                <textarea
+                                    onChange={({ target: { value } }) =>
+                                        updateComment('comment', i, value)
+                                    }
+                                    rows={10}
+                                    cols={100}
+                                >
+                                    {comment.comment}
+                                </textarea>
+                            )}
+                            <br />
+                            {comment.you && (
+                                <div>
+                                    {!comment.edit ? (
+                                        <button
+                                            onClick={() =>
+                                                updateComment('edit', i, true)
+                                            }
+                                        >
+                                            Edit
+                                        </button>
+                                    ) : (
+                                        <>
+                                            <button
+                                                onClick={() => patchComment(i)}
+                                            >
+                                                Submit
+                                            </button>
+                                            <button
+                                                onClick={() => {
+                                                    updateComment(
+                                                        'edit',
+                                                        i,
+                                                        false
+                                                    );
+                                                    fetchComments(episode);
+                                                }}
+                                            >
+                                                Cancel
+                                            </button>
+                                        </>
+                                    )}
+                                    <button onClick={() => deleteComment(i)}>
+                                        Delete
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>

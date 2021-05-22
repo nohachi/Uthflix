@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { AxiosInstance } from '../Utils/AxiosInstance';
+import { AxiosInstance } from '../utils/AxiosInstance';
 import { BrowserRouter as Router, Switch, Route, Link } from 'react-router-dom';
 
-import ApiMap from '../Utils/ApiMap';
+import ApiMap from '../utils/ApiMap';
 
 function Home() {
     const [movies, setMovies] = useState([]);

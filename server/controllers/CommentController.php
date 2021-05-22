@@ -39,7 +39,7 @@ class CommentController {
     }
 
     public static function getOwnComments(
-        DatabaseConnection $conn, int $user_id
+        DatabaseConnection $conn, int $user_id, bool $you
     ): void {
 
         $result = CommentRepository::getComment(
@@ -52,6 +52,7 @@ class CommentController {
             $entry = EntryRepository::getEntryById($conn, $v['entry_id'], ['id', 'name']);
             unset($result[$k]['entry_id']);
             $result[$k]['entry'] = $entry;
+            $result[$k]['you'] = $you;
         }
 
         echo json_encode($result);
@@ -60,6 +61,14 @@ class CommentController {
     public static function addComment(
         DatabaseConnection $conn, array $body
     ): void {
+
+        if(CommentRepository::getComment($conn, [
+            'user_id' => $body['user_id'],
+            'episode' => $body['episode'],
+        ])) {
+            http_response_code(409);
+            return;
+        }
 
         if(!CommentRepository::addComment($conn, $body)) {
             http_response_code(404);
@@ -73,6 +82,13 @@ class CommentController {
         DatabaseConnection $conn, int $comment_id, int $user_id, array $body
     ): void {
 
+        $new_body = [
+            'episode' => $body['episode'],
+            'rating' => $body['rating'],
+            'comment' => $body['comment'],
+        ];
+
+
         $result = CommentRepository::getCommentById($conn, $comment_id, ['user_id']);
 
         if(!$result) {
@@ -85,7 +101,7 @@ class CommentController {
             return;
         }
 
-        if(!CommentRepository::updateCommentById($conn, $comment_id, $body)) {
+        if(!CommentRepository::updateCommentById($conn, $comment_id, $new_body)) {
             http_response_code(404);
             return;
         }

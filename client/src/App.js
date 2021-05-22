@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
-import { useCookies } from 'react-cookie';
 
 import { AuthKeyContextProvider } from './contextes/useAuthKey';
 
@@ -10,31 +9,34 @@ import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Entry from './pages/Entry';
+import Profile from './pages/Profile';
+import ApiMap from './utils/ApiMap';
+import { AxiosInstance } from './utils/AxiosInstance';
 
 function App() {
-    const [cookie, setCookie, removeCookie] = useCookies(['authKey']);
-    const [authKey, setAuth] = useState(
-        Object.keys(cookie).length > 0 ? cookie : null
-    );
+    const [authKey, setAuth] = useState(true);
 
-    function setAuthKey(authKey) {
-        setAuth(authKey);
-        if (authKey) {
-            setCookie('authKey', authKey, { path: '/' });
-        } else {
-            removeCookie('authKey');
-        }
-    }
+    useEffect(() => {
+        let route = ApiMap.getSession;
+
+        AxiosInstance()
+            .get(route, { withCredentials: true })
+            .then(
+                () => setAuth(true),
+                () => setAuth(false)
+            );
+    });
 
     return (
-        <AuthKeyContextProvider value={{ authKey, setAuthKey }}>
+        <AuthKeyContextProvider value={{ authKey, setAuth }}>
             <Router>
                 <Navbar />
                 <Switch>
                     <Route exact path="/" component={Home} />
                     <Route exact path="/login" component={Login} />
                     <Route exact path="/register" component={Register} />
-                    <Route exact path="/entry/:id" component={Entry} />
+                    <Route exact path="/entry/:id/:ep?" component={Entry} />
+                    <Route exact path="/profile/:name?" component={Profile} />
                 </Switch>
             </Router>
         </AuthKeyContextProvider>

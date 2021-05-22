@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { useAuthKeyContext } from '../contextes/useAuthKey';
 import { useHistory } from 'react-router-dom';
 
-import { AxiosInstance } from '../Utils/AxiosInstance';
-import ApiMap from '../Utils/ApiMap';
+import { AxiosInstance } from '../utils/AxiosInstance';
+import ApiMap from '../utils/ApiMap';
 
 function Login() {
-    const { authKey, setAuthKey } = useAuthKeyContext();
+    const { authKey, setAuth } = useAuthKeyContext();
 
     if (authKey) {
         useHistory().push('/');
@@ -37,10 +37,10 @@ function Login() {
         const url = ApiMap['postSession'];
 
         AxiosInstance()
-            .post(url, data)
+            .post(url, data, { withCredentials: true })
             .then(
                 response => {
-                    setAuthKey(response.data);
+                    setAuth(true);
                     setErrorMessage('');
                 },
                 error => {
