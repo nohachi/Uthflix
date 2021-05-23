@@ -245,7 +245,9 @@ function Home() {
             {entry.categories &&
                 entry.categories.map((category, i) => (
                     <>
-                        <a href={'#'}>{category.name}</a>
+                        <a href={`/search?g[]=${category.id}`}>
+                            {category.name}
+                        </a>
                         {i + 1 < entry.categories.length && <>, </>}
                     </>
                 ))}
@@ -256,7 +258,9 @@ function Home() {
                 entry.contributors.map(contributor => (
                     <div>
                         <span>{contributor.type}: </span>
-                        <a href={'#'}>{contributor.name}</a>
+                        <a href={`/search?c[]=${contributor.id}`}>
+                            {contributor.name}
+                        </a>
                     </div>
                 ))}
             <br />

@@ -30,7 +30,6 @@ create table if not exists categories(
 create table if not exists contributors(
     id int auto_increment, 
     name varchar(255) not null, 
-    type varchar(64), 
     primary key (id) 
 );
 
@@ -51,6 +50,7 @@ create table if not exists entries_contributors(
     id int auto_increment,
     entry_id int not null,
     contributor_id int not null,
+    type varchar(64),
     primary key (id),
     foreign key (entry_id) references entries(id) on delete cascade on update cascade,
     foreign key (contributor_id) references contributors(id) on delete cascade on update cascade

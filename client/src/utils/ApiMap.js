@@ -18,6 +18,7 @@ const ApiMap = {
     deleteFavourite: '/favourites.php',
     getAllCategories: '/search_data.php',
     getAllContributors: '/search_data.php',
+    getSearch: '/search.php',
 };
 
 export default ApiMap;

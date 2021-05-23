@@ -72,20 +72,20 @@ insert into
      ('Supernatural');
 
 insert into
-    contributors (name, type)
-    values ('Sam Esmail', 'Author'),
-     ('John H. Wallace', 'Main Role'),
-     ('Lindsay J. Zavala', 'Support Role'),
-     ('Paul A. Auten', 'Director'),
-     ('Nancy J. Vela', 'Camera'),
-     ('Kimberly J. Heeter', 'Cast'),
-     ('Myra L. Frye', 'Main Role'),
-     ('Kathy J. Foreman', 'Cast'),
-     ('Robin J. Roach', 'Cast'),
-     ('Joan J. Bennett', 'Cast'),
-     ('Mable F. Snyder', 'Cast'),
-     ('Sonny S. Alexander', 'Cast'),
-     ('Linda K. Martinez', 'Cast');
+    contributors (name)
+    values ('Sam Esmail'),
+     ('John H. Wallace'),
+     ('Lindsay J. Zavala'),
+     ('Paul A. Auten'),
+     ('Nancy J. Vela'),
+     ('Kimberly J. Heeter'),
+     ('Myra L. Frye'),
+     ('Kathy J. Foreman'),
+     ('Robin J. Roach'),
+     ('Joan J. Bennett'),
+     ('Mable F. Snyder'),
+     ('Sonny S. Alexander'),
+     ('Linda K. Martinez');
     
 insert into 
     comments (entry_id, user_id, episode, rating, comment)
@@ -138,19 +138,19 @@ Second arc ends today and third arc starts next week.'
     );
 
 insert into
-    entries_contributors (entry_id, contributor_id)
-    values (1, 1),
-     (2, 2),
-     (3, 3),
-     (8, 3),
-     (8, 3),
-     (7, 5),
-     (5, 4),
-     (4, 6),
-     (8, 5),
-     (1, 13),
-     (3, 8),
-     (3, 11);
+    entries_contributors (entry_id, contributor_id, type)
+    values (1, 1, 'Author'),
+     (2, 2, 'Main Role'),
+     (3, 3, 'Support Role'),
+     (8, 3, 'Director'),
+     (8, 3, 'Camera'),
+     (7, 5, 'Cast'),
+     (5, 4, 'Main Role'),
+     (4, 6, 'Cast'),
+     (8, 5, 'Cast'),
+     (1, 13, 'Cast'),
+     (3, 8, 'Cast'),
+     (3, 11, 'Cast');
     
 insert into
     entries_categories (entry_id, category_id)

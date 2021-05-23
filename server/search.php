@@ -13,8 +13,8 @@ switch($_SERVER['REQUEST_METHOD']) {
         $string_query = $_GET['q'] ?? null;
         $startDate = $_GET['start'] ?? null;
         $endDate = $_GET['end'] ?? null;
-        $contributors = $_GET['con'] ?? [];
-        $categories = $_GET['cat'] ?? [];
+        $contributors = $_GET['c'] ?? [];
+        $categories = $_GET['g'] ?? [];
         $page = $_GET['page'] ?? 0;
 
         get_handler(
@@ -22,8 +22,8 @@ switch($_SERVER['REQUEST_METHOD']) {
             $string_query,
             $startDate,
             $endDate,
-            $categories,
             $contributors,
+            $categories,
             $page
         );
 

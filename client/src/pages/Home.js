@@ -68,7 +68,13 @@ function Home() {
 
     return (
         <div>
-            <Search />
+            <Search
+                searchStringParam={''}
+                startDateParam={''}
+                endDateParam={''}
+                contributorsParam={[]}
+                categoriesParam={[]}
+            />
             {Object.values(errorMessages).map((errorMessage, i) => (
                 <>
                     <span key={i} style={{ color: 'red' }}>

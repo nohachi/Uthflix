@@ -119,14 +119,26 @@ class EntryRepository extends Repository {
             $conn,
             self::contr_reltable,
             ['entry_id' => $entry_id],
-            ['contributor_id']
+            ['contributor_id', 'type']
         );
-        return CategoryRepository::selectQueryByMultipleIds(
+
+        $contributor_ids = [];
+        foreach($contributors as $contributor) {
+            array_push($contributor_ids, ['contributor_id' => $contributor['contributor_id']]);
+        }
+
+        $result = CategoryRepository::selectQueryByMultipleIds(
             $conn,
             'contributors',
-            $contributors,
+            $contributor_ids,
             ['*']
         );
+
+        foreach($result as $k => $v) {
+            $result[$k]['type'] = $contributors[$k]['type'];
+        }
+
+        return $result;
     }
 
     public static function updateEntry(

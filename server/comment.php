@@ -22,7 +22,7 @@ if(
     return;
 }
 
-$user_id = $_SESSION['id'];
+$user_id = $_SESSION['id'] ?? null;
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'POST':
