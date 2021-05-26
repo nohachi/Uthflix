@@ -40,6 +40,25 @@ class NotificationsController {
         echo json_encode($result);
     }
 
+    public static function getById(
+        DatabaseConnection $conn, int $id
+    ): void {
+
+        $result = NotificationsRepository::getNotifications(
+            $conn,
+            ['entry_id' => $id],
+            ['id', 'entry_id', 'watch_date']
+        );
+
+        foreach($result as $k => $v) {
+            $entry = EntryRepository::getEntryById($conn, $v['entry_id'], ['id', 'name']);
+            unset($result[$k]['entry_id']);
+            $result[$k]['entry'] = $entry;
+        }
+
+        echo json_encode($result);
+    }
+
     public static function getUpcomingNotifications(
         DatabaseConnection $conn, int $user_id
     ) {
@@ -48,7 +67,7 @@ class NotificationsController {
         $result = $conn->selectQuery('
             SELECT id, entry_id, watch_date 
             FROM notifications 
-            WHERE user_id = :user_id AND (watch_date - :current_time) <= :max_time;
+            WHERE user_id = :user_id AND (:current_time - watch_date) <= :max_time;
         ', [
             'user_id' => $user_id,
             'current_time' => time(),

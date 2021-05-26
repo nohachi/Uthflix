@@ -3,19 +3,23 @@ import { useParams } from 'react-router-dom';
 import AxiosInstanceAuth, { AxiosInstance } from '../utils/AxiosInstance';
 
 import ApiMap from '../utils/ApiMap';
+import { useAuthKeyContext } from '../contextes/useAuthKey';
 
 function Home() {
+    const authKey = useAuthKeyContext().authKey;
+    console.log(authKey);
     const { id } = useParams();
+
+    const [notifications, setNotifications] = useState([]);
     const [entry, setEntry] = useState({});
-
     const [comments, setComments] = useState([]);
-
     const [episode, setEpisode] = useState();
-
     const [comment, setComment] = useState({
         rating: null,
         comment: '',
     });
+
+    const [dateInput, setDateInput] = useState({ date: '', time: '' });
 
     const [errorMessages, setErrorMessages] = useState({
         entry: '',
@@ -84,6 +88,7 @@ function Home() {
                     setErrorMessage('comments', 'Could not fetch comments.')
             );
     }
+
     function postComment() {
         const route = ApiMap.postComment;
         const data = {
@@ -107,6 +112,7 @@ function Home() {
                 }
             );
     }
+
     function patchComment(index) {
         const route = ApiMap.patchComment;
         const data = { ...comments[index] };
@@ -124,6 +130,7 @@ function Home() {
                 () => setErrorMessage('comment', 'Could not update comment.')
             );
     }
+
     function deleteComment(index) {
         const route = ApiMap.deleteComment;
         AxiosInstanceAuth()
@@ -140,6 +147,7 @@ function Home() {
                 () => setErrorMessage('comment', 'Could not delete comment.')
             );
     }
+
     function addFavourite() {
         const route = ApiMap.postFavourite;
 
@@ -161,6 +169,7 @@ function Home() {
                     setErrorMessage('favourite', 'Could not add to favourites.')
             );
     }
+
     function removeFavourite() {
         const route = ApiMap.deleteFavourite;
         AxiosInstanceAuth()
@@ -180,11 +189,7 @@ function Home() {
                     )
             );
     }
-    const episodeOptions = [];
 
-    for (let i = 0; i < entry.episodes; i++) {
-        episodeOptions.push(i + 1);
-    }
     function updateComment(prop, index, value) {
         let newComments = [...comments];
         newComments[index] = {
@@ -194,7 +199,81 @@ function Home() {
         setComments(newComments);
     }
 
+    function getNotifications() {
+        const route = `${ApiMap.getNotifications}?id=${id}`;
+        AxiosInstance()
+            .get(route, { withCredentials: true })
+            .then(
+                response => setNotifications(response.data),
+                () => setNotifications([])
+            );
+        setTimeout(getNotifications, 10000);
+    }
+
+    function deleteNotification(id) {
+        const route = `${ApiMap.deleteNotification}?id=${id}`;
+        AxiosInstance()
+            .delete(route, { withCredentials: true })
+            .then(
+                () => getNotifications(),
+                () => getNotifications()
+            );
+    }
+
+    function addToWatch() {
+        /* TODO: Correct date format. */
+        const dateString = `${dateInput.date}T${dateInput.time}:00.000000`;
+        const epoch = dateToEpoch(dateString);
+        console.log(dateString);
+        console.log(dateInput);
+        const route = ApiMap.postNotification;
+        AxiosInstance()
+            .post(
+                route,
+                { entry_id: id, watch_date: epoch },
+                { withCredentials: true }
+            )
+            .then(
+                () => {
+                    getNotifications();
+                    setDateInput({ date: '', time: '' });
+                },
+                () => getNotifications()
+            );
+    }
+
+    function formatDate(date) {
+        /* TODO: return 2016-02-21 02:14:00 GMT+0300 format. */
+        return (
+            date.getMonth() +
+            1 +
+            '/' +
+            date.getDate() +
+            '/' +
+            date.getFullYear()
+        );
+    }
+
+    /* https://stackoverflow.com/a/34149721 */
+    function dateToEpoch(date) {
+        return Math.round(new Date(date).getTime() / 1000.0);
+    }
+
+    /* https://stackoverflow.com/a/34149721 */
+    function epochToDate(epoch) {
+        if (epoch < 10000000000) epoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
+        var epoch = epoch + new Date().getTimezoneOffset() * -1; //for timeZone
+        return new Date(epoch);
+    }
+
     useEffect(() => getEntry(), []);
+    useEffect(getNotifications, []);
+
+    const episodeOptions = [];
+
+    for (let i = 0; i < entry.episodes; i++) {
+        episodeOptions.push(i + 1);
+    }
 
     return (
         <div>
@@ -264,14 +343,63 @@ function Home() {
                     </div>
                 ))}
             <br />
-            {entry.favourite ? (
-                <button onClick={() => removeFavourite()}>
-                    Remove from favourites
-                </button>
-            ) : (
-                <button onClick={() => addFavourite()}>
-                    Add to favourites
-                </button>
+            {authKey && (
+                <>
+                    {entry.favourite ? (
+                        <button onClick={() => removeFavourite()}>
+                            Remove from favourites
+                        </button>
+                    ) : (
+                        <button onClick={() => addFavourite()}>
+                            Add to favourites
+                        </button>
+                    )}
+                    <div>
+                        <b>Your Notifications</b>
+                        <br />
+                        <div>
+                            <input
+                                onChange={({ target: { value } }) =>
+                                    setDateInput({
+                                        ...dateInput,
+                                        ...{ date: value },
+                                    })
+                                }
+                                type={'date'}
+                                value={dateInput.date}
+                            />
+                            <input
+                                onChange={({ target: { value } }) =>
+                                    setDateInput({
+                                        ...dateInput,
+                                        ...{ time: value },
+                                    })
+                                }
+                                type={'time'}
+                                value={dateInput.time}
+                            />
+
+                            <button onClick={addToWatch}>
+                                Add To Watch Notification
+                            </button>
+                        </div>
+                        {notifications.map((notification, i) => (
+                            <div key={notification.id}>
+                                <span>{i + 1}. </span>
+                                <span>
+                                    {epochToDate(notification.watch_date)}
+                                </span>
+                                <button
+                                    onClick={() =>
+                                        deleteNotification(notification.id)
+                                    }
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                </>
             )}
             <div>
                 <h3>Comments</h3>

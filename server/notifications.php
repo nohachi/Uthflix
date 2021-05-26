@@ -9,7 +9,7 @@ require_once __DIR__.'/controllers/NotificationsController.php';
 [$conn, $headers, $body] = setup();
 
 /* User middleware. */
-if(!isset($_SESSION['id'])) {
+if(!isset($_SESSION['id']) && $_SERVER['REQUEST_METHOD'] != 'OPTIONS') {
     http_response_code(401);
     return;
 }
@@ -21,7 +21,11 @@ switch($_SERVER['REQUEST_METHOD']) {
         post_handler($conn, $user_id, $body);
         break;
     case 'GET':
-        get_handler($conn, $user_id);
+        if(isset($_GET['id'])) {
+            get_by_entry_id_handler($conn, $_GET['id']);
+        } else {
+            get_handler($conn, $user_id);
+        }
         break;
     case 'PATCH':
         if(isset($_GET['id'])) {
@@ -36,6 +40,9 @@ switch($_SERVER['REQUEST_METHOD']) {
             return;
         }
         http_response_code(400);
+        break;
+    case 'OPTIONS':
+        options_handler();
         break;
     default:
         http_response_code(404);
@@ -56,6 +63,13 @@ function get_handler(
     NotificationsController::getNotifications($conn, $user_id);
 }
 
+function get_by_entry_id_handler(
+    DatabaseConnection $conn, int $id
+): void {
+
+    NotificationsController::getById($conn, $id);
+}
+
 function patch_handler(
     DatabaseConnection $conn, int $user_id, int $notification_id, array $body
 ): void {
@@ -68,4 +82,14 @@ function delete_handler(
 ): void {
 
     NotificationsController::deleteNotification($conn, $user_id, $notification_id);
+}
+
+function options_handler(): void {
+    header('Access-Control-Allow-Origin','http://localhost:3000');
+    header('Access-Control-Allow-Methods','POST, GET, DELETE, OPTIONS');
+    header('Access-Control-Allow-Credentials', 'true');
+
+    header('Access-Control-Allow-Headers','Content-Type, Cookie, Set-Cookie');
+
+    http_response_code(204);
 }
