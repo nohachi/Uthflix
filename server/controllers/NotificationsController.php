@@ -67,7 +67,7 @@ class NotificationsController {
         $result = $conn->selectQuery('
             SELECT id, entry_id, watch_date 
             FROM notifications 
-            WHERE user_id = :user_id AND (:current_time - watch_date) <= :max_time;
+            WHERE user_id = :user_id AND (watch_date - :current_time) <= :max_time;
         ', [
             'user_id' => $user_id,
             'current_time' => time(),

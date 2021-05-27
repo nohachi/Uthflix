@@ -129,8 +129,14 @@ function Navbar() {
                                 notificationsList.map(notification => (
                                     <li className={'notifications'}>
                                         <span className={'notifications'}>
-                                            {notification.entry.name} is about
-                                            to start
+                                            {notification.entry.name}{' '}
+                                            {notification.watch_date -
+                                                Math.round(
+                                                    new Date().getTime() / 1000
+                                                ) >
+                                            0
+                                                ? 'is about to start'
+                                                : 'has started'}
                                         </span>
                                         <button
                                             className={'notifications'}

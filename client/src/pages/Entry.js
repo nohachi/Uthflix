@@ -204,7 +204,10 @@ function Home() {
         AxiosInstance()
             .get(route, { withCredentials: true })
             .then(
-                response => setNotifications(response.data),
+                response => {
+                    console.log(response.data);
+                    setNotifications(response.data);
+                },
                 () => setNotifications([])
             );
         setTimeout(getNotifications, 10000);
@@ -221,7 +224,6 @@ function Home() {
     }
 
     function addToWatch() {
-        /* TODO: Correct date format. */
         const dateString = `${dateInput.date}T${dateInput.time}:00.000000`;
         const epoch = dateToEpoch(dateString);
         console.log(dateString);
@@ -242,18 +244,6 @@ function Home() {
             );
     }
 
-    function formatDate(date) {
-        /* TODO: return 2016-02-21 02:14:00 GMT+0300 format. */
-        return (
-            date.getMonth() +
-            1 +
-            '/' +
-            date.getDate() +
-            '/' +
-            date.getFullYear()
-        );
-    }
-
     /* https://stackoverflow.com/a/34149721 */
     function dateToEpoch(date) {
         return Math.round(new Date(date).getTime() / 1000.0);
@@ -261,9 +251,13 @@ function Home() {
 
     /* https://stackoverflow.com/a/34149721 */
     function epochToDate(epoch) {
-        if (epoch < 10000000000) epoch *= 1000; // convert to milliseconds (Epoch is usually expressed in seconds, but Javascript uses Milliseconds)
-        var epoch = epoch + new Date().getTimezoneOffset() * -1; //for timeZone
-        return new Date(epoch);
+        if (epoch < 10000000000) {
+            epoch *= 1000;
+        }
+
+        epoch = epoch + new Date().getTimezoneOffset() * -1;
+
+        return new Date(epoch).toLocaleString();
     }
 
     useEffect(() => getEntry(), []);
