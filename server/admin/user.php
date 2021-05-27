@@ -11,12 +11,15 @@ require_once __DIR__ . '/../controllers/AdminUserController.php';
 [$conn, $headers, $body] = setup();
 
 /* Admin middleware. */
-if(!isset($_SESSION['id']) || !authRole($conn, $_SESSION['id'], 2)) {
-    http_response_code(404);
+if(
+    (!isset($_SESSION['id']) || !authRole($conn, $_SESSION['id'], 2))
+    && $_SERVER['REQUEST_METHOD'] != 'OPTIONS'
+) {
+    http_response_code(401);
     return;
 }
 
-$id = $_SESSION['id'];
+$id = $_SESSION['id'] ?? null;
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'GET':
@@ -40,6 +43,9 @@ switch($_SERVER['REQUEST_METHOD']) {
             delete_user_handler($conn, $id, $_GET['id'], $body);
         }
         break;
+    case 'OPTIONS':
+        options_handler();
+        break;
     default:
         http_response_code(404);
 }
@@ -56,7 +62,7 @@ function update_user_handler(
     DatabaseConnection $conn, int $admin_id, int $user_id, ?array $body
 ): void {
 
-    if(!$body) {
+    if(!isset($body)) {
         http_response_code(401);
         return;
     }
@@ -79,4 +85,14 @@ function delete_user_handler(
     }
 
     AdminUserController::deleteUser($conn, $admin_id, $user_id, $body);
+}
+
+function options_handler(): void {
+    header('Access-Control-Allow-Origin','http://localhost:3000');
+    header('Access-Control-Allow-Methods','GET, PATCH, DELETE, OPTIONS');
+    header('Access-Control-Allow-Credentials', 'true');
+
+    header('Access-Control-Allow-Headers','Content-Type, Cookie, Set-Cookie');
+
+    http_response_code(204);
 }

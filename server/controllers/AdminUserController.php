@@ -46,6 +46,7 @@ class AdminUserController {
             'username' => $user['username'],
             'name' => $user['name'],
             'role' => $user['role'],
+            'banned' => $user['banned'],
         ];
 
         if(array_key_exists('password', $user)) {

@@ -19,11 +19,14 @@ const ApiMap = {
     getAllCategories: '/search_data.php',
     getAllContributors: '/search_data.php',
     getSearch: '/search.php',
-    getUpcoming: 'upcoming.php',
-    postNotification: 'notifications.php',
-    deleteNotification: 'notifications.php',
-    getNotifications: 'notifications.php',
-    patchNotifications: 'notifications.php',
+    getUpcoming: '/upcoming.php',
+    postNotification: '/notifications.php',
+    deleteNotification: '/notifications.php',
+    getNotifications: '/notifications.php',
+    patchNotifications: '/notifications.php',
+    adminGetUserByRole: '/admin/user.php',
+    adminPatchUser: '/admin/user.php',
+    adminDeleteUser: '/admin/user.php',
 };
 
 export default ApiMap;

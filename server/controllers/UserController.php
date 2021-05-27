@@ -51,7 +51,12 @@ class UserController {
         ]);
     }
 
-    public static function updateUser(DatabaseConnection $conn, int $id, array $user): void {
+    public static function updateUser(
+        DatabaseConnection $conn,
+        int $id,
+        array $user
+    ): void {
+
         $result = UserRepository::getUserById($conn, $id, ['password']);
 
         if(!$result || !password_verify($user['oldPassword'], $result['password'])) {

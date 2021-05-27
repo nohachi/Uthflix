@@ -14,7 +14,8 @@ class AdminValidate {
             (isset($body['password']) && !match_regex($body['password'], 'password')) ||
             /* Name is optional but must exist as prop. */
             !isset($body['name']) ||
-            (!empty($body['name']) && !match_regex($body['name'], 'name'))
+            (!empty($body['name']) && !match_regex($body['name'], 'name')) ||
+            !isset($body['banned'])
         ) {
             return false;
         }

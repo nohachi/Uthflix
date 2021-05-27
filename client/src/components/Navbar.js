@@ -21,6 +21,7 @@ class Page {
 function Navbar() {
     const { authKey, setAuth } = useAuthKeyContext();
 
+    const [role, setRole] = useState(0);
     const [notificationsMenu, setNotificationsMenu] = useState(false);
     const [notificationsList, setNotificationsList] = useState([]);
 
@@ -32,21 +33,9 @@ function Navbar() {
     } else {
         pages.push(new Page('Profile', '/profile'));
     }
-
-    useEffect(getNotifications, [authKey]);
-
-    useEffect(() => {
-        function closeNotificationCard({ target: { classList } }) {
-            if (!classList.contains('notifications')) {
-                setNotificationsMenu(false);
-            }
-        }
-
-        document.addEventListener('click', closeNotificationCard);
-
-        return () =>
-            document.removeEventListener('click', closeNotificationCard);
-    }, []);
+    if (parseInt(role) === 2) {
+        pages.push(new Page('Admin Panel', '/admin'));
+    }
 
     function getNotifications() {
         if (authKey) {
@@ -80,6 +69,34 @@ function Navbar() {
                 setAuth(false);
             });
     }
+
+    function getRole() {
+        const route = ApiMap.getUser;
+        AxiosInstance()
+            .get(route, { withCredentials: true })
+            .then(
+                ({ data }) => setRole(data.role),
+                () => setRole(0)
+            );
+        setTimeout(getRole, 10000);
+    }
+
+    useEffect(getNotifications, [authKey]);
+
+    useEffect(() => {
+        function closeNotificationCard({ target: { classList } }) {
+            if (!classList.contains('notifications')) {
+                setNotificationsMenu(false);
+            }
+        }
+
+        document.addEventListener('click', closeNotificationCard);
+
+        return () =>
+            document.removeEventListener('click', closeNotificationCard);
+    }, []);
+
+    useEffect(getRole, [authKey]);
 
     return (
         <div style={{ display: 'flex' }}>

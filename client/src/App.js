@@ -13,6 +13,7 @@ import Profile from './pages/Profile';
 import ApiMap from './utils/ApiMap';
 import { AxiosInstance } from './utils/AxiosInstance';
 import SearchResults from './pages/SearchResults';
+import AdminPanel from './pages/AdminPanel';
 
 function App() {
     const [authKey, setAuth] = useState(true);
@@ -39,6 +40,7 @@ function App() {
                     <Route exact path="/entry/:id/:ep?" component={Entry} />
                     <Route exact path="/profile/:name?" component={Profile} />
                     <Route exact path="/search" component={SearchResults} />
+                    <Route exact path="/admin" component={AdminPanel} />
                 </Switch>
             </Router>
         </AuthKeyContextProvider>
