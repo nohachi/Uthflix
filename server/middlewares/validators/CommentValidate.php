@@ -7,8 +7,7 @@ class CommentValidate {
         if(
             !isset($body['entry_id']) ||
             !isset($body['user_id']) ||
-            !isset($body['rating']) ||
-            !isset($body['comment'])
+            (!isset($body['rating']) && !isset($body['comment']))
         ) {
             return false;
         }

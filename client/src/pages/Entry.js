@@ -93,8 +93,13 @@ function Home() {
         const route = ApiMap.postComment;
         const data = {
             ...comment,
-            ...{ episode, entry_id: id },
+            ...{ episode, entry_id: parseInt(id) },
         };
+
+        if (comment.rating === '') {
+            data.rating = null;
+        }
+
         AxiosInstanceAuth()
             .post(route, data, { withCredentials: true })
             .then(
