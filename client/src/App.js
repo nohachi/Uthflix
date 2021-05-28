@@ -16,17 +16,19 @@ import SearchResults from './pages/SearchResults';
 import AdminPanel from './pages/AdminPanel';
 
 function App() {
-    const [authKey, setAuth] = useState(true);
+    const [authKey, setAuth] = useState(false);
 
     useEffect(() => {
-        let route = ApiMap.getSession;
+        if (authKey) {
+            let route = ApiMap.getSession;
 
-        AxiosInstance()
-            .get(route, { withCredentials: true })
-            .then(
-                () => setAuth(true),
-                () => setAuth(false)
-            );
+            AxiosInstance()
+                .get(route, { withCredentials: true })
+                .then(
+                    () => setAuth(true),
+                    () => setAuth(false)
+                );
+        }
     });
 
     return (

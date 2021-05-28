@@ -33,7 +33,7 @@ function Navbar() {
     } else {
         pages.push(new Page('Profile', '/profile'));
     }
-    if (parseInt(role) === 2) {
+    if (authKey && parseInt(role) === 2) {
         pages.push(new Page('Admin Panel', '/admin'));
     }
 
@@ -71,14 +71,16 @@ function Navbar() {
     }
 
     function getRole() {
-        const route = ApiMap.getUser;
-        AxiosInstance()
-            .get(route, { withCredentials: true })
-            .then(
-                ({ data }) => setRole(data.role),
-                () => setRole(0)
-            );
-        setTimeout(getRole, 10000);
+        if (authKey) {
+            const route = ApiMap.getUser;
+            AxiosInstance()
+                .get(route, { withCredentials: true })
+                .then(
+                    ({ data }) => setRole(data.role),
+                    () => setRole(0)
+                );
+            setTimeout(getRole, 10000);
+        }
     }
 
     function getTimeDifference(epoch) {
