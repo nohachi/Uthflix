@@ -285,7 +285,19 @@ function Home() {
             )}
 
             <h1>{entry.name}</h1>
-            {/*<span>{entry.company.name}</span>*/}
+            <span>
+                <b>Company: </b>
+                <a
+                    href={
+                        entry.company
+                            ? `/profile/${entry.company.username}`
+                            : '#'
+                    }
+                >
+                    {entry.company && entry.company.name}
+                </a>
+            </span>
+            <br />
             <span>
                 <b>Release Year:</b> {entry.release_year}
             </span>
@@ -485,12 +497,13 @@ function Home() {
                 <div>
                     {comments.map((comment, i) => (
                         <div>
-                            <span
+                            <a
                                 style={{ fontWeight: 'bold' }}
                                 key={comment.user.id}
+                                href={`/profile/${comment.user.username}`}
                             >
                                 {comment.user.username}
-                            </span>
+                            </a>
                             <br />
                             {!comment.edit ? (
                                 <span>Rating: {comment.rating}</span>

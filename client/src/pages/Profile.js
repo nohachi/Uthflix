@@ -109,20 +109,26 @@ function Home() {
                 );
         } else {
             AxiosInstance()
-                .get(route, { params: { username: name } })
+                .get(route, { params: { type, user: name } })
                 .then(
-                    () => {
+                    ({ data }) => {
                         setErrorMessage('favourites', '');
-                        getFavourites('series');
-                        getFavourites('movies');
+                        if (type === 'series') {
+                            setFavouriteSeries(data);
+                        } else {
+                            setFavouriteMovies(data);
+                        }
                     },
                     () => {
                         setErrorMessage(
                             'favourites',
                             'Could not remove from favourites.'
                         );
-                        getFavourites('series');
-                        getFavourites('movies');
+                        if (type === 'series') {
+                            setFavouriteSeries([]);
+                        } else {
+                            setFavouriteMovies([]);
+                        }
                     }
                 );
         }
@@ -260,29 +266,37 @@ function Home() {
                     <h3>Series</h3>
                     {favouriteSeries.map((favourite, i) => (
                         <div>
-                            <a href={`entry/${favourite.id}`}>
+                            <a href={`/entry/${favourite.id}`}>
                                 {favourite.name}
                             </a>
-                            <button
-                                onClick={() => deleteFavourite(favourite.id)}
-                            >
-                                Remove
-                            </button>
+                            {!name && (
+                                <button
+                                    onClick={() =>
+                                        deleteFavourite(favourite.id)
+                                    }
+                                >
+                                    Remove
+                                </button>
+                            )}
                         </div>
                     ))}
                 </div>
                 <div>
                     <h3>Movies</h3>
-                    {favouriteMovies.map((favourite, i) => (
+                    {favouriteMovies.map(favourite => (
                         <div>
-                            <a href={`entry/${favourite.id}`}>
+                            <a href={`/entry/${favourite.id}`}>
                                 {favourite.name}
                             </a>
-                            <button
-                                onClick={() => deleteFavourite(favourite.id)}
-                            >
-                                Remove
-                            </button>
+                            {!name && (
+                                <button
+                                    onClick={() =>
+                                        deleteFavourite(favourite.id)
+                                    }
+                                >
+                                    Remove
+                                </button>
+                            )}
                         </div>
                     ))}
                 </div>
