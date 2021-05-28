@@ -30,28 +30,6 @@ function AdminPanel() {
         setTimeout(getRole, 10000);
     }
 
-    function getUsersByRole(role, state, setState, callback = () => {}) {
-        const route = `${ApiMap.adminGetUserByRole}?role=${role}`;
-        AxiosInstance()
-            .get(route, { withCredentials: true })
-            .then(
-                response => {
-                    let data = response.data;
-                    data.forEach(user => {
-                        user.edit = false;
-                        user.password = '';
-                        user.role = role;
-                    });
-                    setState(data);
-                    callback();
-                },
-                () => {
-                    setState([]);
-                    callback();
-                }
-            );
-    }
-
     function patchUser(index, users, callback) {
         const user = users[index];
 
@@ -61,7 +39,7 @@ function AdminPanel() {
             username: user.username,
             name: user.name,
             role: user.role,
-            banned: user.role,
+            banned: user.banned,
         };
 
         if (user.password.length > 0) {
@@ -77,13 +55,25 @@ function AdminPanel() {
             .patch(route, body, { withCredentials: true })
             .then(
                 () => {
-                    getUsersByRole(0, users, setUsers, callback);
-                    getUsersByRole(1, companies, setCompanies, callback);
+                    getUsersByRole(0, users, setUsers, callback, user.id);
+                    getUsersByRole(
+                        1,
+                        companies,
+                        setCompanies,
+                        callback,
+                        user.id
+                    );
                     setError('');
                 },
                 ({ response }) => {
-                    getUsersByRole(0, users, setUsers, callback);
-                    getUsersByRole(1, companies, setCompanies, callback);
+                    getUsersByRole(0, users, setUsers, callback, user.id);
+                    getUsersByRole(
+                        1,
+                        companies,
+                        setCompanies,
+                        callback,
+                        user.id
+                    );
                     switch (response.status) {
                         case 404:
                             setError('Invalid password or session expired.');
@@ -92,8 +82,56 @@ function AdminPanel() {
                             setError('Server error.');
                             break;
                         default:
-                            setError('An error had occurred.');
+                            setError('An error had occurrssssssssssed.');
                     }
+                }
+            );
+    }
+
+    function getUsersByRole(
+        role,
+        state,
+        setState,
+        callback = () => {},
+        lastUpdatedId = -1
+    ) {
+        const route = `${ApiMap.adminGetUserByRole}?role=${role}`;
+        AxiosInstance()
+            .get(route, { withCredentials: true })
+            .then(
+                response => {
+                    let data = response.data;
+
+                    let userUpdated = users
+                        .concat(companies)
+                        .find(user => user.id === lastUpdatedId);
+
+                    data = data.map(user => {
+                        const oldUserState = users
+                            .concat(companies)
+                            .find(s => s.id === user.id);
+
+                        if (oldUserState && oldUserState.edit) {
+                            user = oldUserState;
+
+                            if (userUpdated && user.id === userUpdated.id) {
+                                user.edit = false;
+                                user.password = '';
+                            }
+                        } else {
+                            user.edit = false;
+                            user.password = '';
+                            user.role = role;
+                        }
+
+                        return user;
+                    });
+                    setState(data);
+                    callback();
+                },
+                () => {
+                    setState([]);
+                    callback();
                 }
             );
     }
