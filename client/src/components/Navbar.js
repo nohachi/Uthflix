@@ -81,6 +81,38 @@ function Navbar() {
         setTimeout(getRole, 10000);
     }
 
+    function getTimeDifference(epoch) {
+        const now = Math.floor(new Date().getTime() / 1000);
+
+        const difference = epoch - now;
+        let strMessage = '';
+
+        if (Math.abs(difference / 60) < 1) {
+            return difference > 0 ? 'starts soon!' : 'has just started!';
+        } else if (Math.abs(difference / 60 / 60) < 1) {
+            const diff = Math.abs(Math.round(difference / 60));
+            strMessage = `${diff} minute${diff === 1 ? '' : 's'}`;
+        } else if (Math.abs(difference / 60 / 60 / 24) < 1) {
+            const diff = Math.abs(Math.round(difference / 60 / 60));
+            strMessage = `${diff} hour${diff === 1 ? '' : 's'}`;
+        } else if (Math.abs(difference / 60 / 60 / 24 / 30) < 1) {
+            const diff = Math.abs(Math.round(difference / 60 / 60 / 60 / 30));
+            strMessage = `${diff} month${diff === 1 ? '' : 's'}`;
+        } else {
+            const diff = Math.abs(
+                Math.round(difference / 60 / 60 / 60 / 30 / 12)
+            );
+            strMessage = `${diff} year${diff === 1 ? '' : 's'}`;
+        }
+
+        if (difference > 0) {
+            strMessage = `starts in ${strMessage}.`;
+        } else {
+            strMessage = `started ${strMessage} ago.`;
+        }
+        return strMessage;
+    }
+
     useEffect(getNotifications, [authKey]);
 
     useEffect(() => {
@@ -130,7 +162,7 @@ function Navbar() {
                     >
                         Notifications{' '}
                         {notificationsList.length > 0 &&
-                            notificationsList.length}
+                            `(${notificationsList.length})`}
                     </span>
                     {notificationsMenu && (
                         <ul
@@ -147,13 +179,9 @@ function Navbar() {
                                     <li className={'notifications'}>
                                         <span className={'notifications'}>
                                             {notification.entry.name}{' '}
-                                            {notification.watch_date -
-                                                Math.round(
-                                                    new Date().getTime() / 1000
-                                                ) >
-                                            0
-                                                ? 'is about to start'
-                                                : 'has started'}
+                                            {getTimeDifference(
+                                                notification.watch_date
+                                            )}
                                         </span>
                                         <button
                                             className={'notifications'}

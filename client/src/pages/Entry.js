@@ -7,7 +7,6 @@ import { useAuthKeyContext } from '../contextes/useAuthKey';
 
 function Home() {
     const authKey = useAuthKeyContext().authKey;
-    console.log(authKey);
     const { id } = useParams();
 
     const [notifications, setNotifications] = useState([]);
@@ -210,7 +209,6 @@ function Home() {
             .get(route, { withCredentials: true })
             .then(
                 response => {
-                    console.log(response.data);
                     setNotifications(response.data);
                 },
                 () => setNotifications([])
@@ -231,8 +229,6 @@ function Home() {
     function addToWatch() {
         const dateString = `${dateInput.date}T${dateInput.time}:00.000000`;
         const epoch = dateToEpoch(dateString);
-        console.log(dateString);
-        console.log(dateInput);
         const route = ApiMap.postNotification;
         AxiosInstance()
             .post(
