@@ -42,10 +42,25 @@ class CompanyController {
 
         /* Get the ids of the new added contributors. */
         $new_contributors = $body['new_contributors'];
+
         unset($body['new_contributors']);
 
         $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
-        $body['contributors'] = array_merge($body['contributors'], $contributor_ids);
+
+        /* Prepare new contributors' data */
+        $contributors_types = array_map(function($new_contributor) {
+            return $new_contributor['type'];
+        }, $new_contributors);
+
+        $new_contributors = array_map(function($id, $i) use($contributors_types) {
+            return [
+                'contributor_id' => $id,
+                'type' => $contributors_types[$i],
+            ];
+        }, $contributor_ids);
+
+        /* Merge new contributors with already existing ones. */
+        $body['contributors'] = array_merge($body['contributors'], $new_contributors);
 
         $result = EntryRepository::insertEntryFull($conn, $body);
 
@@ -90,7 +105,21 @@ class CompanyController {
         unset($body['new_contributors']);
 
         $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
-        $body['contributors'] = array_merge($body['contributors'], $contributor_ids);
+
+        /* Prepare new contributors' data */
+        $contributors_types = array_map(function($new_contributor) {
+            return $new_contributor['type'];
+        }, $new_contributors);
+
+        $new_contributors = array_map(function($id, $i) use($contributors_types) {
+            return [
+                'contributor_id' => $id,
+                'type' => $contributors_types[$i],
+            ];
+        }, $contributor_ids);
+
+        /* Merge new contributors with already existing ones. */
+        $body['contributors'] = array_merge($body['contributors'], $new_contributors);
 
         $result = EntryRepository::updateEntryFull($conn, $id, $body);
 

@@ -33,8 +33,13 @@ function Navbar() {
     } else {
         pages.push(new Page('Profile', '/profile'));
     }
-    if (authKey && parseInt(role) === 2) {
-        pages.push(new Page('Admin Panel', '/admin'));
+    switch (parseInt(role)) {
+        case 1:
+            pages.push(new Page('Company Panel', '/company'));
+            break;
+        case 2:
+            pages.push(new Page('Admin Panel', '/admin'));
+            break;
     }
 
     function getNotifications() {

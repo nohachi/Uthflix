@@ -14,21 +14,19 @@ import ApiMap from './utils/ApiMap';
 import { AxiosInstance } from './utils/AxiosInstance';
 import SearchResults from './pages/SearchResults';
 import AdminPanel from './pages/AdminPanel';
+import CompanyPanel from './pages/CompanyPanel';
 
 function App() {
     const [authKey, setAuth] = useState(false);
 
     useEffect(() => {
-        if (authKey) {
-            let route = ApiMap.getSession;
-
-            AxiosInstance()
-                .get(route, { withCredentials: true })
-                .then(
-                    () => setAuth(true),
-                    () => setAuth(false)
-                );
-        }
+        const route = ApiMap.getSession;
+        AxiosInstance()
+            .get(route, { withCredentials: true })
+            .then(
+                () => setAuth(true),
+                () => setAuth(false)
+            );
     });
 
     return (
@@ -43,6 +41,7 @@ function App() {
                     <Route exact path="/profile/:name?" component={Profile} />
                     <Route exact path="/search" component={SearchResults} />
                     <Route exact path="/admin" component={AdminPanel} />
+                    <Route exact path="/company" component={CompanyPanel} />
                 </Switch>
             </Router>
         </AuthKeyContextProvider>
