@@ -8,7 +8,7 @@ use DatabaseConnection;
 require_once __DIR__.'/Repository.php';
 require_once __DIR__.'/EntryRepository.php';
 require_once __DIR__.'/UserRepository.php';
-require_once __DIR__.'/../utils.php';
+require_once __DIR__ . '/../utils.php';
 
 class CommentRepository extends Repository {
     private const table = 'comments';

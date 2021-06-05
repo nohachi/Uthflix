@@ -7,7 +7,6 @@ use DatabaseConnection;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/Repository.php';
-require_once __DIR__.'/../utils.php';
 
 class UserRepository extends Repository {
     private const table = 'users';

@@ -6,7 +6,7 @@ namespace Repository;
 use DatabaseConnection;
 
 require_once __DIR__.'/Repository.php';
-require_once __DIR__.'/../utils.php';
+require_once __DIR__ . '/../utils.php';
 
 class CategoryRepository extends Repository {
     private const table = 'categories';

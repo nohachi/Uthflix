@@ -4,7 +4,7 @@ namespace Tests\UnitTests\UtilsTests;
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__.'/../../../utils.php';
+require_once __DIR__ . '/../../../utils.php';
 
 class SerialiseSelectorsSameColumnTests extends TestCase {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

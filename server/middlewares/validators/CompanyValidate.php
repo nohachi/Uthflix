@@ -3,7 +3,7 @@
 
 namespace Middlewares;
 
-require_once __DIR__.'/../../utils.php';
+require_once __DIR__ . '/../../utils.php';
 
 class CompanyValidate {
     public static function validateEpisodesSeasons($body): bool {

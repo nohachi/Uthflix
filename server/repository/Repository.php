@@ -6,7 +6,7 @@ namespace Repository;
 use DatabaseConnection;
 
 require_once __DIR__.'/../classes/DatabaseConnection.php';
-require_once __DIR__.'/../utils.php';
+require_once __DIR__ . '/../utils/serialisers.php';
 
 class Repository {
     private static function selectSerialiser($columns, $selectors): ?array {
@@ -106,7 +106,7 @@ class Repository {
         if(!$selectors) {
             return false;
         }
-        
+
         return $conn->updateQuery(
             'DELETE FROM '.$table.' WHERE '.$string_selectors.';',
             $selectors,
@@ -133,25 +133,14 @@ class Repository {
         DatabaseConnection $conn, string $table, array $data
     ): bool {
         /* Serialise columns. */
-        $columns_string = '(';
-        $columns = $data[0];
-        foreach($columns as $k => $v) {
-            $columns_string .= $k.', ';
-        }
-        $columns_string = substr($columns_string, 0, -2);
-        $columns_string .= ')';
+        $columns_string = '('.implode(', ', array_keys($data[0])).')';
 
         /* Serialise values. */
-        $values_string = '';
+        $values_array = [];
         foreach($data as $row) {
-            $next_values = '';
-            foreach($row as $v) {
-                $next_values .= '\''.$v.'\', ';
-            }
-            $next_values = substr($next_values, 0, -2);
-            $values_string .= '('.$next_values.'), ';
+            array_push($values_array, '(\''.implode('\', \'', $row).'\')');
         }
-        $values_string = substr($values_string, 0, -2);
+        $values_string = implode(', ', $values_array);
 
         return $conn->insertQuery(
             'INSERT INTO '.$table.' '.$columns_string.' VALUES '.$values_string.';'

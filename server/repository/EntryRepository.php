@@ -9,7 +9,26 @@ require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/Repository.php';
 require_once __DIR__.'/CategoryRepository.php';
 require_once __DIR__.'/ContributorRepository.php';
-require_once __DIR__.'/../utils.php';
+require_once __DIR__ . '/../utils.php';
+
+function prepare_category_entries_data(int $entry_id, array $categories): array {
+    return array_map(function(int $category) use($entry_id) {
+        return [
+            'entry_id' => $entry_id,
+            'category_id' => $category,
+        ];
+    }, $categories);
+}
+
+function prepare_contributor_entries_data(int $entry_id, array $contributors): array {
+    return array_map(function(array $contributor) use($entry_id) {
+        return [
+            'entry_id' => $entry_id,
+            'contributor_id' => $contributor['id'],
+            'type' => $contributor['type'],
+        ];
+    }, $contributors);
+}
 
 class EntryRepository extends Repository {
     private const table = 'entries';
@@ -158,39 +177,16 @@ class EntryRepository extends Repository {
             return false;
         }
 
-        if(
-            !self::deleteQuery($conn, self::cat_reltable, ['entry_id' => $entry_id]) ||
-            !self::deleteQuery($conn, self::contr_reltable, ['entry_id' => $entry_id])
-        ) {
+        self::deleteQuery($conn, self::cat_reltable, ['entry_id' => $entry_id]);
+        self::deleteQuery($conn, self::contr_reltable, ['entry_id' => $entry_id]);
+
+        $rel_data = prepare_category_entries_data($entry_id, $categories);
+        if(!self::insertMultiple($conn, self::cat_reltable, $rel_data)) {
             return false;
         }
+        $contributors_entries = prepare_contributor_entries_data($entry_id, $contributors);
 
-        if(count($categories)) {
-            $rel_data = [];
-            foreach($categories as $value) {
-                array_push($rel_data, [
-                    'entry_id' => $entry_id,
-                    'category_id' => $value,
-                ]);
-            }
-
-            if(!self::insertMultiple($conn, self::cat_reltable, $rel_data)) {
-                return false;
-            }
-        }
-
-        if(count($contributors)) {
-            $rel_data = [];
-            foreach($contributors as $value) {
-                array_push($rel_data, [
-                    'entry_id' => $entry_id,
-                    'contributor_id' => $value,
-                ]);
-            }
-
-            return self::insertMultiple($conn, self::contr_reltable, $rel_data);
-        }
-        return true;
+        return self::insertMultiple($conn, self::contr_reltable, $contributors_entries);
     }
 
     public static function updateEntryById(
@@ -249,26 +245,13 @@ class EntryRepository extends Repository {
             ['id']
         )['id'];
 
-        $categories_entries = [];
-        foreach($categories as $category) {
-            $arr = [
-                'entry_id' => $entry_id,
-                'category_id' => $category,
-            ];
-            array_push($categories_entries, $arr);
-        }
+        $categories_entries = prepare_category_entries_data($entry_id, $categories);
         if(!self::insertMultiple($conn, self::cat_reltable, $categories_entries)) {
             return false;
         }
 
-        $contributors_entries = [];
-        foreach($contributors as $contributor) {
-            $arr = [
-                'entry_id' => $entry_id,
-                'contributor_id' => $contributor,
-            ];
-            array_push($contributors_entries, $arr);
-        }
+        $contributors_entries = prepare_contributor_entries_data($entry_id, $contributors);
+
         if(!self::insertMultiple(
             $conn,
             self::contr_reltable,

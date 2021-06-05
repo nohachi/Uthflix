@@ -10,24 +10,66 @@ require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/../repository/EntryRepository.php';
 require_once __DIR__.'/../repository/ContributorRepository.php';
 
+function filter_by_key(array $contributors, string $key): array {
+    return array_map(function($new_contributor) use($key) {
+        return [$key => $new_contributor[$key]];
+    }, $contributors);
+}
+
+function add_new_contributors(DatabaseConnection $conn, array $contributors): bool {
+
+    return !ContributorRepository::insertMultiple(
+        $conn,
+        'contributors',
+        $contributors
+    );
+}
+
+function get_new_contributors_ids(
+    DatabaseConnection $conn,
+    array $new_contributors
+): array {
+
+    return array_map(function($contributor) use($conn) {
+        return ContributorRepository::getContributor(
+            $conn, [
+            'name' => $contributor,
+        ],
+            ['id']
+        )['id'];
+    }, $new_contributors);
+}
+
+function handle_new_contributors(
+    DatabaseConnection $conn,
+    array $new_contributors
+): ?array {
+
+    $new_contributors_names = filter_by_key($new_contributors, 'name');
+
+    add_new_contributors($conn, $new_contributors_names);
+
+    /* TODO: Find a better method to get inserted rows' ids */
+    $new_contributors_names = array_map(function($contributor) {
+        return $contributor['name'];
+    }, $new_contributors);
+
+    $contributor_ids = get_new_contributors_ids($conn, $new_contributors_names);
+
+    /* Prepare new contributors' data */
+    return array_map(function($id, $new_contributor) {
+        return [
+            'id' => $id,
+            'type' => $new_contributor['type'],
+        ];
+    }, $contributor_ids, $new_contributors);
+}
+
 class CompanyController {
-    private static function getNewContributorsIds(DatabaseConnection $conn, $new_contributors): array {
 
-        $contributor_ids = [];
-        foreach($new_contributors as $contributor) {
-            $result = ContributorRepository::getContributor(
-                $conn, [
-                'name' => $contributor['name'],
-                'type' => $contributor['type'],
-            ],
-                ['id']
-            );
-            array_push($contributor_ids, $result['id']);
-        }
-        return $contributor_ids;
-    }
-
+    /* TODO: Clean-up this mess. */
     public static function newEntry(DatabaseConnection $conn, array $body): void {
+
         $result = EntryRepository::getEntry($conn, ['name' => $body['name']]);
 
         if($result) {
@@ -35,32 +77,15 @@ class CompanyController {
             return;
         }
 
-        if(isset($body['new_contributors']) && !ContributorRepository::insertMultiple($conn, 'contributors', $body['new_contributors'])) {
-            http_response_code(500);
+        $new_contributors_rel = handle_new_contributors($conn, $body['new_contributors']);
+        if(!isset($new_contributors_rel)) {
+            http_response_code(409);
             return;
         }
-
-        /* Get the ids of the new added contributors. */
-        $new_contributors = $body['new_contributors'];
-
         unset($body['new_contributors']);
 
-        $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
-
-        /* Prepare new contributors' data */
-        $contributors_types = array_map(function($new_contributor) {
-            return $new_contributor['type'];
-        }, $new_contributors);
-
-        $new_contributors = array_map(function($id, $i) use($contributors_types) {
-            return [
-                'contributor_id' => $id,
-                'type' => $contributors_types[$i],
-            ];
-        }, $contributor_ids);
-
         /* Merge new contributors with already existing ones. */
-        $body['contributors'] = array_merge($body['contributors'], $new_contributors);
+        $body['contributors'] = array_merge($body['contributors'], $new_contributors_rel);
 
         $result = EntryRepository::insertEntryFull($conn, $body);
 
@@ -95,31 +120,15 @@ class CompanyController {
             return;
         }
 
-        if(isset($body['new_contributors']) && !ContributorRepository::insertMultiple($conn, 'contributors', $body['new_contributors'])) {
-            http_response_code(500);
+        $new_contributors_rel = handle_new_contributors($conn, $body['new_contributors']);
+        if(!isset($new_contributors_rel)) {
+            http_response_code(409);
             return;
         }
-
-        /* Get the ids of the new added contributors. */
-        $new_contributors = $body['new_contributors'];
         unset($body['new_contributors']);
 
-        $contributor_ids = self::getNewContributorsIds($conn, $new_contributors);
-
-        /* Prepare new contributors' data */
-        $contributors_types = array_map(function($new_contributor) {
-            return $new_contributor['type'];
-        }, $new_contributors);
-
-        $new_contributors = array_map(function($id, $i) use($contributors_types) {
-            return [
-                'contributor_id' => $id,
-                'type' => $contributors_types[$i],
-            ];
-        }, $contributor_ids);
-
         /* Merge new contributors with already existing ones. */
-        $body['contributors'] = array_merge($body['contributors'], $new_contributors);
+        $body['contributors'] = array_merge($body['contributors'], $new_contributors_rel);
 
         $result = EntryRepository::updateEntryFull($conn, $id, $body);
 

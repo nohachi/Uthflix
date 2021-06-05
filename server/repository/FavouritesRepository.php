@@ -7,7 +7,7 @@ use DatabaseConnection;
 
 require_once __DIR__.'/Repository.php';
 require_once __DIR__.'/UserRepository.php';
-require_once __DIR__.'/../utils.php';
+require_once __DIR__ . '/../utils.php';
 
 class FavouritesRepository extends Repository {
     private const table = 'favourites';
