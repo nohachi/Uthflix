@@ -9,7 +9,7 @@ require_once __DIR__.'/../classes/DatabaseConnection.php';
 require_once __DIR__.'/Repository.php';
 require_once __DIR__.'/CategoryRepository.php';
 require_once __DIR__.'/ContributorRepository.php';
-require_once __DIR__ . '/../utils.php';
+require_once __DIR__.'/../utils/utils.php';
 
 function prepare_category_entries_data(int $entry_id, array $categories): array {
     return array_map(function(int $category) use($entry_id) {
@@ -153,8 +153,10 @@ class EntryRepository extends Repository {
             ['*']
         );
 
-        foreach($result as $k => $v) {
-            $result[$k]['type'] = $contributors[$k]['type'];
+        if(is_array($result) || is_object($result)) {
+            foreach($result as $k => $v) {
+                $result[$k]['type'] = $contributors[$k]['type'];
+            }
         }
 
         return $result;

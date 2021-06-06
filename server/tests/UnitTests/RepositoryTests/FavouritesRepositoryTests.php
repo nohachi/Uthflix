@@ -8,7 +8,7 @@ use Repository\FavouritesRepository;
 use Tests\TestClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/FavouritesRepository.php';
+require_once __DIR__.'/../../../repository/FavouritesRepository.php';
 
 class FavouritesRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

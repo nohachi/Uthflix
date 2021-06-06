@@ -7,7 +7,7 @@ use Repository\CommentRepository;
 use Tests\TestClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/CommentRepository.php';
+require_once __DIR__.'/../../../repository/CommentRepository.php';
 
 class CommentRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

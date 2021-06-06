@@ -8,10 +8,10 @@ use Repository\NotificationsRepository;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../../Config.php';
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../../Config.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
-include_once __DIR__ . '/../../../repository/NotificationsRepository.php';
+include_once __DIR__.'/../../../repository/NotificationsRepository.php';
 
 class UpcomingNotificationsTests extends TestClass {
     protected string $host;

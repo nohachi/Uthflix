@@ -4,6 +4,7 @@ namespace Tests;
 
 use DatabaseConnection;
 use PDO;
+use PDOException;
 use PHPUnit\Framework\TestCase;
 use Dotenv\Dotenv;
 
@@ -73,7 +74,7 @@ abstract class TestClass extends TestCase {
 
     private function initialiseTables() {
         $sql = file_get_contents(__DIR__.'/../../DatabaseSchema.sql');
-        $data = file_get_contents(__DIR__ . '/../../DummyData.sql');
+        $data = file_get_contents(__DIR__.'/../../DummyData.sql');
 
         $this->conn->insertQuery($sql);
         $this->conn->insertQuery($data);

@@ -6,10 +6,10 @@ use Repository\EntryRepository;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
-include_once __DIR__ . '/../../../utils.php';
-include_once __DIR__ . '/../../../repository/EntryRepository.php';
+include_once __DIR__.'/../../../utils/utils.php';
+include_once __DIR__.'/../../../repository/EntryRepository.php';
 
 class CompanyGetEntriesTests extends TestClass {
     protected string $host;

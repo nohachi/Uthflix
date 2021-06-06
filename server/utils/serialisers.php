@@ -18,7 +18,7 @@ function serialise_selectors(array $selectors): ?string {
 
 function serialise_selectors_same_column(array $selectors, string $selector_id): ?string {
     return implode(' OR ', array_map(function($v) use($selector_id) {
-        return $selector_id.' = '.$v;
+        return $selector_id.' = '.array_values($v)[0];
     }, $selectors));
 }
 

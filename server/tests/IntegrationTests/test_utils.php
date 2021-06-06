@@ -2,7 +2,7 @@
 
 use JetBrains\PhpStorm\ArrayShape;
 
-require_once __DIR__ . '/../../utils.php';
+require_once __DIR__.'/../../utils/utils.php';
 
 const HOST = 'http://localhost:8000';
 

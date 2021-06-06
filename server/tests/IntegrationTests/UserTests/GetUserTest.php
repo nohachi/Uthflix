@@ -5,9 +5,9 @@ namespace Tests\IntegrationTests\UserTests;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
-include_once __DIR__ . '/../../../repository/UserRepository.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class GetUserTest extends TestClass {
     protected string $host;

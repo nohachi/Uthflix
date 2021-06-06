@@ -8,8 +8,8 @@ use Tests\TestClass;
 use UnitTests\RepositoryTests\RepositoryTestsClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/EntryRepository.php';
-require_once __DIR__ . '/../../../repository/Repository.php';
+require_once __DIR__.'/../../../repository/EntryRepository.php';
+require_once __DIR__.'/../../../repository/Repository.php';
 
 class EntryRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {
@@ -27,7 +27,16 @@ class EntryRepositoryTests extends TestClass {
             'description' => 'Description sample.',
             'release_year' => 2011,
             'categories' => [1, 2, 7, 9],
-            'contributors' => [3, 7, 8, 2, 5],
+            'contributors' => [
+                [
+                    'id' => 3,
+                    'type' => 'Main',
+                ],
+                [
+                    'id' => 7,
+                    'type' => 'Main',
+                ],
+            ],
         ];
 
         $result = EntryRepository::insertEntryFull($this->conn, $entry);
@@ -71,7 +80,16 @@ class EntryRepositoryTests extends TestClass {
             'description' => 'Description sample.',
             'release_year' => 2011,
             'categories' => [1, 2, 7, 9],
-            'contributors' => [3, 7, 8, 2, 5],
+            'contributors' => [
+                [
+                    'id' => 3,
+                    'type' => 'Main',
+                ],
+                [
+                    'id' => 7,
+                    'type' => 'Main',
+                ],
+            ],
         ];
 
         $entry_id = 1;
@@ -101,7 +119,16 @@ class EntryRepositoryTests extends TestClass {
             'description' => 'Description sample.',
             'release_year' => 2011,
             'categories' => [1, 2, 7, 9],
-            'contributors' => [3, 7, 8, 2, 5],
+            'contributors' => [
+                [
+                    'id' => 3,
+                    'type' => 'Main',
+                ],
+                [
+                    'id' => 7,
+                    'type' => 'Main',
+                ],
+            ],
         ];
 
         $entry_id = 1;

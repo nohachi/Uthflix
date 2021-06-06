@@ -22,22 +22,22 @@ class AddCommentValidateTests extends TestClass {
             'user_id' => 7,
             'episode' => 2,
             'rating' => 3.7,
-            'comment' => 'Test comment.'
+            'comment' => 'Test comment.',
         ];
 
         self::assertTrue(CommentValidate::newComment($comment), 'Must be valid');
     }
 
     /** @test */
-    public function addCommentValidateInvalidTests(): void {
+    public function addCommentValidateNoCommentTests(): void {
         $comment = [
             'entry_id' => 5,
             'user_id' => 7,
             'episode' => 2,
-            'rating' => 3.7
+            'rating' => 3.7,
         ];
 
-        self::assertFalse(CommentValidate::newComment($comment), 'Must not be valid');
+        self::assertTrue(CommentValidate::newComment($comment), 'Must be valid');
     }
 
     /** @test */
@@ -46,9 +46,19 @@ class AddCommentValidateTests extends TestClass {
             'entry_id' => 5,
             'user_id' => 7,
             'rating' => 3.7,
-            'comment' => 'Test comment.'
+            'comment' => 'Test comment.',
         ];
 
         self::assertTrue(CommentValidate::newComment($comment), 'Must be valid');
+    }
+
+    /** @test */
+    public function addCommentValidateNoRatingNorCommentTests(): void {
+        $comment = [
+            'entry_id' => 5,
+            'user_id' => 7,
+        ];
+
+        self::assertFalse(CommentValidate::newComment($comment), 'Must not be valid');
     }
 }

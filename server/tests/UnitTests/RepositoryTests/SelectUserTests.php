@@ -8,7 +8,7 @@ use Tests\TestClass;
 use UnitTests\RepositoryTests\RepositoryTestsClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/UserRepository.php';
+require_once __DIR__.'/../../../repository/UserRepository.php';
 
 class SelectUserTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

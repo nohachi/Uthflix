@@ -5,7 +5,7 @@ namespace Tests\IntegrationTests;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../TestClass.php';
+include_once __DIR__.'/../TestClass.php';
 include_once __DIR__.'/test_utils.php';
 
 class AuthTests extends TestClass {

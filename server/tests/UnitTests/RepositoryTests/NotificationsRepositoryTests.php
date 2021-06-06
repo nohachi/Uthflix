@@ -7,7 +7,7 @@ use Repository\NotificationsRepository;
 use Tests\TestClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/NotificationsRepository.php';
+require_once __DIR__.'/../../../repository/NotificationsRepository.php';
 
 class NotificationsRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . '/Config.php';
-require_once __DIR__ . '/classes/DatabaseConnection.php';
+require_once __DIR__ . '/../Config.php';
+require_once __DIR__ . '/../classes/DatabaseConnection.php';
 
 function match_regex(string $var, string $regex_name): bool {
     $regex = '/'.Config::$regex[$regex_name] . '/i';

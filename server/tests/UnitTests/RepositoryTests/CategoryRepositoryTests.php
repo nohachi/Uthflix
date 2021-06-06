@@ -7,7 +7,7 @@ use Repository\CategoryRepository;
 use Tests\TestClass;
 
 require_once __DIR__.'/../../TestClass.php';
-require_once __DIR__ . '/../../../repository/CategoryRepository.php';
+require_once __DIR__.'/../../../repository/CategoryRepository.php';
 
 class CategoryRepositoryTests extends TestClass {
     public function __construct(?string $name = null, array $data = [], $dataName = '') {

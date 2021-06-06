@@ -6,7 +6,7 @@ use Repository\UserRepository;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
 
 class GetSelfTest extends TestClass {

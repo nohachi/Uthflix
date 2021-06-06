@@ -3,13 +3,12 @@
 namespace Tests\IntegrationTests\UserTests;
 
 use GuzzleHttp\Exception\GuzzleException;
-use Repository\FavouritesRepository;
 use Requests;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
-include_once __DIR__ . '/../../../repository/FavouritesRepository.php';
+include_once __DIR__.'/../../../repository/FavouritesRepository.php';
 
 class GetEntryTests extends TestClass {
     protected string $host;

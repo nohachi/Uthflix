@@ -6,9 +6,9 @@ use GuzzleHttp\Exception\GuzzleException;
 use Repository\UserRepository;
 use Tests\TestClass;
 
-include_once __DIR__ . '/../../TestClass.php';
+include_once __DIR__.'/../../TestClass.php';
 include_once __DIR__.'/../test_utils.php';
-include_once __DIR__ . '/../../../repository/UserRepository.php';
+include_once __DIR__.'/../../../repository/UserRepository.php';
 
 class DeleteUserTest extends TestClass {
     protected string $host;
