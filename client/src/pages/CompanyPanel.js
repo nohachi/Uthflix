@@ -11,17 +11,35 @@ function CompanyPanel() {
         episodes: '',
         summary: '',
         genres: [],
-        /* TODO: Make it an object of contributor index and type. */
         contributors: [],
         newContributors: [],
     });
 
+    const [error, setError] = useState({
+        newEntry: '',
+        updateEntry: '',
+        deleteEntry: '',
+    });
     const [genreList, setGenreList] = useState([]);
     const [contributorList, setContributorList] = useState([]);
     const [newContributor, setNewContributor] = useState({
         name: '',
         type: '',
     });
+
+    function resetNewEntry() {
+        setNewEntry({
+            entryName: '',
+            releaseYear: '',
+            duration: '',
+            seasons: '',
+            episodes: '',
+            summary: '',
+            genres: [],
+            contributors: [],
+            newContributors: [],
+        });
+    }
 
     function removeListItemFromState(prop, item) {
         let newList = newEntry[prop];
@@ -37,6 +55,26 @@ function CompanyPanel() {
 
     function submitEntry(event) {
         event.preventDefault();
+
+        let data = newEntry;
+        data.contributors = data.contributors.map(contributor => {
+            return {
+                id: contributorList[contributor.index].id,
+                type: contributor.type,
+            };
+        });
+
+        const route = ApiMap.companyPostEntry;
+        AxiosInstance()
+            .post(route, data, { withCredentials: true })
+            .then(
+                () => {
+                    resetNewEntry();
+                    setError({ ...error, newEntry: '' });
+                },
+                () =>
+                    setError({ ...error, newEntry: 'Could not add new entry.' })
+            );
     }
 
     function updateNewEntryProp(prop, value) {
@@ -75,6 +113,11 @@ function CompanyPanel() {
 
     return (
         <div>
+            <div>
+                {Object.values(error).map(e => (
+                    <span style={{ color: 'red' }}>{e}</span>
+                ))}
+            </div>
             <div>
                 <h2>New Entry</h2>
                 <form>
@@ -258,7 +301,10 @@ function CompanyPanel() {
                             <select
                                 id={'contributors'}
                                 onChange={({ target: { value } }) =>
-                                    addListItemFromState('contributors', value)
+                                    addListItemFromState('contributors', {
+                                        index: value,
+                                        type: '',
+                                    })
                                 }
                             >
                                 {contributorList.map((contributor, i) => (
@@ -272,18 +318,50 @@ function CompanyPanel() {
                             <label htmlFor={'selectedContributors'}>
                                 Selected Contributors
                             </label>
+                            <div>
+                                <span>Name</span> | <span>Type</span>
+                            </div>
                             <ul id={'selectedContributors'}>
-                                {newEntry.contributors.map(index => (
+                                {newEntry.contributors.map(contributor => (
                                     <li>
                                         <span>
-                                            {contributorList[index].name}
+                                            {
+                                                contributorList[
+                                                    contributor.index
+                                                ].name
+                                            }
                                         </span>
+                                        <input
+                                            value={contributor.type}
+                                            type={'text'}
+                                            onChange={({
+                                                target: { value },
+                                            }) => {
+                                                let newContributors =
+                                                    newEntry.contributors.map(
+                                                        c => {
+                                                            if (
+                                                                c.index ===
+                                                                contributor.index
+                                                            ) {
+                                                                c.type = value;
+                                                            }
+                                                            return c;
+                                                        }
+                                                    );
+                                                setNewEntry({
+                                                    ...newEntry,
+                                                    contributors:
+                                                        newContributors,
+                                                });
+                                            }}
+                                        />
                                         <button
                                             onClick={event => {
                                                 event.preventDefault();
                                                 removeListItemFromState(
                                                     'contributors',
-                                                    index
+                                                    contributor
                                                 );
                                             }}
                                         >
@@ -297,33 +375,33 @@ function CompanyPanel() {
                             <label htmlFor={'newContributors'}>
                                 New Contributors
                             </label>
+                            <div>
+                                <span>Name</span> | <span>Type</span>
+                            </div>
                             <ul id={'newContributors'}>
-                                {newEntry.newContributors.map(
-                                    (contributor, i) => (
-                                        <li>
-                                            <span>{contributor.name}</span>
-                                            <button
-                                                onClick={event => {
-                                                    event.preventDefault();
-                                                    let newList =
-                                                        newEntry.newContributors;
-                                                    newList = newList.filter(
-                                                        (_, j) => i !== j
-                                                    );
-                                                    setNewEntry({
-                                                        ...newEntry,
-                                                        ...{
-                                                            newContributors:
-                                                                newList,
-                                                        },
-                                                    });
-                                                }}
-                                            >
-                                                Remove
-                                            </button>
-                                        </li>
-                                    )
-                                )}
+                                {newEntry.newContributors.map((c, i) => (
+                                    <li>
+                                        <span>{c.name}</span>
+                                        {', '}
+                                        <span>{c.type}</span>
+                                        <button
+                                            onClick={event => {
+                                                event.preventDefault();
+                                                let newList =
+                                                    newEntry.newContributors;
+                                                newList = newList.filter(
+                                                    (_, j) => i !== j
+                                                );
+                                                setNewEntry({
+                                                    ...newEntry,
+                                                    newContributors: newList,
+                                                });
+                                            }}
+                                        >
+                                            Remove
+                                        </button>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     </div>

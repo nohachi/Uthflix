@@ -27,6 +27,9 @@ const ApiMap = {
     adminGetUserByRole: '/admin/user.php',
     adminPatchUser: '/admin/user.php',
     adminDeleteUser: '/admin/user.php',
+    companyPostEntry: '/company/entry.php',
+    companyPatchEntry: '/company/entry.php',
+    companyDeleteEntry: '/company/entry.php',
 };
 
 export default ApiMap;

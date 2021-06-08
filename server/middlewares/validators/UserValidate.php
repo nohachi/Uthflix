@@ -2,7 +2,7 @@
 
 namespace Middlewares;
 
-require_once __DIR__ . '/../../utils.php';
+require_once __DIR__.'/../../utils/utils.php';
 
 class UserValidate {
     public static function newUserBody(array $body): bool {
