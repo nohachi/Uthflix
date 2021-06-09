@@ -235,7 +235,6 @@ class EntryRepository extends Repository {
     ): bool {
 
         [$entry, $categories, $contributors] = self::separateRelationalData($data);
-
         if(!self::insertEntry($conn, $entry)) {
             return false;
         }

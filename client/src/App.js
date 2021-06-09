@@ -14,7 +14,7 @@ import ApiMap from './utils/ApiMap';
 import { AxiosInstance } from './utils/AxiosInstance';
 import SearchResults from './pages/SearchResults';
 import AdminPanel from './pages/AdminPanel';
-import CompanyPanel from './pages/CompanyPanel';
+import CompanyPanel from './pages/CompanyPanel/CompanyPanel';
 
 function App() {
     const [authKey, setAuth] = useState(false);

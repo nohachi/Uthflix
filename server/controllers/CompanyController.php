@@ -69,7 +69,6 @@ class CompanyController {
 
     /* TODO: Clean-up this mess. */
     public static function newEntry(DatabaseConnection $conn, array $body): void {
-
         $result = EntryRepository::getEntry($conn, ['name' => $body['name']]);
 
         if($result) {
@@ -86,7 +85,6 @@ class CompanyController {
 
         /* Merge new contributors with already existing ones. */
         $body['contributors'] = array_merge($body['contributors'], $new_contributors_rel);
-
         $result = EntryRepository::insertEntryFull($conn, $body);
 
         if(!$result) {

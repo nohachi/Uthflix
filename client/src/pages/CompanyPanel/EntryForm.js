@@ -1,19 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import AxiosInstance from '../utils/AxiosInstance';
-import ApiMap from '../utils/ApiMap';
+import ApiMap from '../../utils/ApiMap';
+import AxiosInstance from '../../utils/AxiosInstance';
 
-function CompanyPanel() {
-    const [newEntry, setNewEntry] = useState({
-        entryName: '',
-        releaseYear: '',
+function EntryForm({
+    entryData = {
+        name: '',
+        release_year: '',
         duration: '',
         seasons: '',
         episodes: '',
-        summary: '',
+        description: '',
         genres: [],
         contributors: [],
         newContributors: [],
-    });
+    },
+    submitFunc,
+}) {
+    const [newEntry, setNewEntry] = useState(entryData);
 
     const [error, setError] = useState({
         newEntry: '',
@@ -29,12 +32,12 @@ function CompanyPanel() {
 
     function resetNewEntry() {
         setNewEntry({
-            entryName: '',
-            releaseYear: '',
+            name: '',
+            release_year: '',
             duration: '',
             seasons: '',
             episodes: '',
-            summary: '',
+            description: '',
             genres: [],
             contributors: [],
             newContributors: [],
@@ -51,30 +54,6 @@ function CompanyPanel() {
         let listState = newEntry[prop];
         listState.push(item);
         setNewEntry({ ...newEntry, ...{ [prop]: listState } });
-    }
-
-    function submitEntry(event) {
-        event.preventDefault();
-
-        let data = newEntry;
-        data.contributors = data.contributors.map(contributor => {
-            return {
-                id: contributorList[contributor.index].id,
-                type: contributor.type,
-            };
-        });
-
-        const route = ApiMap.companyPostEntry;
-        AxiosInstance()
-            .post(route, data, { withCredentials: true })
-            .then(
-                () => {
-                    resetNewEntry();
-                    setError({ ...error, newEntry: '' });
-                },
-                () =>
-                    setError({ ...error, newEntry: 'Could not add new entry.' })
-            );
     }
 
     function updateNewEntryProp(prop, value) {
@@ -127,9 +106,9 @@ function CompanyPanel() {
                         <input
                             id={'entryName'}
                             type={'text'}
-                            value={newEntry.entryName}
+                            value={newEntry.name}
                             onChange={({ target: { value } }) =>
-                                updateNewEntryProp('entryName', value)
+                                updateNewEntryProp('name', value)
                             }
                         />
                     </div>
@@ -141,9 +120,9 @@ function CompanyPanel() {
                             type={'number'}
                             min={'1900'}
                             max={'2050'}
-                            value={newEntry.releaseYear}
+                            value={newEntry.release_year}
                             onChange={({ target: { value } }) =>
-                                updateNewEntryProp('releaseYear', value)
+                                updateNewEntryProp('release_year', value)
                             }
                         />
                     </div>
@@ -197,9 +176,9 @@ function CompanyPanel() {
                             id={'summary'}
                             rows={5}
                             cols={100}
-                            value={newEntry.summary}
+                            value={newEntry.description}
                             onChange={({ target: { value } }) =>
-                                updateNewEntryProp('summary', value)
+                                updateNewEntryProp('description', value)
                             }
                         />
                     </div>
@@ -405,11 +384,24 @@ function CompanyPanel() {
                             </ul>
                         </div>
                     </div>
-                    <button onClick={submitEntry}>Submit</button>
+                    <button
+                        onClick={event =>
+                            submitFunc(
+                                event,
+                                newEntry,
+                                contributorList,
+                                resetNewEntry,
+                                error,
+                                setError
+                            )
+                        }
+                    >
+                        Submit
+                    </button>
                 </form>
             </div>
         </div>
     );
 }
 
-export default CompanyPanel;
+export default EntryForm;

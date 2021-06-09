@@ -132,6 +132,10 @@ class Repository {
     public static function insertMultiple(
         DatabaseConnection $conn, string $table, array $data
     ): bool {
+        if(!count($data)) {
+            return true;
+        }
+
         /* Serialise columns. */
         $columns_string = '('.implode(', ', array_keys($data[0])).')';
 
