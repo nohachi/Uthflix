@@ -2,23 +2,8 @@ import React, { useEffect, useState } from 'react';
 import ApiMap from '../../utils/ApiMap';
 import AxiosInstance from '../../utils/AxiosInstance';
 
-function EntryForm({
-    title,
-    entryData = {
-        name: '',
-        release_year: '',
-        duration: '',
-        seasons: '',
-        episodes: '',
-        description: '',
-        genres: [],
-        contributors: [],
-        newContributors: [],
-    },
-    submitFunc,
-}) {
+function EntryForm({ title, entryData, setEntryData, submitFunc }) {
     const [newEntry, setNewEntry] = useState(entryData);
-
     const [error, setError] = useState({
         newEntry: '',
         updateEntry: '',
@@ -103,7 +88,7 @@ function EntryForm({
             ? entryData.contributors.map(c => {
                   const index = contributorList.findIndex(c2 => c.id === c2.id);
                   const type = c.type;
-                  console.log(type);
+
                   return {
                       index,
                       type,
@@ -420,14 +405,7 @@ function EntryForm({
                     </div>
                     <button
                         onClick={event =>
-                            submitFunc(
-                                event,
-                                newEntry,
-                                contributorList,
-                                resetNewEntry,
-                                error,
-                                setError
-                            )
+                            submitFunc(event, contributorList, error, setError)
                         }
                     >
                         Submit

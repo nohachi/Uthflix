@@ -8,14 +8,33 @@ import { useHistory } from 'react-router-dom';
 function CompanyPanel() {
     const history = useHistory();
 
-    function submitEntry(
-        event,
-        newEntry,
-        contributorList,
-        resetNewEntry,
-        error,
-        setError
-    ) {
+    const [newEntry, setNewEntry] = useState({
+        name: '',
+        release_year: '',
+        duration: '',
+        seasons: '',
+        episodes: '',
+        description: '',
+        genres: [],
+        contributors: [],
+        newContributors: [],
+    });
+
+    function resetNewEntry() {
+        setNewEntry({
+            name: '',
+            release_year: '',
+            duration: '',
+            seasons: '',
+            episodes: '',
+            description: '',
+            genres: [],
+            contributors: [],
+            newContributors: [],
+        });
+    }
+
+    function submitEntry(event, contributorList, error, setError) {
         event.preventDefault();
 
         let data = Object.assign({}, newEntry);
@@ -25,7 +44,8 @@ function CompanyPanel() {
 
         data.categories = data.genres;
         delete data.genres;
-
+        console.log(data.contributors);
+        console.log(contributorList);
         data.contributors = data.contributors.map(contributor => {
             return {
                 id: contributorList[contributor.index].id,
@@ -51,7 +71,12 @@ function CompanyPanel() {
             <button onClick={() => history.push('/company/edit')}>
                 Entry List
             </button>
-            <EntryForm title={'New Entry'} submitFunc={submitEntry} />
+            <EntryForm
+                title={'New Entry'}
+                entryData={newEntry}
+                setEntryData={setNewEntry}
+                submitFunc={submitEntry}
+            />
         </div>
     );
 }
