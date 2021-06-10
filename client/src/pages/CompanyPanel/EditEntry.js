@@ -23,7 +23,7 @@ function EditEntry() {
         delete: '',
     });
 
-    function patchEntry(event, newEntry, contributorList) {
+    function patchEntry(event, newEntry, contributorList, error) {
         event.preventDefault();
 
         let data = Object.assign({}, newEntry);

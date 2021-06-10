@@ -34,7 +34,7 @@ function CompanyPanel() {
         });
     }
 
-    function submitEntry(event, contributorList, error, setError) {
+    function submitEntry(event, newEntry, contributorList, error, setError) {
         event.preventDefault();
 
         let data = Object.assign({}, newEntry);
@@ -44,8 +44,7 @@ function CompanyPanel() {
 
         data.categories = data.genres;
         delete data.genres;
-        console.log(data.contributors);
-        console.log(contributorList);
+
         data.contributors = data.contributors.map(contributor => {
             return {
                 id: contributorList[contributor.index].id,

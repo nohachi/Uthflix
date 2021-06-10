@@ -405,7 +405,13 @@ function EntryForm({ title, entryData, setEntryData, submitFunc }) {
                     </div>
                     <button
                         onClick={event =>
-                            submitFunc(event, contributorList, error, setError)
+                            submitFunc(
+                                event,
+                                newEntry,
+                                contributorList,
+                                error,
+                                setError
+                            )
                         }
                     >
                         Submit
