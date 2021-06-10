@@ -28,6 +28,7 @@ const ApiMap = {
     adminPatchUser: '/admin/user.php',
     adminDeleteUser: '/admin/user.php',
     companyPostEntry: '/company/entry.php',
+    companyGetEntry: '/company/entry.php',
     companyPatchEntry: '/company/entry.php',
     companyDeleteEntry: '/company/entry.php',
 };

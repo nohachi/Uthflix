@@ -2,8 +2,12 @@ import React, { useEffect, useState } from 'react';
 import AxiosInstance from '../../utils/AxiosInstance';
 import ApiMap from '../../utils/ApiMap';
 import EntryForm from './EntryForm';
+import EntryList from './EntryList';
+import { useHistory } from 'react-router-dom';
 
 function CompanyPanel() {
+    const history = useHistory();
+
     function submitEntry(
         event,
         newEntry,
@@ -42,12 +46,13 @@ function CompanyPanel() {
             );
     }
 
-    function patchEntry() {}
-
     return (
-        <>
-            <EntryForm submitFunc={submitEntry} />
-        </>
+        <div>
+            <button onClick={() => history.push('/company/edit')}>
+                Entry List
+            </button>
+            <EntryForm title={'New Entry'} submitFunc={submitEntry} />
+        </div>
     );
 }
 

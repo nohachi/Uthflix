@@ -11,12 +11,16 @@ require_once __DIR__.'/../middlewares/validators/CompanyValidate.php';
 [$conn, $headers, $body] = setup();
 
 /* Validate company role middleware. */
-if(!$_SESSION['id'] || !authRole($conn, $_SESSION['id'], 1)) {
+if(
+    (!isset($_SESSION['id']) ||
+    !authRole($conn, $_SESSION['id'], 1)) &&
+    $_SERVER['REQUEST_METHOD'] != 'OPTIONS'
+) {
     http_response_code(401);
     return;
 }
 
-$id = $_SESSION['id'];
+$id = $_SESSION['id'] ?? null;
 
 switch($_SERVER['REQUEST_METHOD']) {
     case 'POST':
@@ -38,6 +42,9 @@ switch($_SERVER['REQUEST_METHOD']) {
             return;
         }
         http_response_code(404);
+        break;
+    case 'OPTIONS':
+        options_handler();
         break;
     default:
         http_response_code(404);
@@ -91,4 +98,14 @@ function delete_entry(
 ): void {
 
     CompanyController::deleteEntry($conn, $id, $entry_id);
+}
+
+function options_handler(): void {
+    header('Access-Control-Allow-Origin','http://localhost:3000');
+    header('Access-Control-Allow-Methods','GET, PATCH, DELETE, OPTIONS');
+    header('Access-Control-Allow-Credentials', 'true');
+
+    header('Access-Control-Allow-Headers','Content-Type, Cookie, Set-Cookie');
+
+    http_response_code(204);
 }

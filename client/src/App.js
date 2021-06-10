@@ -15,6 +15,7 @@ import { AxiosInstance } from './utils/AxiosInstance';
 import SearchResults from './pages/SearchResults';
 import AdminPanel from './pages/AdminPanel';
 import CompanyPanel from './pages/CompanyPanel/CompanyPanel';
+import EditEntry from './pages/CompanyPanel/EditEntry';
 
 function App() {
     const [authKey, setAuth] = useState(false);
@@ -42,6 +43,7 @@ function App() {
                     <Route exact path="/search" component={SearchResults} />
                     <Route exact path="/admin" component={AdminPanel} />
                     <Route exact path="/company" component={CompanyPanel} />
+                    <Route exact path="/company/edit" component={EditEntry} />
                 </Switch>
             </Router>
         </AuthKeyContextProvider>
