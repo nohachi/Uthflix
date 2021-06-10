@@ -72,6 +72,7 @@ function Navbar() {
             .delete(url, { withCredentials: true })
             .then(() => {
                 setAuth(false);
+                getRole();
             });
     }
 
