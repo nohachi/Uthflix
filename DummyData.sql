@@ -1,195 +1,236 @@
 insert into 
-    users (username, password, name, role, banned)
-    values   ('admin',                    '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Admin',           2, 0),
-             ('kyoto_animation',          '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Kyoto Animation', 1, 0),
-             ('coffeehouse',              '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Darci Franco',    0, 0),
-             ('healcodger',               '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Faizaan Jacobs',  0, 0),
-             ('rathersternway25',         '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '',                0, 1),
-             ('_zabra',                   '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Saul Hastings',   0, 0),
-             ('factory_jazzy',            '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '',                0, 0),
-             ('_reflecting_exception_',   '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '',                0, 1),
-             ('lateen',                   '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Amisha Delarosa', 0, 0),
-             ('zealyzealyzealy',          '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '',                0, 1),
-             ('usa_network',              '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'USA Network',     1, 0),
-             ('white_fox',                '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'White Fox',       1, 0),
-             ('triangle_stuff',           '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Triangle Staff',  1, 0),
-             ('jc_staff',                 '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'J.C.Staff',       1, 0),
-             ('lerche',                   '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Lerche',          1, 0),
-             ('lerche_2',                 '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Lerche',          1, 0),
-             ('factory_jazzy_2',          '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '',                1, 0);
+    users (id, username, password, name, role, banned)
+    values  (1, 'admin', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Admin', 2, 0),
+            (2, 'kyoto_animation', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Kyoto Animation', 1, 0),
+            (3, 'coffeehouse', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Darci Franco', 0, 0),
+            (4, 'healcodger', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Faizaan Jacobs', 0, 0),
+            (5, 'rathersternway25', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '', 0, 1),
+            (6, '_zabra', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Saul Hastings', 0, 0),
+            (7, 'factory_jazzy', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '', 0, 0),
+            (8, '_reflecting_exception_', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '', 0, 1),
+            (9, 'lateen', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Amisha Delarosa', 0, 0),
+            (10, 'zealyzealyzealy', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', '', 0, 1),
+            (11, 'usa_network', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'USA Network', 1, 0),
+            (12, 'white_fox', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'White Fox', 1, 0),
+            (13, 'triangle_stuff', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'Triangle Staff', 1, 0),
+            (14, 'jc_staff', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'J.C.Staff', 1, 0),
+            (15, 'hbo', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'HBO', 1, 0),
+            (16, 'amc', '$2y$12$.omwoxklXdgN66POjU0JYudcyVwAKrJu2XKwI3nC8wGmEc068Z0sS', 'AMC', 1, 0),
+            (19, 'ekk', '$2y$12$N1pPkqiy.SzMpKh3Bb1eVOLkskowu2KsTzJlQiKsvG4Swbd1zZ/dW', 'Hellenic Cinema Center', 1, 0),
+            (20, 'village_films', '$2y$12$cZB.bnSnLN0tSxtEDu3.gu9M1LEIpJgrQXWDnLbIbysocroz4wasK', 'Village Films', 1, 0),
+            (21, 'madhouse', '$2y$12$rOR1sUnLRuRfYGiBePAW2.psOmtCmwoWjDakcVUgHapJpjTIFhoYG', 'Madhouse', 1, 0),
+            (22, 'studio_ata', '$2y$12$bG1/VthXLmby1KgAEBwt6en5GPzT50E0yZ6G9bNR8VZ7TYQ5O2VQC', 'Studio ATA', 1, 0);
         
 insert into 
-    entries (name, company_id, episodes, seasons, duration, description, release_year)
-    values ('Mr. Robot', 11, 46, 4, 49, 'Elliot, a brilliant but highly unstable young cyber-security engineer and vigilante hacker, becomes a key figure in a complex game of global dominance when he and his shadowy allies try to take down the corrupt corporation he works for.', 
-        2015),
-     ('Re:Zero kara Hajimeru Isekai Seikatsu', 12, 50, 3, 28, 'When Subaru Natsuki leaves the convenience store, the last thing he expects is to be wrenched from his everyday life and dropped into a fantasy world. Things aren\'t looking good for the bewildered teenager; however, not long after his arrival, he is attacked by some thugs. Armed with only a bag of groceries and a now useless cell phone, he is quickly beaten to a pulp. Fortunately, a mysterious beauty named Satella, in hot pursuit after the one who stole her insignia, happens upon Subaru and saves him. In order to thank the honest and kindhearted girl, Subaru offers to help in her search, and later that night, he even finds the whereabouts of that which she seeks. But unbeknownst to them, a much darker force stalks the pair from the shadows, and just minutes after locating the insignia, Subaru and Satella are brutally murdered.', 
-        2016),
-     ('Steins;Gate', 12, 49, 2, 24, 'The self-proclaimed mad scientist Rintarou Okabe rents out a room in a rickety old building in Akihabara, where he indulges himself in his hobby of inventing prospective "future gadgets" with fellow lab members: Mayuri Shiina, his air-headed childhood friend, and Hashida Itaru, a perverted hacker nicknamed "Daru." The three pass the time by tinkering with their most promising contraption yet, a machine dubbed the "Phone Microwave," which performs the strange function of morphing bananas into piles of green gel.
-
-Though miraculous in itself, the phenomenon doesn\'t provide anything concrete in Okabe\'s search for a scientific breakthrough; that is, until the lab members are spurred into action by a string of mysterious happenings before stumbling upon an unexpected success—the Phone Microwave can send emails to the past, altering the flow of history.
-
-Adapted from the critically acclaimed visual novel by 5pb. and Nitroplus, Steins;Gate takes Okabe through the depths of scientific theory and practicality. Forced across the diverging threads of past and present, Okabe must shoulder the burdens that come with holding the key to the realm of time.', 
-        2011),
-     ('Serial Experiments Lain', 13, 13, 1, 23, 'Lain Iwakura, an awkward and introverted fourteen-year-old, is one of the many girls from her school to receive a disturbing email from her classmate Chisa Yomoda—the very same Chisa who recently committed suicide. Lain has neither the desire nor the experience to handle even basic technology; yet, when the technophobe opens the email, it leads her straight into the Wired, a virtual world of communication networks similar to what we know as the internet. Lain\'s life is turned upside down as she begins to encounter cryptic mysteries one after another. Strange men called the Men in Black begin to appear wherever she goes, asking her questions and somehow knowing more about her than even she herself knows. With the boundaries between reality and cyberspace rapidly blurring, Lain is plunged into more surreal and bizarre events where identity, consciousness, and perception are concepts that take on new meanings.
-
-Written by Chiaki J. Konaka, whose other works include Texhnolyze, Serial Experiments Lain is a psychological avant-garde mystery series that follows Lain as she makes crucial choices that will affect both the real world and the Wired. In closing one world and opening another, only Lain will realize the significance of their presence.', 
-            1998),
-     ('K-On!', 2, 39, 2, 24, 'A fresh high school year always means much to come, and one of those things is joining a club. Being in a dilemma about which club to join, Yui Hirasawa stumbles upon and applies for the Light Music Club, which she misinterprets to be about playing simple instruments, such as castanets. Unable to play an instrument, she decides to visit to apologize and quit.
-
-Meanwhile, the Light Music Club faces disbandment due to a lack of members. This causes the club members to offer anything, from food to slacking off during club time, in order to convince Yui to join. Despite their efforts, Yui insists on leaving due to her lack of musical experience. As a last resort, they play a piece for Yui, which sparks her fiery passion and finally convinces her to join the club.
-
-From then onward, it\'s just plain messing around with bits and pieces of practice. The members of the Light Music Club are ready to make their time together a delightful one!', 
-            2009),
-     ('Hibike! Euphonium', 2, 26, 2, 23, 'After swearing off music due to an incident at the middle school regional concert band competition, euphonist Kumiko Oumae enters high school hoping for a fresh start. As fate would have it, she ends up being surrounded by people with an interest in the high school brass band. Kumiko finds the motivation she needs to make music once more with the help of her bandmates, some of whom are new like novice tubist Hazuki Katou; veteran contrabassist Sapphire Kawashima; and band vice president and fellow euphonist Asuka Tanaka. Others are old friends, like Kumiko\'s childhood friend and hornist-turned-trombonist Shuuichi Tsukamoto, and trumpeter and bandmate from middle school, Reina Kousaka.
-
-However, in the band itself, chaos reigns supreme. Despite their intention to qualify for the national band competition, as they currently are, just competing in the local festival will be a challenge—unless the new band advisor Noboru Taki does something about it.
-
-From the studio that animated Suzumiya Haruhi no Yuuutsu, Kyoto Animation\'s Hibike! Euphonium is a fresh and musical take on the slice-of-life staple that is the high school student\'s struggle to deal with their past, find romance, and realize their dreams and aspirations.', 
-            2015),
-     ('Nodame Cantabile', 14, 45, 3, 22, 'Shinichi Chiaki is a first class musician whose dream is to play among the elites in Europe. Coming from a distinguished family, he is an infamous perfectionist—not only is he highly critical of himself, but of others as well. The only thing stopping Shinichi from leaving for Europe is his fear of flying. As a result, he\'s grounded in Japan.
-
-During his fourth year at Japan\'s top music university, Shinichi happens to meet Megumi Noda or, as she refers to herself, Nodame. On the surface, she seems to be an unkempt girl with no direction in life. However, when Shinichi hears Nodame play the piano for the first time, he is in awe of the kind of music she creates. Nevertheless, Shinichi is dismayed to discover that Nodame is his neighbor, and worse, she ends up falling head over heels in love with him.', 
-            2007),
-     ('Given Movie', 15, null, null, 59, 'The band "given"—comprised of Ritsuka Uenoyama, Mafuyu Satou, Haruki Nakayama, and Akihiko Kaji—has advanced to the final screening of the Countdown-fes Amateur Contest, in which they will be judged on their live act. Although enthusiastic, they worry about having only one original song to perform.
-
-Mafuyu embraces the idea of learning more about music in order to create new, emotionally resonant songs. In this regard, he unexpectedly receives help from Ugetsu Murata, Akihiko\'s on-again, off-again lover. Ugetsu has unsuccessfully tried to let go of Akihiko, who himself is torn between lingering feelings for his past and an uncertain resolve for the future.
-
-As the competition draws near, Haruki uncharacteristically begins to doubt his place in the band and the trust he shares with Akihiko. It is a given that not all attachments last forever, but it remains to be seen what can be salvaged from the ruins of heartbreak—or if only regrets will endure.', 
-            2020);
+    entries (id, name, company_id, episodes, seasons, duration, description, release_year)
+    values  (1, 'Mr. Robot', 11, 46, 4, 49, 'Elliot, a brilliant but highly unstable young cyber-security engineer and vigilante hacker, becomes a key figure in a complex game of global dominance when he and his shadowy allies try to take down the corrupt corporation he works for.', 2015),
+            (2, 'Re:Zero kara Hajimeru Isekai Seikatsu', 12, 50, 3, 28, 'When Subaru Natsuki leaves the convenience store, the last thing he expects is to be wrenched from his everyday life and dropped into a fantasy world. Things aren\'t looking good for the bewildered teenager; however, not long after his arrival, he is attacked by some thugs. Armed with only a bag of groceries and a now useless cell phone, he is quickly beaten to a pulp. Fortunately, a mysterious beauty named Satella, in hot pursuit after the one who stole her insignia, happens upon Subaru and saves him. In order to thank the honest and kindhearted girl, Subaru offers to help in her search, and later that night, he even finds the whereabouts of that which she seeks. But unbeknownst to them, a much darker force stalks the pair from the shadows, and just minutes after locating the insignia, Subaru and Satella are brutally murdered.', 2016),
+            (3, 'Steins;Gate', 12, 49, 2, 24, 'The self-proclaimed mad scientist Rintarou Okabe rents out a room in a rickety old building in Akihabara, where he indulges himself in his hobby of inventing prospective \"future gadgets\" with fellow lab members: Mayuri Shiina, his air-headed childhood friend, and Hashida Itaru, a perverted hacker nicknamed \"Daru.\" The three pass the time by tinkering with their most promising contraption yet, a machine dubbed the \"Phone Microwave,\" which performs the strange function of morphing bananas into piles of green gel.\n\nThough miraculous in itself, the phenomenon doesn\'t provide anything concrete in Okabe\'s search for a scientific breakthrough; that is, until the lab members are spurred into action by a string of mysterious happenings before stumbling upon an unexpected success—the Phone Microwave can send emails to the past, altering the flow of history.\n\nAdapted from the critically acclaimed visual novel by 5pb. and Nitroplus, Steins;Gate takes Okabe through the depths of scientific theory and practicality. Forced across the diverging threads of past and present, Okabe must shoulder the burdens that come with holding the key to the realm of time.', 2011),
+            (4, 'Serial Experiments Lain', 13, 13, 1, 23, 'Lain Iwakura, an awkward and introverted fourteen-year-old, is one of the many girls from her school to receive a disturbing email from her classmate Chisa Yomoda—the very same Chisa who recently committed suicide. Lain has neither the desire nor the experience to handle even basic technology; yet, when the technophobe opens the email, it leads her straight into the Wired, a virtual world of communication networks similar to what we know as the internet. Lain\'s life is turned upside down as she begins to encounter cryptic mysteries one after another. Strange men called the Men in Black begin to appear wherever she goes, asking her questions and somehow knowing more about her than even she herself knows. With the boundaries between reality and cyberspace rapidly blurring, Lain is plunged into more surreal and bizarre events where identity, consciousness, and perception are concepts that take on new meanings.\n\nWritten by Chiaki J. Konaka, whose other works include Texhnolyze, Serial Experiments Lain is a psychological avant-garde mystery series that follows Lain as she makes crucial choices that will affect both the real world and the Wired. In closing one world and opening another, only Lain will realize the significance of their presence.', 1998),
+            (5, 'K-On!', 2, 39, 2, 24, 'A fresh high school year always means much to come, and one of those things is joining a club. Being in a dilemma about which club to join, Yui Hirasawa stumbles upon and applies for the Light Music Club, which she misinterprets to be about playing simple instruments, such as castanets. Unable to play an instrument, she decides to visit to apologize and quit.\n\nMeanwhile, the Light Music Club faces disbandment due to a lack of members. This causes the club members to offer anything, from food to slacking off during club time, in order to convince Yui to join. Despite their efforts, Yui insists on leaving due to her lack of musical experience. As a last resort, they play a piece for Yui, which sparks her fiery passion and finally convinces her to join the club.\n\nFrom then onward, it\'s just plain messing around with bits and pieces of practice. The members of the Light Music Club are ready to make their time together a delightful one!', 2009),
+            (6, 'Hibike! Euphonium', 2, 26, 2, 23, 'After swearing off music due to an incident at the middle school regional concert band competition, euphonist Kumiko Oumae enters high school hoping for a fresh start. As fate would have it, she ends up being surrounded by people with an interest in the high school brass band. Kumiko finds the motivation she needs to make music once more with the help of her bandmates, some of whom are new like novice tubist Hazuki Katou; veteran contrabassist Sapphire Kawashima; and band vice president and fellow euphonist Asuka Tanaka. Others are old friends, like Kumiko\'s childhood friend and hornist-turned-trombonist Shuuichi Tsukamoto, and trumpeter and bandmate from middle school, Reina Kousaka.\n\nHowever, in the band itself, chaos reigns supreme. Despite their intention to qualify for the national band competition, as they currently are, just competing in the local festival will be a challenge—unless the new band advisor Noboru Taki does something about it.\n\nFrom the studio that animated Suzumiya Haruhi no Yuuutsu, Kyoto Animation\'s Hibike! Euphonium is a fresh and musical take on the slice-of-life staple that is the high school student\'s struggle to deal with their past, find romance, and realize their dreams and aspirations.', 2015),
+            (7, 'Nodame Cantabile', 14, 45, 3, 22, 'Shinichi Chiaki is a first class musician whose dream is to play among the elites in Europe. Coming from a distinguished family, he is an infamous perfectionist—not only is he highly critical of himself, but of others as well. The only thing stopping Shinichi from leaving for Europe is his fear of flying. As a result, he\'s grounded in Japan.\n\nDuring his fourth year at Japan\'s top music university, Shinichi happens to meet Megumi Noda or, as she refers to herself, Nodame. On the surface, she seems to be an unkempt girl with no direction in life. However, when Shinichi hears Nodame play the piano for the first time, he is in awe of the kind of music she creates. Nevertheless, Shinichi is dismayed to discover that Nodame is his neighbor, and worse, she ends up falling head over heels in love with him.', 2007),
+            (8, 'Given Movie', 15, NULL, NULL, 59, 'The band \"given\"—comprised of Ritsuka Uenoyama, Mafuyu Satou, Haruki Nakayama, and Akihiko Kaji—has advanced to the final screening of the Countdown-fes Amateur Contest, in which they will be judged on their live act. Although enthusiastic, they worry about having only one original song to perform.\n\nMafuyu embraces the idea of learning more about music in order to create new, emotionally resonant songs. In this regard, he unexpectedly receives help from Ugetsu Murata, Akihiko\'s on-again, off-again lover. Ugetsu has unsuccessfully tried to let go of Akihiko, who himself is torn between lingering feelings for his past and an uncertain resolve for the future.\n\nAs the competition draws near, Haruki uncharacteristically begins to doubt his place in the band and the trust he shares with Akihiko. It is a given that not all attachments last forever, but it remains to be seen what can be salvaged from the ruins of heartbreak—or if only regrets will endure.', 2020),
+            (29, 'Euphoria', 15, 10, 1, 48, 'A look at life for a group of high school students as they grapple with issues of drugs, sex and violence. The series focuses on the relationship between two young girls trying to find their place in the world: recovering addict Rue and new-in-town Jules.', 2019),
+            (30, 'Breaking Bad', 16, 62, 5, 43, 'A high school chemistry teacher diagnosed with inoperable lung cancer turns to manufacturing and selling methamphetamine in order to secure his family\'s future.', 2008),
+            (31, 'Better Call Saul', 16, 50, 5, 41, 'The trials and tribulations of criminal lawyer Jimmy McGill in the time before he established his strip-mall law office in Albuquerque, New Mexico.', 2015),
+            (32, 'Let the Women Wait', 19, NULL, NULL, 83, 'Two men travel to Thassos, where their families are on vacation. On the way, however, various unexpected and comic events happen to them.', 1998),
+            (33, 'Mia Fora Ki Ena... Moro', 20, NULL, NULL, 86, 'Ο Νώντας (Σάκης Μπουλάς) κι ο Αλκιβιάδης (Πέτρος Φιλιππίδης) είναι δύο πολύ διαφορετικοί άνθρωποι. Συναντιούνται τυχαία στις ράγες ενός τρένου, όπου ο Αλκιβιάδης έχει δεθεί προσπαθώντας να αυτοκτονήσει. Κι αυτό, γιατί τα χρέη τον έχουν πνίξει, η γυναίκα του τον απατάει και δεν κατάφερε ποτέ να ολοκληρώσει την οικογένειά του αποκτώντας παιδιά.\n\nΑπό την άλλη, ο Νώντας, ένας άνθρωπος της νύχτας, ταξιδεύει μαζί με ένα παράξενο «φορτίο», ένα μωρό που του άφησε κάποια από τις πρώην συντρόφους του και που δεν σκοπεύει να κρατήσει. Ο Νώντας θα λύσει τον Αλκιβιάδη από τις γραμμές και θα συνεχίσουν μαζί το ταξίδι με πολλά μπερδέματα και ανατροπές.', 2011),
+            (37, 'Chihayafuru', 21, 75, 3, 22, 'Always deemed inferior to her elder sister, the strong-willed yet aimless Chihaya Ayase has no dream of her own. In contrast to her, Taichi Mashima, the son of a surgeon, is gifted yet insecure as he is burdened by the heavy expectations of his strict mother, who wants him to be perfect in everything. However, the lives of Chihaya and Taichi soon change as they encounter Arata Wataya, the new transfer student in their class.\n\nInspired by Arata\'s dream to become the best at competitive karuta—a card game based on the classic anthology of one hundred Japanese poets—Chihaya quickly falls in love with the game. Refusing to lose to the talented Arata, the prideful Taichi joins along and immerses himself in the game, aiming to one day surpass his fated rival. The three friends spend their childhood practicing karuta everyday, until certain circumstances force them to part with each other.\n\nA few years later, now in high school, the trio finds themselves reunited through the world of competitive karuta. Alongside their newfound comrades and rivals, they embark on a journey of self-discovery, friendship, and romance.', 2011),
+            (38, 'Savvatogennimenes', 22, 33, 1, 37, 'Ο Σάββας Κατσίκης (Σάκης Μπουλάς) είναι ένας ευκατάστατος εισοδηματίας ο οποίος κάνει σχέσεις με τις γυναίκες κυρίως για να περνάει καλά μιας και δεν του αρέσουν οι δεσμεύσεις. Παρ\' όλα αυτά, έχει κάνει τρεις γάμους, χωρίς όμως να είναι πιστός σε καμία από τις τρεις γυναίκες του. Ο πρώτος του γάμος ήταν με την φιλόλογο Καίτη Τόγκα (Κατιάνα Μπαλανίκα), ο δεύτερος με την ηθοποιό Μπία Μπέκου (Ελένη Ράντου), και ο τρίτος με την επιχειρηματία Σούλα Καραγιαννίδου (Ράνια Σχίζα).\n\nΤην περίοδο που εκδίδεται το τρίτο του διαζύγιο, ενώ οδηγεί, ο Σάββας ακούει στο ραδιόφωνο τους τυχερούς αριθμούς του Τζόκερ και συνειδητοποιεί ότι έχει κερδίζει 7,5 εκατομμύρια ευρώ. Από το σοκ και την έκπληξη χάνει τον έλεγχο του αυτοκινήτου και τρακάρει. Μεταφέρεται στο νοσοκομείο, όπου διαγιγνώσκεται ότι έχει πάθει αμνησία. Η νοσοκόμα που τον φροντίζει αποφασίζει να σηκώνει το κινητό του για να ειδοποιεί όποιον τον καλεί για την κατάστασή του. Οι τρεις πρώην σύζυγοί του ενημερώνονται και φτάνουν στο νοσοκομείο. Μη μπορώντας να βοηθήσουν στην επαναφορά της μνήμης του, αποφασίζουν να μην ασχοληθούν με την φροντίδα του, επειδή τους έχει καταστρέψει τη ζωή και δεν το αξίζει.\n\nΛίγο καιρό μετά όμως, ακούγοντας στην τηλεόραση τους τυχερούς αριθμούς του Τζόκερ σε συνδυασμό με κάποια σκόρπια λόγια που ο Σάββας έλεγε λίγο πριν πέσει αναίσθητος (\"Είναι το 19!\") και ότι ο νικητής δεν έχει ακόμη εμφανιστεί για να εισπράξει το ποσό, συνειδητοποιούν ότι ο Σάββας είναι ο μεγάλος τυχερός του Τζόκερ.\n\nΑν και οι τρεις τους δεν έχουν καθόλου καλές σχέσεις, μετακομίζουν όλες στο σπίτι του Σάββα για να προσπαθήσουν να τον βοηθήσουν να θυμηθεί πού είναι το δελτίο του Τζόκερ, μιας και εκείνες δεν μπόρεσαν να το βρουν, με σκοπό να πάρουν τα χρήματα για τον εαυτό τους. Ενώ συγκατοικούν, ο Σάββας γίνεται ένας τελείως διαφορετικός άνθρωπος από εκείνον που εκείνες γνώριζαν, κάνοντάς τες σιγά σιγά να αλλάξουν στάση απέναντί του αλλά και οι ίδιες να γίνουν τελικά πολύ καλές φίλες.\n\nΈξι μήνες μετά, η ζωή όλων αλλάζει τελείως και ο Σάββας ακόμη δεν μπορεί να θυμηθεί τίποτα για το δελτίο. Το θυμάται την τελευταία μέρα δικαιώματος εξαργύρωσης του ποσού, μια ημέρα επεισοδιακή για όλους.', 2003),
+            (39, 'Transparent', 22, 41, 5, 27, 'An L.A. family with serious boundary issues have their past and future unravel when a dramatic admission causes everyone\'s secrets to spill out.', 2014),
+            (40, 'The Matrix', 22, NULL, NULL, 176, 'When a beautiful stranger leads computer hacker Neo to a forbidding underworld, he discovers the shocking truth--the life he knows is the elaborate deception of an evil cyber-intelligence.', 1999);
 
 insert into
-    categories (name)
-    values ('Crime'),
-     ('Drama'),
-     ('Thriller'),
-     ('Music'),
-     ('Comedy'),
-     ('Romance'),
-     ('Fantasy'),
-     ('Psychological'),
-     ('Sci-Fi'),
-     ('Mystery'),
-     ('Supernatural');
+    categories (id, name)
+    values  (5, 'Comedy'),
+            (1, 'Crime'),
+            (2, 'Drama'),
+            (7, 'Fantasy'),
+            (4, 'Music'),
+            (10, 'Mystery'),
+            (8, 'Psychological'),
+            (6, 'Romance'),
+            (9, 'Sci-Fi'),
+            (11, 'Supernatural'),
+            (3, 'Thriller');
 
 insert into
-    contributors (name)
-    values ('Sam Esmail'),
-     ('John H. Wallace'),
-     ('Lindsay J. Zavala'),
-     ('Paul A. Auten'),
-     ('Nancy J. Vela'),
-     ('Kimberly J. Heeter'),
-     ('Myra L. Frye'),
-     ('Kathy J. Foreman'),
-     ('Robin J. Roach'),
-     ('Joan J. Bennett'),
-     ('Mable F. Snyder'),
-     ('Sonny S. Alexander'),
-     ('Linda K. Martinez');
+    contributors (id, name)
+    values  (35, 'Aaron Paul'),
+            (112, 'Angeliki Pavlopoulou'),
+            (36, 'Anna Gunn'),
+            (127, 'Antonis Karistinos'),
+            (126, 'Argyris Angelou'),
+            (48, 'Argyris Bakirtzis'),
+            (39, 'Bob Odenkirk'),
+            (34, 'Bryan Cranston'),
+            (133, 'Carrie-Anne Moss'),
+            (38, 'Dave Porter'),
+            (121, 'Eleni Rantou'),
+            (47, 'Giannis Zouganelis'),
+            (128, 'Giorgos Kapoutzidis'),
+            (30, 'Hunter Schafer'),
+            (32, 'Jacob Elordi'),
+            (130, 'Joey Soloway'),
+            (2, 'John H. Wallace'),
+            (41, 'Jonathan Banks'),
+            (8, 'Kathy J. Foreman'),
+            (122, 'Katiana Balanika'),
+            (131, 'Keanu Reeves'),
+            (6, 'Kimberly J. Heeter'),
+            (132, 'Laurence Fishburne'),
+            (13, 'Linda K. Martinez'),
+            (3, 'Lindsay J. Zavala'),
+            (11, 'Mable F. Snyder'),
+            (125, 'Maria Androutsou'),
+            (113, 'Markella Giannatou'),
+            (117, 'Miyano Mamoru'),
+            (119, 'Nakamichi Mihoko'),
+            (5, 'Nancy J. Vela'),
+            (114, 'Nikos Zapatinas'),
+            (4, 'Paul A. Auten'),
+            (111, 'Petros Filippidis'),
+            (129, 'Pinelopi Krontiropoulou'),
+            (123, 'Rania Schiza'),
+            (40, 'Rhea Seehorn'),
+            (49, 'Sakis Boulas'),
+            (1, 'Sam Esmail'),
+            (33, 'Sam Levinson'),
+            (116, 'Seto Asami'),
+            (50, 'Stavros Tsiolis'),
+            (120, 'Suetsugu Yuki'),
+            (118, 'Terasaki Yuka'),
+            (134, 'The Wachowskis'),
+            (124, 'Vasiliki Andritsou'),
+            (37, 'Vince Gilligan'),
+            (31, 'Zendaya');
     
 insert into 
-    comments (entry_id, user_id, episode, rating, comment)
-    values (8, 3, null, 6.3, 'The Given Movie misses a lot of important scenes and details. More importantly, it misses all of the great execution and emotional themes that made the prequel good.
-
-Like most franchises in the romance genre, Given is about relationships. But unlike most romance stories, Given doesn’t just focus on the relationship one can have with a significant other. Rather, Given goes in depth about how we interact with all of the things that matter to us. Whether it be a dream, a hobby, or a special someone you care about, Given explores all of these relationships and ties them to themes of self growth, change, and understanding. It is a heartfelt reminder that love is multifaceted and that our relationships with others are heavily influenced by the relationships we have with ourselves, our pasts, our goals, and our passions.
-
-Knowing this, I was completely underwhelmed by the Given movie. The main points of the plot were there, the relationships were there, the characters I know and love were there, but the execution did not pull through. And as a source reader, my god was it disappointing.
-
-The story starts right where we left off in the prequel, but the focus shifts from Mafuyu and Uenoyama to the two other band members of Given. Nakayama Haruki is in love with his bandmate Kaji Akihiko. For years, Haruki’s longing has been left unnoticed. Afraid of ruining their friendship and affecting the band, Haruki is in that tense and confusing state of having a crush on a close friend. But Akihiko’s feelings towards Haruki are just as conflicting. In season one, the audience was made aware of the fact that Akihiko is not completely oblivious to Haruki’s feelings. From small compliments to subtle touches, Akihiko’s actions provided insight to possible deeper feelings beyond friendship. This movie goes over those implications with the added depth of having Akihiko’s ex, Ugetsu Murata, in the picture.
-
-Ugetsu and Akihiko’s relationship is passionate but unhealthy. When they were together, their relationship blurred the line between loving someone and simply needing them and between wanting someone and actually building a relationship with them. Even now that they’ve stopped dating, they still hold on to the memories of their relationship, and neither of them are fully able to let go of the other.
-
-In premise, it’s easy to tell what makes the story amazing. It has great potential for good angst and character development. The relationships in this story are complex, and the original creator Kizu Natsuki has never been afraid to show the painfully realistic side to these interactions. In the movie, we can see how the producers attempt to follow the source’s footsteps in providing an intimate take on how relationships can both hinder us and make us grow. However, the movie forgets all of the basic details that make the plot so complex and heartfelt in the first place.
-
-Remember how I said that Given often talks about how “our relationships with others are heavily influenced by the relationships we have with ourselves, our pasts, our goals, and our passions”? Well, unlike the series, the movie is so rushed and poorly paced that it has none of these.
-
-There is no focus on the ’relationship with ourselves’.
-
-The movie neglects the theme of self-growth by cutting out the whole part about Akihiko striving to be a better person. In the manga, we actually see Akihiko understand his feelings, gain a better outlook on life, and physically try to live better. In the movie, we skip everything having to do with Akihiko’s conflicting feelings, how he navigates through his tense relationship with Ugetsu, and how he learns as an individual. Without really addressing the issue, we jump straight into the details of Akihiko and Haruki’s relationship. And because we barely see Akihiko and Ugetsu struggle to organize their feelings for one another, the Given movie feels less like a story about growth and seems more like a generic depth-lacking love story between two friends.
-
-There is no focus on ‘our pasts’
-
-The movie practically cuts out the entirety of Akihiko and Ugetsu’s past. Unlike the series which took its time with exposition and background to build a proper climax for Mafuyu’s growth, the movie simply gives us this messy cloud of limited details about Akihiko and Ugetsu’s relationship. Rather than an actual storyline that provides more insight, we get a couple of reused montage shots of Akihiko and Ugetsu’s relationship from when they were together. How are we supposed to feel for these characters and their relationships when we when we don\'t have that much background in the first place? It\'s almost like the movie assumes you\'ve already read about it in the manga.
-
-There is no focus on ‘our passions’ and ‘our goals’
-
-There are a ton of important band-related story parts that weren\'t included in the movie. In one scene, we’re suddenly thrown into a band competition. Prior to this, we only get about one minute at the beginning of the movie where the characters explained what was going to happen. There wasn\'t any build up, and there was not enough explanation. One second Akihiko is drinking a can of beer and the next thing we know, the band magically has a brand new fully arranged song and is performing it on stage. I can only imagine the confusion of anime-only watchers upon randomly having a music competition shoved into their faces. I know for a fact that I was not expecting that part of the story to be rushed since Given usually does a better job at balancing the music part of the story with the dramatic part of it.
-
-This movie also neglects its other characters. Mafuyu and Ritsuka are barely even side characters. They have about 10 lines each that never amount to anything in the overall storyline. Without spoiling anything for prospective manga readers, there were supposed to be other characters joining some of the scenes as well. Those characters made the plotline about the band\'s music even more complex, and their involvement in such scenes play a big part in the upcoming points of the story. I honestly don\'t know how the anime adaptation will go from here now that a huge chunk of the plotline has been ripped out.
-
-I hate to be the person that tells people that the manga is better, but THE MANGA IS BETTER. If you want to understand the characters more and if you want to feel how emotional the story truly is, I highly encourage reading the manga instead. Sadly, this movie doesn’t live up to it.'
-    ),
-     (2, 6, 11, 8.1, 'I felt so freaking bad for Rem being forced to walk in her sister\'s shadow and be taken for granted and looked down upon and holy shit I did not expect Ram to be some kind of super demon prodigy when she had her horn....And dat massacre O_O
-
-Their story was just really sad and seeing what they had to go through after Ram lost her horn was tough....Those two deserve happiness and I\'m glad that they got it now....That final scene with Subaru and Rem was so beautiful I almost cried
-
-The way they killed the puppy was really neat too and kudos for Subaru for coming up with a great plan....Rosewaal is even more shady now though, all I got is questions now lol
-
-Amazing episode followed by an amazing ending with my OTP....I\'m really gonna miss that ED song though....Can\'t wait for Arc 3 and the new songs'
-    ),
-     (2, 5, 11, 9.3, 'Oh lord jesus...They adapted the flashback into their past perfectly.
-
-Oh and Rem\'s crying face at the end. I feared they wouldn\'t do the wonderful LN art of it no justice but boy they made it even better.
-
-Also surprised to hear the OP within the episode but that only shows me that next week will most likely be new OP time :)!'
-    ),
-     (2, 4, 11, 10.0, 'No OP and ED in this episode. We start off with getting a backstory for Rem and Ram. Seems like Subaru did hit Rem\'s horn back then and now the three are getting out of there. Subaru decides to stay back and defend Rem and Ram. But Roswaal to the rescue! And Rem\'s really starting to like Subaru a lot. That smile was great :D
-Second arc ends today and third arc starts next week.'
-    );
+    comments (id, entry_id, user_id, episode, rating, comment)
+    values  (1, 8, 3, NULL, 6.3, 'The Given Movie misses a lot of important scenes and details. More importantly, it misses all of the great execution and emotional themes that made the prequel good.\n\nLike most franchises in the romance genre, Given is about relationships. But unlike most romance stories, Given doesn’t just focus on the relationship one can have with a significant other. Rather, Given goes in depth about how we interact with all of the things that matter to us. Whether it be a dream, a hobby, or a special someone you care about, Given explores all of these relationships and ties them to themes of self growth, change, and understanding. It is a heartfelt reminder that love is multifaceted and that our relationships with others are heavily influenced by the relationships we have with ourselves, our pasts, our goals, and our passions.\n\nKnowing this, I was completely underwhelmed by the Given movie. The main points of the plot were there, the relationships were there, the characters I know and love were there, but the execution did not pull through. And as a source reader, my god was it disappointing.\n\nThe story starts right where we left off in the prequel, but the focus shifts from Mafuyu and Uenoyama to the two other band members of Given. Nakayama Haruki is in love with his bandmate Kaji Akihiko. For years, Haruki’s longing has been left unnoticed. Afraid of ruining their friendship and affecting the band, Haruki is in that tense and confusing state of having a crush on a close friend. But Akihiko’s feelings towards Haruki are just as conflicting. In season one, the audience was made aware of the fact that Akihiko is not completely oblivious to Haruki’s feelings. From small compliments to subtle touches, Akihiko’s actions provided insight to possible deeper feelings beyond friendship. This movie goes over those implications with the added depth of having Akihiko’s ex, Ugetsu Murata, in the picture.\n\nUgetsu and Akihiko’s relationship is passionate but unhealthy. When they were together, their relationship blurred the line between loving someone and simply needing them and between wanting someone and actually building a relationship with them. Even now that they’ve stopped dating, they still hold on to the memories of their relationship, and neither of them are fully able to let go of the other.\n\nIn premise, it’s easy to tell what makes the story amazing. It has great potential for good angst and character development. The relationships in this story are complex, and the original creator Kizu Natsuki has never been afraid to show the painfully realistic side to these interactions. In the movie, we can see how the producers attempt to follow the source’s footsteps in providing an intimate take on how relationships can both hinder us and make us grow. However, the movie forgets all of the basic details that make the plot so complex and heartfelt in the first place.\n\nRemember how I said that Given often talks about how “our relationships with others are heavily influenced by the relationships we have with ourselves, our pasts, our goals, and our passions”? Well, unlike the series, the movie is so rushed and poorly paced that it has none of these.\n\nThere is no focus on the ’relationship with ourselves’.\n\nThe movie neglects the theme of self-growth by cutting out the whole part about Akihiko striving to be a better person. In the manga, we actually see Akihiko understand his feelings, gain a better outlook on life, and physically try to live better. In the movie, we skip everything having to do with Akihiko’s conflicting feelings, how he navigates through his tense relationship with Ugetsu, and how he learns as an individual. Without really addressing the issue, we jump straight into the details of Akihiko and Haruki’s relationship. And because we barely see Akihiko and Ugetsu struggle to organize their feelings for one another, the Given movie feels less like a story about growth and seems more like a generic depth-lacking love story between two friends.\n\nThere is no focus on ‘our pasts’\n\nThe movie practically cuts out the entirety of Akihiko and Ugetsu’s past. Unlike the series which took its time with exposition and background to build a proper climax for Mafuyu’s growth, the movie simply gives us this messy cloud of limited details about Akihiko and Ugetsu’s relationship. Rather than an actual storyline that provides more insight, we get a couple of reused montage shots of Akihiko and Ugetsu’s relationship from when they were together. How are we supposed to feel for these characters and their relationships when we when we don\'t have that much background in the first place? It\'s almost like the movie assumes you\'ve already read about it in the manga.\n\nThere is no focus on ‘our passions’ and ‘our goals’\n\nThere are a ton of important band-related story parts that weren\'t included in the movie. In one scene, we’re suddenly thrown into a band competition. Prior to this, we only get about one minute at the beginning of the movie where the characters explained what was going to happen. There wasn\'t any build up, and there was not enough explanation. One second Akihiko is drinking a can of beer and the next thing we know, the band magically has a brand new fully arranged song and is performing it on stage. I can only imagine the confusion of anime-only watchers upon randomly having a music competition shoved into their faces. I know for a fact that I was not expecting that part of the story to be rushed since Given usually does a better job at balancing the music part of the story with the dramatic part of it.\n\nThis movie also neglects its other characters. Mafuyu and Ritsuka are barely even side characters. They have about 10 lines each that never amount to anything in the overall storyline. Without spoiling anything for prospective manga readers, there were supposed to be other characters joining some of the scenes as well. Those characters made the plotline about the band\'s music even more complex, and their involvement in such scenes play a big part in the upcoming points of the story. I honestly don\'t know how the anime adaptation will go from here now that a huge chunk of the plotline has been ripped out.\n\nI hate to be the person that tells people that the manga is better, but THE MANGA IS BETTER. If you want to understand the characters more and if you want to feel how emotional the story truly is, I highly encourage reading the manga instead. Sadly, this movie doesn’t live up to it.'),
+            (2, 2, 6, 11, 8.1, 'I felt so freaking bad for Rem being forced to walk in her sister\'s shadow and be taken for granted and looked down upon and holy shit I did not expect Ram to be some kind of super demon prodigy when she had her horn....And dat massacre O_O\n\nTheir story was just really sad and seeing what they had to go through after Ram lost her horn was tough....Those two deserve happiness and I\'m glad that they got it now....That final scene with Subaru and Rem was so beautiful I almost cried\n\nThe way they killed the puppy was really neat too and kudos for Subaru for coming up with a great plan....Rosewaal is even more shady now though, all I got is questions now lol\n\nAmazing episode followed by an amazing ending with my OTP....I\'m really gonna miss that ED song though....Can\'t wait for Arc 3 and the new songs'),
+            (3, 2, 5, 11, 9.3, 'Oh lord jesus...They adapted the flashback into their past perfectly.\n\nOh and Rem\'s crying face at the end. I feared they wouldn\'t do the wonderful LN art of it no justice but boy they made it even better.\n\nAlso surprised to hear the OP within the episode but that only shows me that next week will most likely be new OP time :)!'),
+            (4, 2, 4, 11, 10, 'No OP and ED in this episode. We start off with getting a backstory for Rem and Ram. Seems like Subaru did hit Rem\'s horn back then and now the three are getting out of there. Subaru decides to stay back and defend Rem and Ram. But Roswaal to the rescue! And Rem\'s really starting to like Subaru a lot. That smile was great :D\nSecond arc ends today and third arc starts next week.'),
+            (5, 40, 3, NULL, 10, 'Welcome to the Real World.\nWithout a doubt one of the best and most influential movies of all time, the Matrix is the defining science fiction film of the 1990\'s and the biggest leap the genre has taken since Stanley Kubrick\'s 2001: A Space Odyssey and Ridley Scott\'s Blade Runner. The Matrix is a ground-breaking motion picture that not only raised the bar for all the science-fiction films to come after it but also redefined the action genre with its thrilling action sequences and revolutionary visual effects.\n\nThe film tells the story of Thomas Anderson a computer hacker that in the world of hacking goes by the alias of Neo. When he is contacted by the mysterious outlaw Morpheus and having always questioned his reality, he is awakened to the truth that the world he\'s been living in is a simulated reality called the Matrix and that he\'s nothing more than a slave in this dystopian world, created and controlled by A.I powered machines.\n\nThe direction and script by the Wachowskis is fantastic, as they drew ideas and inspirations from every other great sci-fi and cyberpunk movie and anime before the film, combining it with stunning action and putting it into one picture that has enough style, substance and subtext that everyone ended up giving their own interpretation of the story. The research that went into the preparation of the screenplay is quite extensive but the manner in which it is presented on the big screen is also very impressive. Every character presented on the film, has a well-defined arc and a purpose, and their motivations are clear.\n\nThe cinematography is impeccable. It was very innovative in the use of the camera angles and movements, the zooms, the slow-motion captures and the different color palette used to differentiate the Matrix and the real World. The editing is flawless, as it makes sure that every scene is integral to the story and ensures the pace of the film stays ferocious through its entire runtime. Each frame is also packed with so much visual information for the viewer to devour. The visual effects introduced us to the bullet-time effect and their impact can still be felt in today\'s movies. The performances are also incredible. Each member of the cast gave their best performances and brought the characters they portray to life, but the one that stands out the most is Hugo Weaving\'s disciplined rendition of his character, Agent Smith; a powerful computer program made to search and destroy the human rebellion, in undoubtedly the greatest performance in his career.\n\nIn conclusion The Matrix is a masterpiece everyone should see. It is one of the most thought provoking, inventive, pioneering, influential and stylish movies of all time and it\'s also full of philosophical and religious allegories waiting for interpretation. Immortal for its contribution to cinema and pop culture, its brilliant combination of inventive visual effects, excellent vision and exquisite action easily makes it one of the best, most influential and most entertaining movies ever made.'),
+            (6, 32, 3, NULL, NULL, 'Keeping wifes waiting\nThree guys related from marrying three sisters (Batzanakides) meet in Northern Greece at Lake Volvi. The two of them (Panos and Michalis) have as have as destination the Thasos Island whilst the third guy (Antonis) comes to see what is happening with other two falling behind. Panos was struck with the view of a beautiful accompanied girl during the route. Antonis will fall in love too (with the one of the two nurses of Panos) Two old ladies (Sultana and Arhontoula) sitting nearby will act as DJ using a CD player offering very good popular music that suits to the evolution of the movie. Antonis will go to Porto Carras Hotel at Halkidiki with the two nurses for casino playing and will use the number that fails for Panos and Michalis.  The movie turns into a study on how men perceive marriage and the impact economics have on their life.  \"Eheis dikaioma na meineis i na fygeis\" (Music: Nicos Zervas, Lyrics: Stavros Tsiolis) was a later success with Antonis Remos.\n'),
+            (7, 29, 3, 1, 10, 'Hard to Watch\nAs the father of a teenage girl, I find this very hard to watch, but essential. I have to have several sessions to get through to the end of each episode. These situations ARE real, but maybe don\'t all occur at the same place and in the same period of time, as they have been put together here for dramatic effect.\n\nOther reviews here are written from the point-of-view of \"is it entertaining\". I\'m writing this with the view of it as docufiction, and I don\'t apologise for giving 10/10 as such, not as entertainment.'),
+            (8, 29, 6, 2, 9, 'This show is visually.. unbelievable. The acting is outstanding. Every character plays an insanely difficult role to uphold their character. This show is very hard to watch at times - and raises the question of \"why?\" often. Most negative reviews are coming from those who cannot acquire a taste for the vulgarity of this - which is understandable. This show is not for everyone. But it\'s undeniable that this show is flawlessly directed - and the actors are so impressive. This is not one of the best shows i\'ve seen in terms of story line, but in terms of cinematography and acting this show is superb. Gotta give it up to Zendaya, too. Wow.'),
+            (9, 29, 6, 1, 9, 'I\'m so sick of seeing people give shows and movies 1/10 if they don\'t like it or 10/10 if they like it. So here is my short, messy and jumbled, but NUANCED review. This show is pretty great so far! It\'s not a masterpiece 10/10 and it\'s certainly not a 1/10. The first episode takes us through the life of the main character and just begins to introduce the supporting characters. The cinematography, writing, acting and pacing are all fantastic. It is a sad, depressing, shocking, and disturbing show. It\'s not for everyone. But it grabbed my attention immediately and held it through the whole episode. There were parts where I almost teared up, and one part where I literally had my jaw hanging open! (And not because of any of the nudity, drug use, or violence that many people have been clutching their pearls over.) My biggest criticism would be that there are two characters who aren\'t fleshed out at ALL so far. They\'re flat, one dimensional and not likeable. In fact, one of them is absolutely terrible with 0 redeeming qualities. However, since this is only the first episode and i assume the show will flesh all the characters out throughout the rest of the 8 episode run, it\'s kind of unfair to criticize on this point too much. Thankfully, I do care about all the other characters for the most part. The show also happens to have one of the few, and most realistic on screen depictions of OCD and mental illness/disorders I\'ve seen in my life. I say this as someone with OCD, though not the same type and perhaps not as severe as is depicted.\n\nAnyway, the first episode overall is a great pilot. It starts strong, keeps you intrigued, and ends with a little twist. I am definitely going to tune in in the weeks to come.\n\nSIDE NOTE: one of the biggest criticisms I\'ve been hearing of the show so far is that it\'s \"not realistic.\" \"Teens don\'t do THIS many drugs.\" \"Teens don\'t have THIS much sex, or party THIS hard.\" Etc. In response I\'d say this: speak for your damn self. As a teen, my experience certainly wasn\'t like this at all. But just because my experience wasn\'t like this and your experience may not have been like this, doesn\'t mean it wasn\'t like this for anyone else. The creator, Sam Levinson has stated he took inspiration for Euphoria from his struggles with addiction as a teen. Many teens struggle with drugs, violence, sex, partying, social pressures, social media, bullying etc.... and most teens will find at least some stuff in the show relatable. For me, it was the OCD depiction. Also, even if it\'s not realistic to you, who cares? If it\'s entertaining and high quality (which it is) then you\'ll probably enjoy it.');
 
 insert into
-    entries_contributors (entry_id, contributor_id, type)
-    values (1, 1, 'Author'),
-     (2, 2, 'Main Role'),
-     (3, 3, 'Support Role'),
-     (8, 3, 'Director'),
-     (8, 3, 'Camera'),
-     (7, 5, 'Cast'),
-     (5, 4, 'Main Role'),
-     (4, 6, 'Cast'),
-     (8, 5, 'Cast'),
-     (1, 13, 'Cast'),
-     (3, 8, 'Cast'),
-     (3, 11, 'Cast');
+    entries_contributors (id, entry_id, contributor_id, type)
+    values  (1, 1, 1, 'Author'),
+            (2, 2, 2, 'Main Role'),
+            (3, 3, 3, 'Support Role'),
+            (4, 8, 3, 'Director'),
+            (5, 8, 3, 'Camera'),
+            (6, 7, 5, 'Cast'),
+            (7, 5, 4, 'Main Role'),
+            (8, 4, 6, 'Cast'),
+            (9, 8, 5, 'Cast'),
+            (10, 1, 13, 'Cast'),
+            (11, 3, 8, 'Cast'),
+            (12, 3, 11, 'Cast'),
+            (26, 29, 30, 'Main Character'),
+            (27, 29, 31, 'Main Character'),
+            (28, 29, 32, 'Support Character'),
+            (29, 29, 33, 'Author'),
+            (45, 32, 47, 'Main Character'),
+            (46, 32, 48, 'Main Character'),
+            (47, 32, 49, 'Main Character'),
+            (48, 32, 50, 'Director/Writer'),
+            (54, 33, 49, 'Main Character'),
+            (55, 33, 111, 'Main Character'),
+            (56, 33, 112, 'Support Character'),
+            (57, 33, 113, 'Support Character'),
+            (58, 33, 114, 'Director/Author'),
+            (60, 37, 116, 'Main Character'),
+            (61, 37, 117, 'Main Character'),
+            (62, 37, 118, 'Main Character'),
+            (63, 37, 119, 'Support Character'),
+            (64, 37, 120, 'Author'),
+            (65, 30, 34, 'Main Character'),
+            (66, 30, 35, 'Main Character'),
+            (67, 30, 36, 'Main Character'),
+            (68, 30, 37, 'Author'),
+            (69, 30, 38, 'Composer'),
+            (70, 30, 39, 'Support Character'),
+            (71, 31, 37, 'Author'),
+            (72, 31, 39, 'Main Character'),
+            (73, 31, 40, 'Main Character'),
+            (74, 31, 41, 'Main Character'),
+            (75, 38, 49, 'Main Character'),
+            (76, 38, 121, 'Main Character'),
+            (77, 38, 122, 'Main Character'),
+            (78, 38, 123, 'Main Character'),
+            (79, 38, 124, 'Support Character'),
+            (80, 38, 125, 'Support Character'),
+            (81, 38, 126, 'Support Character'),
+            (82, 38, 127, 'Support Character'),
+            (83, 38, 128, 'Author/Support Character'),
+            (84, 38, 129, 'Director'),
+            (85, 39, 130, 'Director/Author'),
+            (86, 40, 131, 'Main Character'),
+            (87, 40, 132, 'Main Character'),
+            (88, 40, 133, 'Main Character'),
+            (89, 40, 134, 'Authors');
     
 insert into
-    entries_categories (entry_id, category_id)
-    values (2, 8),
-     (2, 2),
-     (2, 3),
-     (2, 7),
-     (1, 1),
-     (1, 2),
-     (1, 3),
-     (3, 9),
-     (3, 8),
-     (3, 2),
-     (3, 3),
-     (4, 2),
-     (4, 10),
-     (4, 8),
-     (4, 11),
-     (5, 4),
-     (5, 5),
-     (6, 4),
-     (6, 5),
-     (6, 2),
-     (7, 4),
-     (7, 5),
-     (7, 6),
-     (8, 2),
-     (8, 4),
-     (8, 6);
+    entries_categories (id, entry_id, category_id)
+    values  (1, 2, 8),
+            (2, 2, 2),
+            (3, 2, 3),
+            (4, 2, 7),
+            (5, 1, 1),
+            (6, 1, 2),
+            (7, 1, 3),
+            (8, 3, 9),
+            (9, 3, 8),
+            (10, 3, 2),
+            (11, 3, 3),
+            (12, 4, 2),
+            (13, 4, 10),
+            (14, 4, 8),
+            (15, 4, 11),
+            (16, 5, 4),
+            (17, 5, 5),
+            (18, 6, 4),
+            (19, 6, 5),
+            (20, 6, 2),
+            (21, 7, 4),
+            (22, 7, 5),
+            (23, 7, 6),
+            (24, 8, 2),
+            (25, 8, 4),
+            (26, 8, 6),
+            (53, 29, 2),
+            (73, 32, 5),
+            (87, 33, 5),
+            (89, 37, 2),
+            (90, 37, 6),
+            (91, 30, 1),
+            (92, 30, 2),
+            (93, 30, 3),
+            (94, 31, 1),
+            (95, 31, 2),
+            (96, 31, 3),
+            (97, 38, 5),
+            (98, 39, 2),
+            (99, 39, 5),
+            (100, 40, 9);
     
 insert into
-    favourites (user_id, entry_id)
-    values (6, 1),
-    (6, 2),
-    (6, 3),
-    (6, 6),
-    (6, 8),
-    (7, 8),
-    (8, 8);
+    favourites (id, user_id, entry_id)
+    values  (1, 6, 1),
+            (2, 6, 2),
+            (3, 6, 3),
+            (4, 6, 6),
+            (5, 6, 8),
+            (6, 7, 8),
+            (7, 8, 8),
+            (8, 3, 40),
+            (9, 6, 29);
     
 insert into
     notifications (user_id, entry_id, watch_date)

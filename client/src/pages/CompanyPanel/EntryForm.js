@@ -278,6 +278,9 @@ function EntryForm({ title, entryData, setEntryData, submitFunc }) {
                                 </div>
                                 <button
                                     onClick={event => {
+                                        if (!newEntry.newContributors) {
+                                            newEntry.newContributors = [];
+                                        }
                                         event.preventDefault();
                                         let newContributors =
                                             newEntry.newContributors;
@@ -409,6 +412,7 @@ function EntryForm({ title, entryData, setEntryData, submitFunc }) {
                                 event,
                                 newEntry,
                                 contributorList,
+                                genreList,
                                 error,
                                 setError
                             )

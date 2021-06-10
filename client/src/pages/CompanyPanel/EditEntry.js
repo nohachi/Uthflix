@@ -23,7 +23,7 @@ function EditEntry() {
         delete: '',
     });
 
-    function patchEntry(event, newEntry, contributorList, error) {
+    function patchEntry(event, newEntry, contributorList, genreList, error) {
         event.preventDefault();
 
         let data = Object.assign({}, newEntry);
@@ -45,6 +45,21 @@ function EditEntry() {
 
         const entryId = data.id;
         delete data.id;
+
+        data.episodes =
+            data.episodes && data.episodes.length > 0
+                ? parseInt(data.episodes)
+                : null;
+        data.seasons =
+            data.seasons && data.seasons.length > 0
+                ? parseInt(data.seasons)
+                : null;
+
+        data.categories = data.categories.map(
+            category => genreList[category].id
+        );
+
+        console.log(data);
 
         const route = ApiMap.companyPatchEntry;
         AxiosInstance()

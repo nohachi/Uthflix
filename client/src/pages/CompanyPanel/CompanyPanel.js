@@ -8,6 +8,7 @@ import { useHistory } from 'react-router-dom';
 function CompanyPanel() {
     const history = useHistory();
 
+    const [successMessage, setSuccessMessage] = useState('');
     const [newEntry, setNewEntry] = useState({
         name: '',
         release_year: '',
@@ -34,7 +35,14 @@ function CompanyPanel() {
         });
     }
 
-    function submitEntry(event, newEntry, contributorList, error, setError) {
+    function submitEntry(
+        event,
+        newEntry,
+        contributorList,
+        genreList,
+        error,
+        setError
+    ) {
         event.preventDefault();
 
         let data = Object.assign({}, newEntry);
@@ -52,6 +60,16 @@ function CompanyPanel() {
             };
         });
 
+        data.categories = data.categories.map(
+            category => genreList[category].id
+        );
+
+        data.episodes =
+            data.episodes.length > 0 ? parseInt(data.episodes) : null;
+        data.seasons = data.seasons.length > 0 ? parseInt(data.seasons) : null;
+
+        console.log(data);
+
         const route = ApiMap.companyPostEntry;
         AxiosInstance()
             .post(route, data, { withCredentials: true })
@@ -59,9 +77,15 @@ function CompanyPanel() {
                 () => {
                     resetNewEntry();
                     setError({ ...error, newEntry: '' });
+                    setSuccessMessage('Entry added successfully!');
                 },
-                () =>
-                    setError({ ...error, newEntry: 'Could not add new entry.' })
+                () => {
+                    setError({
+                        ...error,
+                        newEntry: 'Could not add new entry.',
+                    });
+                    setSuccessMessage('');
+                }
             );
     }
 
@@ -70,6 +94,9 @@ function CompanyPanel() {
             <button onClick={() => history.push('/company/edit')}>
                 Entry List
             </button>
+            <br />
+            <span style={{ color: 'green' }}>{successMessage}</span>
+            <br />
             <EntryForm
                 title={'New Entry'}
                 entryData={newEntry}

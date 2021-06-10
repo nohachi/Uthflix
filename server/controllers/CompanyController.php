@@ -30,6 +30,7 @@ function get_new_contributors_ids(
     array $new_contributors
 ): array {
 
+    echo json_encode($new_contributors);
     return array_map(function($contributor) use($conn) {
         return ContributorRepository::getContributor(
             $conn, [
@@ -54,7 +55,7 @@ function handle_new_contributors(
         return $contributor['name'];
     }, $new_contributors);
 
-    $contributor_ids = get_new_contributors_ids($conn, $new_contributors_names);
+    $contributor_ids = get_new_contributors_ids($conn, $new_contributors_names) ?? [];
 
     /* Prepare new contributors' data */
     return array_map(function($id, $new_contributor) {
